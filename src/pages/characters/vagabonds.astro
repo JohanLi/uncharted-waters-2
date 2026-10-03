@@ -1,67 +1,73 @@
 ---
 import Base from "../../layouts/Base.astro";
-import VagabondTable, {
-  type VagabondGroup,
-  type VagabondRow,
-} from "../../components/VagabondTable";
+import SailorTable, {
+  type SailorGroup,
+  type SailorRow,
+} from "../../components/SailorTable";
 import {
   NATIONS,
-  byNationThenName,
+  SKILLS,
+  byNation,
   nationName,
   sailorPortraitUrl,
+  sailorSkills,
+  sailorStats,
   sailors,
   type Sailor,
 } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
 
 // Sailors without a ship when a game starts, waiting in a Pub or Lodge,
-// listed by nation and then by name until the reader sorts a column.
+// listed by nation, then hand-drawn before generated, then by name, until
+// the reader sorts a column.
 const vagabonds = sailors
   .filter((sailor) => sailor.role === "vagabond")
-  .sort(byNationThenName);
+  .sort(
+    (a, b) =>
+      byNation(a, b) ||
+      Number(a.canVanish) - Number(b.canVanish) ||
+      a.name.localeCompare(b.name),
+  );
 
-const SKILL_ORDER = [
-  "Celestial Navigation",
-  "Cartography",
-  "Gunnery",
-  "Accounting",
-  "Negotiation",
-];
+const row = (sailor: Sailor): SailorRow => {
+  const skills = sailorSkills(sailor);
+  return {
+    name: sailor.name,
+    // A generated face and name (see /characters/generated-sailors).
+    ...(sailor.canVanish ? { nameTag: "generated" } : {}),
+    portrait: sailorPortraitUrl(sailor),
+    cells: {
+      // The port, with the building and any wandering under it.
+      found: {
+        text: sailor.portName ?? "",
+        sub: sailor.foundIn ?? "",
+        ...(sailor.staysInPort ? {} : { tag: "wanders" }),
+      },
+      skills: { text: skills.length ? skills.join(", ") : "—" },
+    },
+    stats: sailorStats(sailor),
+    filters: { nation: nationName(sailor.nation), skill: skills },
+  };
+};
 
-const row = (sailor: Sailor): VagabondRow => ({
-  name: sailor.name,
-  portrait: sailorPortraitUrl(sailor),
-  nation: nationName(sailor.nation),
-  port: sailor.portName ?? "",
-  building: sailor.foundIn ?? "",
-  wanders: !sailor.staysInPort,
-  stats: {
-    leadership: sailor.attributes.leadership!,
-    seamanship: sailor.attributes.seamanship!,
-    knowledge: sailor.attributes.knowledge!,
-    intuition: sailor.attributes.intuition!,
-    courage: sailor.attributes.courage!,
-    charm: sailor.attributes.charm!,
-    swordplay: sailor.attributes.swordsmanship!,
-    navigation: sailor.navigationLevel,
-    battle: sailor.battleLevel,
-  },
-  skills: SKILL_ORDER.filter((skill) => sailor.skills.includes(skill)),
-});
-
-const groups: VagabondGroup[] = [
-  {
-    title: "Permanent",
-    rows: vagabonds.filter((sailor) => !sailor.canVanish).map(row),
-  },
-  {
-    title: "Temporary",
-    rows: vagabonds.filter((sailor) => sailor.canVanish).map(row),
-  },
-];
+// A section per nation, in the site's nation order.
+const groups: SailorGroup[] = NATIONS.map((nation) => ({
+  title: nation === "Pirate" ? "Pirates" : nation,
+  rows: vagabonds
+    .filter((sailor) => nationName(sailor.nation) === nation)
+    .map(row),
+})).filter((group) => group.rows.length > 0);
 const nations = NATIONS.filter((nation) =>
   vagabonds.some((sailor) => nationName(sailor.nation) === nation),
 );
+const columns = [
+  { key: "found", label: "Found in" },
+  { key: "skills", label: "Skills", after: true, wrap: true, muted: true },
+];
+const filters = [
+  { key: "nation", label: "Nation", any: "All", options: nations },
+  { key: "skill", label: "Skill", any: "Any", options: SKILLS },
+];
 ---
 
 <Base
@@ -79,13 +85,10 @@ const nations = NATIONS.filter((nation) =>
     </p>
     <ul>
       <li>
-        <b>Permanent</b> vagabonds keep their names, faces, and stats all game.
-      </li>
-      <li>
-        <b>Temporary</b> vagabonds have generated faces. One who is drafted to
-        command a fleet and then loses it can later be replaced by a brand-new
-        sailor. New temporary vagabonds also turn up over time in European and
-        Mediterranean ports.
+        Those marked <span class="tag">generated</span> have a face and name the
+        game built from parts. One who loses a fleet in battle may later be
+        replaced by a brand-new sailor; see
+        <a href={pageUrl("characters/generated-sailors")}>generated sailors</a>.
       </li>
       <li>
         When a nation's fleet is defeated, it's relaunched under an unemployed
@@ -93,13 +96,19 @@ const nations = NATIONS.filter((nation) =>
         leave their Pub or Lodge.
       </li>
       <li>
-        Those marked <span class="wanders">wanders</span> drift between ports
-        over time, so they may have moved.
+        Those marked <span class="tag">wanders</span> drift between ports over
+        time, so they may have moved.
       </li>
     </ul>
   </div>
 
-  <VagabondTable client:load groups={groups} nations={nations} />
+  <SailorTable
+    client:load
+    groups={groups}
+    columns={columns}
+    filters={filters}
+    noun="vagabonds"
+  />
 </Base>
 
 <style>
@@ -113,7 +122,7 @@ const nations = NATIONS.filter((nation) =>
   .intro li + li {
     margin-top: 4px;
   }
-  .wanders {
+  .tag {
     padding: 0 6px;
     border-radius: 999px;
     background: var(--accent-soft);

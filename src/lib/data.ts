@@ -5,6 +5,7 @@ import storiesJson from "../data/stories.json";
 import portsJson from "../data/ports.json";
 import shipsJson from "../data/ships.json";
 import namedJson from "../data/named-characters.json";
+import fleetsJson from "../data/fleets.json";
 
 export interface Sailor {
   id: number;
@@ -70,7 +71,19 @@ export interface NamedCharacter {
   skill?: string;
 }
 
+/** A fleet when a game starts. IDs are in blocks of ten per nation. */
+export interface Fleet {
+  id: number;
+  nation: string;
+  /** "main" is the main character's (or Antonio Khan's) slot. */
+  class: "main" | "merchant" | "convoy" | "voyaging";
+  captain: number | null;
+  active: boolean;
+  ships: { ship: number; name: string }[];
+}
+
 export const sailors = sailorsJson as Sailor[];
+export const fleets = fleetsJson as Fleet[];
 export const namedCharacters = namedJson as NamedCharacter[];
 export const stories = storiesJson as Story[];
 export const ports = portsJson as { name: string }[];
@@ -91,14 +104,45 @@ export const NATIONS = [
 export const nationName = (nation: string): string =>
   nation === "Piracy" ? "Pirate" : nation;
 
+/** Orders sailors by nation, in NATIONS order. */
+export const byNation = (
+  a: { nation: string },
+  b: { nation: string },
+): number =>
+  NATIONS.indexOf(nationName(a.nation) as (typeof NATIONS)[number]) -
+  NATIONS.indexOf(nationName(b.nation) as (typeof NATIONS)[number]);
+
 /** Orders sailors by nation (in NATIONS order), then by name. */
 export const byNationThenName = (
   a: { nation: string; name: string },
   b: { nation: string; name: string },
-): number =>
-  NATIONS.indexOf(nationName(a.nation) as (typeof NATIONS)[number]) -
-    NATIONS.indexOf(nationName(b.nation) as (typeof NATIONS)[number]) ||
-  a.name.localeCompare(b.name);
+): number => byNation(a, b) || a.name.localeCompare(b.name);
+
+/** Every skill, in the game's order. */
+export const SKILLS = [
+  "Celestial Navigation",
+  "Cartography",
+  "Gunnery",
+  "Accounting",
+  "Negotiation",
+];
+
+/** A sailor's skills in the game's order. */
+export const sailorSkills = (sailor: Sailor) =>
+  SKILLS.filter((skill) => sailor.skills.includes(skill));
+
+/** A sailor's seven attributes (as the game names them) and two levels. */
+export const sailorStats = (sailor: Sailor) => ({
+  leadership: sailor.attributes.leadership!,
+  seamanship: sailor.attributes.seamanship!,
+  knowledge: sailor.attributes.knowledge!,
+  intuition: sailor.attributes.intuition!,
+  courage: sailor.attributes.courage!,
+  charm: sailor.attributes.charm!,
+  swordplay: sailor.attributes.swordsmanship!,
+  navigation: sailor.navigationLevel,
+  battle: sailor.battleLevel,
+});
 
 /** The story of a main character, by sailor ID (0–5). */
 export const storyOf = (sailor: number): Story => stories[sailor]!;

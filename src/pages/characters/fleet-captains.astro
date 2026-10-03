@@ -1,0 +1,174 @@
+---
+import Base from "../../layouts/Base.astro";
+import SailorTable, {
+  type SailorGroup,
+  type SailorRow,
+} from "../../components/SailorTable";
+import {
+  NATIONS,
+  SKILLS,
+  fleets,
+  nationName,
+  sailorPortraitUrl,
+  sailorSkills,
+  sailorStats,
+  sailors,
+  type Fleet,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// The captains of the regular fleets when a game starts: nine per nation
+// and nine pirate fleets. The main characters' slots and Antonio Khan's
+// story fleet are left out.
+const regular = fleets.filter((fleet) => fleet.class !== "main");
+
+// The game calls the pirates' three kinds of fleet by other names.
+const FLEET_TYPES: Record<Fleet["class"], [string, string]> = {
+  main: ["", ""],
+  merchant: ["Merchant fleet", "Buccaneers"],
+  convoy: ["Convoy", "Corsairs"],
+  voyaging: ["Voyaging fleet", "Privateers"],
+};
+const fleetType = (fleet: Fleet) =>
+  FLEET_TYPES[fleet.class][fleet.nation === "Piracy" ? 1 : 0];
+
+/** "4 Nao, 1 Brigantine, 2 Carrack", in the order the ships are listed. */
+const shipSummary = (fleet: Fleet) => {
+  const counts = new Map<string, number>();
+  for (const { name } of fleet.ships)
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  // Non-breaking spaces keep each "2 Carrack" together when the cell wraps.
+  return [...counts]
+    .map(([name, count]) => `${count}\u00a0${name.replaceAll(" ", "\u00a0")}`)
+    .join(", ");
+};
+
+const row = (fleet: Fleet): SailorRow => {
+  const captain = sailors[fleet.captain!]!;
+  const skills = sailorSkills(captain);
+  return {
+    name: captain.name,
+    // A generated face and name (see /characters/generated-sailors).
+    ...(captain.canVanish ? { nameTag: "generated" } : {}),
+    portrait: sailorPortraitUrl(captain),
+    cells: {
+      fleet: { text: shipSummary(fleet) },
+      skills: { text: skills.length ? skills.join(", ") : "—" },
+    },
+    stats: sailorStats(captain),
+    filters: { nation: nationName(fleet.nation), skill: skills },
+  };
+};
+
+// The sub-section titles, in the game's order of fleet types.
+const PLURALS: Record<string, string> = {
+  "Merchant fleet": "Merchant fleets",
+  Convoy: "Convoys",
+  "Voyaging fleet": "Voyaging fleets",
+  Buccaneers: "Buccaneers",
+  Corsairs: "Corsairs",
+  Privateers: "Privateers",
+};
+
+// A section per nation, in the site's nation order, split by fleet type.
+const groups: SailorGroup[] = NATIONS.map((nation) => {
+  const ownFleets = regular
+    .filter((fleet) => nationName(fleet.nation) === nation)
+    .sort((a, b) => a.id - b.id);
+  const types = [...new Set(ownFleets.map(fleetType))];
+  return {
+    title: nation === "Pirate" ? "Pirates" : nation,
+    subgroups: types.map((type) => ({
+      title: PLURALS[type]!,
+      rows: ownFleets.filter((fleet) => fleetType(fleet) === type).map(row),
+    })),
+  };
+});
+const columns = [
+  { key: "fleet", label: "Fleet", wrap: true },
+  { key: "skills", label: "Skills", after: true, wrap: true, muted: true },
+];
+// The same filters as vagabonds: a defeated captain becomes one.
+const filters = [
+  { key: "nation", label: "Nation", any: "All", options: [...NATIONS] },
+  { key: "skill", label: "Skill", any: "Any", options: SKILLS },
+];
+---
+
+<Base
+  title="Fleet captains"
+  description="The commanders of every nation's fleets and of the pirate fleets when a game starts, with their ships and stats."
+  wide
+>
+  <div class="intro">
+    <span class="kicker">Characters</span>
+    <h1>Fleet captains</h1>
+    <p>
+      Each nation sends out nine fleets of its own, and the pirates nine more.
+      These are their captains when a game starts, with each fleet's ships at
+      the start.
+    </p>
+    <ul>
+      <li>
+        <b>Merchant fleets</b> invest in ports and trade there. Their
+        investments spread their nation's
+        <a href={pageUrl("nations/sphere-of-influence")}>influence</a>.
+      </li>
+      <li>
+        <b>Convoys</b> guard their nation's ports against pirates, and
+        <b>voyaging fleets</b> escort its merchant fleets. When their nation
+        goes on the attack, both hunt enemy fleets.
+      </li>
+      <li>
+        The pirates' <b>buccaneers</b>, <b>corsairs</b>, and <b>privateers</b>
+        prey on other fleets.
+      </li>
+      <li>
+        Sink or disable a fleet's flagship, or beat its captain in a duel, and
+        he loses his fleet. He then waits in a random port as a
+        <a href={pageUrl("characters/vagabonds")}>vagabond</a> you can hire,
+        though one marked <span class="tag">generated</span> may soon be
+        replaced by a brand-new sailor; see{" "}
+        <a href={pageUrl("characters/generated-sailors")}>generated sailors</a>.
+      </li>
+      <li>
+        A defeated fleet sails again once it has enough ships, under an
+        unemployed sailor of its nation (often its old captain, sometimes a
+        vagabond) or a brand-new one.
+      </li>
+      <li>
+        Antonio Khan's pirate fleet belongs to the main characters' stories, so
+        it's covered on their pages.
+      </li>
+    </ul>
+  </div>
+
+  <SailorTable
+    client:load
+    groups={groups}
+    columns={columns}
+    filters={filters}
+    noun="captains"
+  />
+</Base>
+
+<style>
+  .intro {
+    max-width: var(--prose-width);
+    margin-bottom: 1.5rem;
+  }
+  .intro ul {
+    padding-left: 1.2rem;
+  }
+  .intro li + li {
+    margin-top: 4px;
+  }
+  .tag {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>

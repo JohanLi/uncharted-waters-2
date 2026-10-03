@@ -21,6 +21,7 @@ const links = [
     href: "/characters/scholars-and-collectors",
     label: "Scholars and collectors",
   },
+  { href: "/characters/fleet-captains", label: "Fleet captains" },
 ];
 const path = Astro.url.pathname.replace(/\/$/, "");
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
