@@ -6,6 +6,8 @@ import portsJson from "../data/ports.json";
 import shipsJson from "../data/ships.json";
 import namedJson from "../data/named-characters.json";
 import fleetsJson from "../data/fleets.json";
+import waitressesJson from "../data/waitresses.json";
+import itemsJson from "../data/items.json";
 
 export interface Sailor {
   id: number;
@@ -21,7 +23,8 @@ export interface Sailor {
   navigationLevel: number;
   battleLevel: number;
   skills: string[];
-  /** Where an unemployed sailor waits, and in which building. */
+  /** Where an unemployed sailor waits (a port ID), and in which building. */
+  port: number | null;
   portName: string | null;
   foundIn: "Pub" | "Lodge" | null;
   /** False if the sailor drifts between ports while unemployed. */
@@ -86,7 +89,61 @@ export const sailors = sailorsJson as Sailor[];
 export const fleets = fleetsJson as Fleet[];
 export const namedCharacters = namedJson as NamedCharacter[];
 export const stories = storiesJson as Story[];
-export const ports = portsJson as { name: string }[];
+export interface Port {
+  name: string;
+  /** The region's index in REGIONS; supply ports have none. */
+  regionId?: string;
+  /** The port's buildings, keyed by building ID (11: House of Fortune). */
+  buildings?: Record<string, unknown>;
+}
+export const ports = portsJson as Port[];
+
+/** The game's eight regions, by region ID. */
+export const REGIONS = [
+  "Europe",
+  "New World",
+  "West Africa",
+  "East Africa",
+  "Middle East",
+  "India",
+  "Southeast Asia",
+  "Far East",
+];
+
+export const HOUSE_OF_FORTUNE = "11";
+
+/** The region a port belongs to, or undefined for a supply port. */
+export const regionOf = (port: number | null): string | undefined => {
+  const id = port === null ? undefined : ports[port]?.regionId;
+  return id === undefined ? undefined : REGIONS[Number(id)];
+};
+
+/** A Pub attendant when a game starts: record 0 is Carlotta, the Lisbon
+ * Pub's owner; the others are waitresses. */
+export interface Waitress {
+  id: number;
+  name: string;
+  port: number;
+  portName: string;
+  /** Whether the Pub's Waitress command can reach her. */
+  waitress: boolean;
+  preference: "Stories" | "Treasure" | "Accessories" | "Everything";
+  /** The favor she needs before she'll investigate a fleet. */
+  investigationFavor: number;
+}
+export const waitresses = waitressesJson as Waitress[];
+
+export interface Item {
+  name: string;
+  price: number;
+  /** How much a waitress likes it as a gift. */
+  rating: number;
+  /** Index into the item categories: 10 Accessory, 11 Treasure, ... */
+  categoryId: string;
+}
+export const items = (
+  Array.isArray(itemsJson) ? itemsJson : Object.values(itemsJson)
+) as Item[];
 export const ships = shipsJson as unknown as Record<string, { name: string }>;
 
 /** The nations in the order the site lists them everywhere. */
@@ -159,6 +216,10 @@ export const slug = (name: string): string =>
 /** Any sailor's portrait, generated faces included. */
 export const sailorPortraitUrl = (sailor: { name: string }): string =>
   `/images/sailors/${slug(sailor.name)}.png`;
+
+/** A waitress's portrait (their names are unique). */
+export const waitressPortraitUrl = (waitress: { name: string }): string =>
+  `/images/waitresses/${slug(waitress.name)}.png`;
 
 /** A named character's portrait; a repeated name gets the nation added. */
 export const characterPortraitUrl = (character: NamedCharacter): string =>
