@@ -1,10 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import { portraitUrl, sailors } from "../lib/data";
+import { byNationThenName, portraitUrl, sailors } from "../lib/data";
 import { FAME_NAMES } from "../lib/site";
 
-const entries = (await getCollection("mainCharacters")).sort(
-  (a, b) => a.data.sailor - b.data.sailor,
+// By nation, in the order the site lists nations everywhere.
+const entries = (await getCollection("mainCharacters")).sort((a, b) =>
+  byNationThenName(sailors[a.data.sailor]!, sailors[b.data.sailor]!),
 );
 ---
 

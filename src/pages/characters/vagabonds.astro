@@ -1,0 +1,124 @@
+---
+import Base from "../../layouts/Base.astro";
+import VagabondTable, {
+  type VagabondGroup,
+  type VagabondRow,
+} from "../../components/VagabondTable";
+import {
+  NATIONS,
+  byNationThenName,
+  nationName,
+  sailorPortraitUrl,
+  sailors,
+  type Sailor,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// Sailors without a ship when a game starts, waiting in a Pub or Lodge,
+// listed by nation and then by name until the reader sorts a column.
+const vagabonds = sailors
+  .filter((sailor) => sailor.role === "vagabond")
+  .sort(byNationThenName);
+
+const SKILL_ORDER = [
+  "Celestial Navigation",
+  "Cartography",
+  "Gunnery",
+  "Accounting",
+  "Negotiation",
+];
+
+const row = (sailor: Sailor): VagabondRow => ({
+  name: sailor.name,
+  portrait: sailorPortraitUrl(sailor),
+  nation: nationName(sailor.nation),
+  port: sailor.portName ?? "",
+  building: sailor.foundIn ?? "",
+  wanders: !sailor.staysInPort,
+  stats: {
+    leadership: sailor.attributes.leadership!,
+    seamanship: sailor.attributes.seamanship!,
+    knowledge: sailor.attributes.knowledge!,
+    intuition: sailor.attributes.intuition!,
+    courage: sailor.attributes.courage!,
+    charm: sailor.attributes.charm!,
+    swordplay: sailor.attributes.swordsmanship!,
+    navigation: sailor.navigationLevel,
+    battle: sailor.battleLevel,
+  },
+  skills: SKILL_ORDER.filter((skill) => sailor.skills.includes(skill)),
+});
+
+const groups: VagabondGroup[] = [
+  {
+    title: "Permanent",
+    rows: vagabonds.filter((sailor) => !sailor.canVanish).map(row),
+  },
+  {
+    title: "Temporary",
+    rows: vagabonds.filter((sailor) => sailor.canVanish).map(row),
+  },
+];
+const nations = NATIONS.filter((nation) =>
+  vagabonds.some((sailor) => nationName(sailor.nation) === nation),
+);
+---
+
+<Base
+  title="Vagabonds"
+  description="Every sailor waiting to be hired when a game starts: where to find them, their stats, and their skills."
+  wide
+>
+  <div class="intro">
+    <span class="kicker">Characters</span>
+    <h1>Vagabonds</h1>
+    <p>
+      Vagabonds are sailors without a ship. They wait in the Pub or Lodge of a
+      port, and you can hire them as <a href={pageUrl("fleet/mates")}>mates</a>.
+      These are the 40 a new game starts with, as they are at the start.
+    </p>
+    <ul>
+      <li>
+        <b>Permanent</b> vagabonds keep their names, faces, and stats all game.
+      </li>
+      <li>
+        <b>Temporary</b> vagabonds have generated faces. One who is drafted to
+        command a fleet and then loses it can later be replaced by a brand-new
+        sailor. New temporary vagabonds also turn up over time in European and
+        Mediterranean ports.
+      </li>
+      <li>
+        When a nation's fleet is defeated, it's relaunched under an unemployed
+        sailor of that nation, so a vagabond can be drafted as a captain and
+        leave their Pub or Lodge.
+      </li>
+      <li>
+        Those marked <span class="wanders">wanders</span> drift between ports
+        over time, so they may have moved.
+      </li>
+    </ul>
+  </div>
+
+  <VagabondTable client:load groups={groups} nations={nations} />
+</Base>
+
+<style>
+  .intro {
+    max-width: var(--prose-width);
+    margin-bottom: 1.5rem;
+  }
+  .intro ul {
+    padding-left: 1.2rem;
+  }
+  .intro li + li {
+    margin-top: 4px;
+  }
+  .wanders {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>

@@ -9,12 +9,21 @@ export interface Sailor {
   id: number;
   name: string;
   nation: string;
+  /** "main character", "fleet captain", "story fleet", "story", "vagabond". */
+  role: string;
+  /** A generated portrait: the record can be reused for a new sailor. */
+  canVanish: boolean;
   age: number;
   /** Luck is null for main characters: a new game rolls it, 0–100. */
   attributes: Record<string, number | null>;
   navigationLevel: number;
   battleLevel: number;
   skills: string[];
+  /** Where an unemployed sailor waits, and in which building. */
+  portName: string | null;
+  foundIn: "Pub" | "Lodge" | null;
+  /** False if the sailor drifts between ports while unemployed. */
+  staysInPort: boolean;
   portrait: { kind: string; kao?: number };
 }
 
@@ -44,8 +53,45 @@ export const stories = storiesJson as Story[];
 export const ports = portsJson as { name: string }[];
 export const ships = shipsJson as unknown as Record<string, { name: string }>;
 
+/** The nations in the order the site lists them everywhere. */
+export const NATIONS = [
+  "Portugal",
+  "Spain",
+  "Turkey",
+  "England",
+  "Italy",
+  "Holland",
+  "Pirate",
+] as const;
+
+/** A nation as the site names it: the data's "Piracy" is "Pirate". */
+export const nationName = (nation: string): string =>
+  nation === "Piracy" ? "Pirate" : nation;
+
+/** Orders sailors by nation (in NATIONS order), then by name. */
+export const byNationThenName = (
+  a: { nation: string; name: string },
+  b: { nation: string; name: string },
+): number =>
+  NATIONS.indexOf(nationName(a.nation) as (typeof NATIONS)[number]) -
+    NATIONS.indexOf(nationName(b.nation) as (typeof NATIONS)[number]) ||
+  a.name.localeCompare(b.name);
+
 /** The story of a main character, by sailor ID (0–5). */
 export const storyOf = (sailor: number): Story => stories[sailor]!;
+
+/** A file name for a name: "João Franco" → "joao-franco". */
+export const slug = (name: string): string =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Any sailor's portrait, generated faces included. */
+export const sailorPortraitUrl = (sailor: { name: string }): string =>
+  `/images/sailors/${slug(sailor.name)}.png`;
 
 export const portraitUrl = (kao: number): string =>
   `/images/portraits/${kao}.png`;
