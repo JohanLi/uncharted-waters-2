@@ -1,0 +1,54 @@
+/* The sailor generator (SailorGenerator.tsx). */
+.generator .btn {
+  cursor: pointer;
+}
+.generator .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.generated {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 12px;
+}
+.generated li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+/* Faces at 2×, kept crisp. */
+.generated canvas,
+.generated .blank {
+  flex: none;
+  width: 128px;
+  height: 160px;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.generated .blank {
+  background: var(--bg);
+}
+.generated .who b,
+.generated .nation,
+.generated .facts {
+  display: block;
+}
+.generated .nation {
+  font-size: 0.875rem;
+}
+.generated .facts {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.generator-error {
+  color: var(--muted);
+  font-style: italic;
+}
