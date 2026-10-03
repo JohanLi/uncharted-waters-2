@@ -90,7 +90,9 @@ const columns = [
 ];
 // The same filters as vagabonds: a defeated captain becomes one.
 const filters = [
-  { key: "nation", label: "Nation", any: "All", options: [...NATIONS] },
+  // The fleet's nation, as the sections are: a pirate fleet's captain can
+  // be of another nation.
+  { key: "nation", label: "Fleet nation", any: "All", options: [...NATIONS] },
   { key: "skill", label: "Skill", any: "Any", options: SKILLS },
 ];
 ---

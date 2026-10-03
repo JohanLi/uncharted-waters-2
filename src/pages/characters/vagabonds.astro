@@ -6,9 +6,11 @@ import SailorTable, {
 } from "../../components/SailorTable";
 import {
   NATIONS,
+  REGIONS,
   SKILLS,
   byNation,
   nationName,
+  regionOf,
   sailorPortraitUrl,
   sailorSkills,
   sailorStats,
@@ -46,7 +48,11 @@ const row = (sailor: Sailor): SailorRow => {
       skills: { text: skills.length ? skills.join(", ") : "—" },
     },
     stats: sailorStats(sailor),
-    filters: { nation: nationName(sailor.nation), skill: skills },
+    filters: {
+      nation: nationName(sailor.nation),
+      region: regionOf(sailor.port) ?? "",
+      skill: skills,
+    },
   };
 };
 
@@ -64,8 +70,13 @@ const columns = [
   { key: "found", label: "Found in" },
   { key: "skills", label: "Skills", after: true, wrap: true, muted: true },
 ];
+// Regions where vagabonds wait when a game starts, in the game's order.
+const regions = REGIONS.filter((region) =>
+  vagabonds.some((sailor) => regionOf(sailor.port) === region),
+);
 const filters = [
   { key: "nation", label: "Nation", any: "All", options: nations },
+  { key: "region", label: "Region", any: "All", options: regions },
   { key: "skill", label: "Skill", any: "Any", options: SKILLS },
 ];
 ---
