@@ -4,6 +4,7 @@ import sailorsJson from "../data/sailors.json";
 import storiesJson from "../data/stories.json";
 import portsJson from "../data/ports.json";
 import shipsJson from "../data/ships.json";
+import namedJson from "../data/named-characters.json";
 
 export interface Sailor {
   id: number;
@@ -48,7 +49,29 @@ export interface Story {
   eventArt: { section: number; image: number; file: string }[];
 }
 
+/** Characters who aren't sailors: collectors, cartographers, rulers, ... */
+export interface NamedCharacter {
+  id: number;
+  name: string;
+  role:
+    | "collector"
+    | "cartographer"
+    | "ruler"
+    | "story character"
+    | "skill teacher"
+    | "Pub owner";
+  nation?: string;
+  portName: string | null;
+  /** Collectors: the share of a discovery's gold value they pay. */
+  goldPercent?: number;
+  /** Cartographers: gold paid per newly charted map square. */
+  goldPerCell?: number;
+  /** Skill teachers: the skill they teach. */
+  skill?: string;
+}
+
 export const sailors = sailorsJson as Sailor[];
+export const namedCharacters = namedJson as NamedCharacter[];
 export const stories = storiesJson as Story[];
 export const ports = portsJson as { name: string }[];
 export const ships = shipsJson as unknown as Record<string, { name: string }>;
@@ -92,6 +115,15 @@ export const slug = (name: string): string =>
 /** Any sailor's portrait, generated faces included. */
 export const sailorPortraitUrl = (sailor: { name: string }): string =>
   `/images/sailors/${slug(sailor.name)}.png`;
+
+/** A named character's portrait; a repeated name gets the nation added. */
+export const characterPortraitUrl = (character: NamedCharacter): string =>
+  `/images/characters/${
+    namedCharacters.filter((other) => other.name === character.name).length >
+      1 && character.nation
+      ? slug(`${character.name} ${character.nation}`)
+      : slug(character.name)
+  }.png`;
 
 export const portraitUrl = (kao: number): string =>
   `/images/portraits/${kao}.png`;

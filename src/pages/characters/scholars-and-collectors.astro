@@ -1,0 +1,279 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  characterPortraitUrl,
+  namedCharacters,
+  type NamedCharacter,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// The people in each port's residence who buy discoveries and charts,
+// teach skills, and analyse maps, as they are when a game starts.
+const byRole = (role: NamedCharacter["role"]) =>
+  namedCharacters.filter((character) => character.role === role);
+
+// Collectors by what they pay, best first; cartographers (all alike) and
+// teachers by port.
+const collectors = byRole("collector").sort(
+  (a, b) =>
+    b.goldPercent! - a.goldPercent! || a.portName!.localeCompare(b.portName!),
+);
+const cartographers = byRole("cartographer").sort((a, b) =>
+  a.portName!.localeCompare(b.portName!),
+);
+const teachers = byRole("skill teacher").sort((a, b) =>
+  a.portName!.localeCompare(b.portName!),
+);
+
+// Ability requirements for each lesson.
+const REQUIREMENTS: Record<string, string> = {
+  Cartography: "Seamanship 75, Knowledge 75, Intuition 75",
+  "Celestial Navigation": "Seamanship 80, Knowledge 70, Intuition 70",
+  Gunnery: "Leadership 75, Knowledge 65, Courage 80",
+};
+
+// Every lesson costs the same, by Charm:
+// min(60,000, 100 × (floor(5,000 / (floor(Charm / 5) + 1)) + 200)).
+const lessonPrice = (charm: number) =>
+  Math.min(60000, 100 * (Math.floor(5000 / (Math.floor(charm / 5) + 1)) + 200));
+// Sample prices: the cap, which applies below Charm 60, then every ten.
+const priceRows = [
+  { charm: "Below 60", price: 60000 },
+  ...[70, 80, 90, 100].map((charm) => ({
+    charm: String(charm),
+    price: lessonPrice(charm),
+  })),
+];
+const gold = (n: number) => n.toLocaleString("en");
+---
+
+<Base
+  title="Scholars and collectors"
+  description="The collectors who buy your discoveries, the cartographers who buy your charts and teach Cartography, and the teachers of Celestial Navigation and Gunnery."
+>
+  <span class="kicker">Characters</span>
+  <h1>Scholars and collectors</h1>
+  <p>
+    Twelve people receive visitors in their residences, the special building in
+    their port, at any hour. They buy what you find, teach skills, and analyse
+    maps.
+  </p>
+
+  <h2 id="collectors">Collectors</h2>
+  <p>
+    Collectors buy your{" "}
+    <a href={pageUrl("exploration/discoveries")}>discoveries</a> for gold and
+    Adventure Fame. You work for one at a time:
+  </p>
+  <ul>
+    <li>
+      <b>Contract</b> signs with this collector and ends any other collector
+      contract. Without a contract, a collector won't buy or share rumours.
+    </li>
+    <li>
+      <b>Discovery</b> sells a discovery you haven't reported yet. The Adventure
+      Fame is the same everywhere; the gold depends on the collector. A
+      discovery sold to a collector can't also be given to a ruler, and the
+      other way round.
+    </li>
+    <li>
+      <b>Rumor</b> gives the rough latitude and longitude of a site you haven't
+      discovered yet.
+    </li>
+  </ul>
+  <ul class="people">
+    {collectors.map((character) => (
+      <li>
+        <img
+          class="pixel"
+          src={characterPortraitUrl(character)}
+          alt=""
+          width="64"
+          height="80"
+        />
+        <span>
+          <b>{character.name}</b>
+          <span class="where">{character.portName}</span>
+          <span class="detail">Pays {character.goldPercent}% of the gold</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="aside">
+    João can't sell to Butler Marco, the Franco family's butler; Bordeaux pays
+    as much. Pietro's sponsorship by the Duchess puts him under contract to
+    Marco.
+  </p>
+
+  <h2 id="cartographers">Cartographers</h2>
+  <p>
+    Cartographers buy the parts of the world map you've{" "}
+    <a href={pageUrl("exploration/cartography")}>charted</a>. All five offer the
+    same:
+  </p>
+  <ul>
+    <li>
+      <b>Contract</b> needs the Cartography skill. It signs with this
+      cartographer and ends any other cartographer contract.
+    </li>
+    <li>
+      <b>Report</b> pays 80 gold and 5 Adventure Fame for every map square
+      charted since your last report.
+    </li>
+    <li>
+      <b>Learn Skills</b> teaches Cartography; see{" "}
+      <a href="#lessons">Lessons</a>.
+    </li>
+    <li>
+      <b>Locate</b> reads a treasure map for 20,000 gold and gives the
+      treasure's latitude and longitude, to the nearest five degrees. You need
+      more than 20,000 gold on you, and you keep the map.
+    </li>
+  </ul>
+  <ul class="people">
+    {cartographers.map((character) => (
+      <li>
+        <img
+          class="pixel"
+          src={characterPortraitUrl(character)}
+          alt=""
+          width="64"
+          height="80"
+        />
+        <span>
+          <b>{character.name}</b>
+          <span class="where">{character.portName}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="aside">
+    Ernst starts with the Cartography skill and under contract to Mercator.
+  </p>
+
+  <h2 id="skill-teachers">Skill teachers</h2>
+  <p>
+    Two scholars teach a skill each, for a fee; see{" "}
+    <a href="#lessons">Lessons</a>.
+  </p>
+  <ul class="people">
+    {teachers.map((character) => (
+      <li>
+        <img
+          class="pixel"
+          src={characterPortraitUrl(character)}
+          alt=""
+          width="64"
+          height="80"
+        />
+        <span>
+          <b>{character.name}</b>
+          <span class="where">{character.portName}</span>
+          <span class="detail">Teaches {character.skill}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <h3 id="lessons">Lessons</h3>
+  <p>
+    Each skill is taught by its own teacher, Cartography by any cartographer.
+    You need three abilities at or above the skill's requirements:
+  </p>
+  <table class="requirements">
+    <thead>
+      <tr>
+        <th scope="col">Skill</th>
+        <th scope="col">Taught by</th>
+        <th scope="col">Needs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Cartography</th>
+        <td>Any cartographer</td>
+        <td>{REQUIREMENTS.Cartography}</td>
+      </tr>
+      {teachers.map((character) => (
+        <tr>
+          <th scope="row">{character.skill}</th>
+          <td>
+            {character.name}, {character.portName}
+          </td>
+          <td>{REQUIREMENTS[character.skill!]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Every lesson costs the same, and less the higher your Charm:</p>
+  <table class="prices">
+    <thead>
+      <tr>
+        <th scope="col">Charm</th>
+        <th scope="col" class="right">
+          Price (gold)
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {priceRows.map((row) => (
+        <tr>
+          <td>{row.charm}</td>
+          <td class="num">{gold(row.price)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="aside">
+    The exact price is 100 × (5,000 ÷ (Charm ÷ 5 + 1) + 200) gold, with each
+    division rounded down, up to 60,000.
+  </p>
+</Base>
+
+<style>
+  .people {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 12px;
+  }
+  .people li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .people img {
+    flex: none;
+    max-width: none;
+    border-radius: 4px;
+  }
+  .people .where,
+  .people .detail {
+    display: block;
+    font-size: 0.875rem;
+  }
+  .people .detail {
+    color: var(--muted);
+  }
+  .aside {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  table {
+    margin: 0.75rem 0 1rem;
+  }
+  .right {
+    text-align: right;
+  }
+  .num {
+    text-align: right;
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
