@@ -14,22 +14,31 @@ if (!src)
 ---
 
 <figure class="event">
-  <img class="pixel" src={src} alt="" width="384" height="288" loading="lazy" />
+  <img class="pixel" src={src} alt="" width="192" height="144" loading="lazy" />
 </figure>
 
 <style>
+  /* Event art at its native size. On wider screens a part's only image
+     floats right of the story text. When a part has several, they sit side
+     by side in a row above the text instead, wrapping when space runs out. */
   .event {
     margin: 1rem 0;
   }
-  /* 2× pixel art; 1× where the column is narrower than 384px. */
+  @media (min-width: 40rem) {
+    .event {
+      float: right;
+      margin: 4px 0 12px 20px;
+    }
+  }
+  .event:has(+ .event),
+  .event + .event {
+    float: none;
+    display: inline-block;
+    vertical-align: top;
+    margin: 4px 12px 8px 0;
+  }
   .event img {
     display: block;
-    border-radius: var(--radius);
-  }
-  @media (max-width: 420px) {
-    .event img {
-      width: 192px;
-      height: 144px;
-    }
+    border-radius: 4px;
   }
 </style>
