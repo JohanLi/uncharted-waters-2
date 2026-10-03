@@ -1,0 +1,22 @@
+---
+import { pageUrl } from "../../lib/site";
+
+interface Props {
+  page: string;
+  anchor?: string;
+  title?: string;
+}
+
+const { page, anchor, title } = Astro.props;
+---
+
+<p class="main-article">
+  Main article: <a href={pageUrl(page, anchor)}>{title ?? page}</a>
+</p>
+
+<style>
+  .main-article {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

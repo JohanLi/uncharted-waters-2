@@ -1,0 +1,83 @@
+---
+import { mainCharacterAt } from "../../lib/page-context";
+import SpoilerPlaceholder from "../SpoilerPlaceholder.astro";
+
+// One story part: what happens, then how to play it (a `walkthrough` tag
+// inside). Every part after the first is a spoiler: while spoilers are
+// hidden, only its number and Fame threshold show, above a placeholder whose
+// button shows this part alone.
+interface Props {
+  section: number;
+}
+
+const { section } = Astro.props;
+const { data } = await mainCharacterAt(Astro.url);
+const index = data.parts.findIndex((part) => part.section === section);
+if (index === -1)
+  throw new Error(`${data.title}: no part for story section ${section}`);
+const part = data.parts[index]!;
+const spoiler = index > 0;
+---
+
+{index === 0 && data.parts.length > 1 && (
+  <p class="spoiler-toggles">
+    <span class="when-spoilers-hidden">
+      Later parts are hidden to avoid spoilers.{" "}
+      <button type="button" class="toggle" data-show-spoilers>
+        Show all spoilers
+      </button>
+    </span>
+    <span class="when-spoilers-shown">
+      <button type="button" class="toggle" data-hide-spoilers>
+        Hide spoilers
+      </button>
+    </span>
+  </p>
+)}
+
+<section class="part spoiler-scope" data-part={index}>
+  <h3>
+    <span class="number">Part {index + 1}</span>
+    <span class:list={{ spoiler }}>{part.title}</span>
+    {part.gate && <span class="gate">{part.gate}</span>}
+  </h3>
+  <div class:list={{ spoiler }}>
+    <slot />
+  </div>
+  {spoiler && <SpoilerPlaceholder label={`Show part ${index + 1}`} />}
+</section>
+
+<style>
+  /* Above the first part: shows or hides every part, remembered across the
+     site (see Spoilers.astro). */
+  .spoiler-toggles {
+    margin: 0 0 -0.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+  }
+  .part {
+    margin-block: 1.75rem;
+  }
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .number {
+    color: var(--muted);
+  }
+  .gate {
+    margin-left: auto;
+    font: 400 0.8rem var(--font-data);
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,4509 @@
+[
+  {
+    "id": 0,
+    "name": "Joao Franco",
+    "firstName": "Joao",
+    "lastName": "Franco",
+    "nation": "Portugal",
+    "role": "main character",
+    "canVanish": false,
+    "age": 18,
+    "attributes": {
+      "leadership": 78,
+      "seamanship": 75,
+      "knowledge": 73,
+      "intuition": 85,
+      "courage": 82,
+      "swordsmanship": 82,
+      "charm": 89,
+      "luck": null
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Negotiation"
+    ],
+    "loyalty": 100,
+    "fleet": 0,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 0
+    },
+    "portraitFile": "portraits/0.png"
+  },
+  {
+    "id": 1,
+    "name": "Catalina Erantzo",
+    "firstName": "Catalina",
+    "lastName": "Erantzo",
+    "nation": "Spain",
+    "role": "main character",
+    "canVanish": false,
+    "age": 18,
+    "attributes": {
+      "leadership": 80,
+      "seamanship": 79,
+      "knowledge": 65,
+      "intuition": 52,
+      "courage": 86,
+      "swordsmanship": 92,
+      "charm": 95,
+      "luck": null
+    },
+    "navigationLevel": 8,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 100,
+    "fleet": 10,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 1
+    },
+    "portraitFile": "portraits/1.png"
+  },
+  {
+    "id": 2,
+    "name": "Otto Baynes",
+    "firstName": "Otto",
+    "lastName": "Baynes",
+    "nation": "England",
+    "role": "main character",
+    "canVanish": false,
+    "age": 39,
+    "attributes": {
+      "leadership": 92,
+      "seamanship": 72,
+      "knowledge": 61,
+      "intuition": 43,
+      "courage": 88,
+      "swordsmanship": 86,
+      "charm": 82,
+      "luck": null
+    },
+    "navigationLevel": 10,
+    "battleLevel": 12,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 100,
+    "fleet": 30,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 2
+    },
+    "portraitFile": "portraits/2.png"
+  },
+  {
+    "id": 3,
+    "name": "Ernst Von Bohr",
+    "firstName": "Ernst",
+    "lastName": "Von Bohr",
+    "nation": "Holland",
+    "role": "main character",
+    "canVanish": false,
+    "age": 23,
+    "attributes": {
+      "leadership": 78,
+      "seamanship": 92,
+      "knowledge": 86,
+      "intuition": 82,
+      "courage": 62,
+      "swordsmanship": 53,
+      "charm": 90,
+      "luck": null
+    },
+    "navigationLevel": 11,
+    "battleLevel": 1,
+    "skills": [
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": 50,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 3
+    },
+    "portraitFile": "portraits/3.png"
+  },
+  {
+    "id": 4,
+    "name": "Pietro Conti",
+    "firstName": "Pietro",
+    "lastName": "Conti",
+    "nation": "Italy",
+    "role": "main character",
+    "canVanish": false,
+    "age": 33,
+    "attributes": {
+      "leadership": 84,
+      "seamanship": 80,
+      "knowledge": 75,
+      "intuition": 87,
+      "courage": 53,
+      "swordsmanship": 61,
+      "charm": 81,
+      "luck": null
+    },
+    "navigationLevel": 4,
+    "battleLevel": 1,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": 40,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 4
+    },
+    "portraitFile": "portraits/4.png"
+  },
+  {
+    "id": 5,
+    "name": "Ali Vezas",
+    "firstName": "Ali",
+    "lastName": "Vezas",
+    "nation": "Turkey",
+    "role": "main character",
+    "canVanish": false,
+    "age": 19,
+    "attributes": {
+      "leadership": 80,
+      "seamanship": 86,
+      "knowledge": 84,
+      "intuition": 65,
+      "courage": 53,
+      "swordsmanship": 42,
+      "charm": 80,
+      "luck": null
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Negotiation",
+      "Accounting"
+    ],
+    "loyalty": 100,
+    "fleet": 20,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 5
+    },
+    "portraitFile": "portraits/5.png"
+  },
+  {
+    "id": 6,
+    "name": "Simon Sekeira",
+    "firstName": "Simon",
+    "lastName": "Sekeira",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 24,
+    "attributes": {
+      "leadership": 74,
+      "seamanship": 74,
+      "knowledge": 86,
+      "intuition": 53,
+      "courage": 77,
+      "swordsmanship": 61,
+      "charm": 87,
+      "luck": 64
+    },
+    "navigationLevel": 14,
+    "battleLevel": 15,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 1,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 61
+    },
+    "portraitFile": "portraits/6.png"
+  },
+  {
+    "id": 7,
+    "name": "Louis Costa",
+    "firstName": "Louis",
+    "lastName": "Costa",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 32,
+    "attributes": {
+      "leadership": 80,
+      "seamanship": 51,
+      "knowledge": 86,
+      "intuition": 89,
+      "courage": 52,
+      "swordsmanship": 89,
+      "charm": 59,
+      "luck": 89
+    },
+    "navigationLevel": 17,
+    "battleLevel": 17,
+    "skills": [
+      "Accounting",
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 2,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 62
+    },
+    "portraitFile": "portraits/7.png"
+  },
+  {
+    "id": 8,
+    "name": "Lorenzo Peron",
+    "firstName": "Lorenzo",
+    "lastName": "Peron",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 33,
+    "attributes": {
+      "leadership": 81,
+      "seamanship": 78,
+      "knowledge": 57,
+      "intuition": 83,
+      "courage": 87,
+      "swordsmanship": 70,
+      "charm": 55,
+      "luck": 86
+    },
+    "navigationLevel": 11,
+    "battleLevel": 11,
+    "skills": [
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": 3,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC824"
+    },
+    "portraitFile": "portraits/8.png"
+  },
+  {
+    "id": 9,
+    "name": "Ropao Feleira",
+    "firstName": "Ropao",
+    "lastName": "Feleira",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 20,
+    "attributes": {
+      "leadership": 50,
+      "seamanship": 82,
+      "knowledge": 68,
+      "intuition": 59,
+      "courage": 63,
+      "swordsmanship": 80,
+      "charm": 84,
+      "luck": 59
+    },
+    "navigationLevel": 11,
+    "battleLevel": 12,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 4,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD8BE"
+    },
+    "portraitFile": "portraits/9.png"
+  },
+  {
+    "id": 10,
+    "name": "Raphael Selran",
+    "firstName": "Raphael",
+    "lastName": "Selran",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 36,
+    "attributes": {
+      "leadership": 77,
+      "seamanship": 64,
+      "knowledge": 83,
+      "intuition": 74,
+      "courage": 73,
+      "swordsmanship": 73,
+      "charm": 79,
+      "luck": 83
+    },
+    "navigationLevel": 15,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 5,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 63
+    },
+    "portraitFile": "portraits/10.png"
+  },
+  {
+    "id": 11,
+    "name": "Diego Souson",
+    "firstName": "Diego",
+    "lastName": "Souson",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 36,
+    "attributes": {
+      "leadership": 51,
+      "seamanship": 74,
+      "knowledge": 63,
+      "intuition": 64,
+      "courage": 50,
+      "swordsmanship": 83,
+      "charm": 89,
+      "luck": 63
+    },
+    "navigationLevel": 9,
+    "battleLevel": 11,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": 6,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE785"
+    },
+    "portraitFile": "portraits/11.png"
+  },
+  {
+    "id": 12,
+    "name": "Alfonse Andlade",
+    "firstName": "Alfonse",
+    "lastName": "Andlade",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 31,
+    "attributes": {
+      "leadership": 59,
+      "seamanship": 82,
+      "knowledge": 75,
+      "intuition": 84,
+      "courage": 52,
+      "swordsmanship": 78,
+      "charm": 85,
+      "luck": 58
+    },
+    "navigationLevel": 9,
+    "battleLevel": 11,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 7,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCAE2"
+    },
+    "portraitFile": "portraits/12.png"
+  },
+  {
+    "id": 13,
+    "name": "Garcia Alvarao",
+    "firstName": "Garcia",
+    "lastName": "Alvarao",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 28,
+    "attributes": {
+      "leadership": 77,
+      "seamanship": 75,
+      "knowledge": 89,
+      "intuition": 78,
+      "courage": 55,
+      "swordsmanship": 85,
+      "charm": 52,
+      "luck": 85
+    },
+    "navigationLevel": 14,
+    "battleLevel": 16,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 8,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 64
+    },
+    "portraitFile": "portraits/13.png"
+  },
+  {
+    "id": 14,
+    "name": "Duarte Silveira",
+    "firstName": "Duarte",
+    "lastName": "Silveira",
+    "nation": "Portugal",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 30,
+    "attributes": {
+      "leadership": 85,
+      "seamanship": 57,
+      "knowledge": 80,
+      "intuition": 81,
+      "courage": 52,
+      "swordsmanship": 73,
+      "charm": 52,
+      "luck": 75
+    },
+    "navigationLevel": 8,
+    "battleLevel": 8,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 9,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFD6C"
+    },
+    "portraitFile": "portraits/14.png"
+  },
+  {
+    "id": 15,
+    "name": "Esteban Ortega",
+    "firstName": "Esteban",
+    "lastName": "Ortega",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 23,
+    "attributes": {
+      "leadership": 73,
+      "seamanship": 54,
+      "knowledge": 78,
+      "intuition": 82,
+      "courage": 78,
+      "swordsmanship": 55,
+      "charm": 87,
+      "luck": 51
+    },
+    "navigationLevel": 14,
+    "battleLevel": 15,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 11,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 65
+    },
+    "portraitFile": "portraits/15.png"
+  },
+  {
+    "id": 16,
+    "name": "Carlos Aragon",
+    "firstName": "Carlos",
+    "lastName": "Aragon",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 37,
+    "attributes": {
+      "leadership": 58,
+      "seamanship": 87,
+      "knowledge": 50,
+      "intuition": 58,
+      "courage": 56,
+      "swordsmanship": 67,
+      "charm": 77,
+      "luck": 52
+    },
+    "navigationLevel": 10,
+    "battleLevel": 8,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 12,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xECD6"
+    },
+    "portraitFile": "portraits/16.png"
+  },
+  {
+    "id": 17,
+    "name": "Ricardo Zapata",
+    "firstName": "Ricardo",
+    "lastName": "Zapata",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 25,
+    "attributes": {
+      "leadership": 60,
+      "seamanship": 61,
+      "knowledge": 88,
+      "intuition": 55,
+      "courage": 86,
+      "swordsmanship": 70,
+      "charm": 89,
+      "luck": 74
+    },
+    "navigationLevel": 8,
+    "battleLevel": 10,
+    "skills": [
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": 13,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF2AF"
+    },
+    "portraitFile": "portraits/17.png"
+  },
+  {
+    "id": 18,
+    "name": "Juan Santana",
+    "firstName": "Juan",
+    "lastName": "Santana",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 29,
+    "attributes": {
+      "leadership": 62,
+      "seamanship": 65,
+      "knowledge": 83,
+      "intuition": 60,
+      "courage": 62,
+      "swordsmanship": 59,
+      "charm": 78,
+      "luck": 72
+    },
+    "navigationLevel": 13,
+    "battleLevel": 16,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 14,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 66
+    },
+    "portraitFile": "portraits/18.png"
+  },
+  {
+    "id": 19,
+    "name": "Tonio Burciaga",
+    "firstName": "Tonio",
+    "lastName": "Burciaga",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 32,
+    "attributes": {
+      "leadership": 79,
+      "seamanship": 51,
+      "knowledge": 73,
+      "intuition": 69,
+      "courage": 77,
+      "swordsmanship": 71,
+      "charm": 86,
+      "luck": 88
+    },
+    "navigationLevel": 16,
+    "battleLevel": 17,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 15,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 67
+    },
+    "portraitFile": "portraits/19.png"
+  },
+  {
+    "id": 20,
+    "name": "Hugo Montoya",
+    "firstName": "Hugo",
+    "lastName": "Montoya",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 29,
+    "attributes": {
+      "leadership": 65,
+      "seamanship": 72,
+      "knowledge": 54,
+      "intuition": 71,
+      "courage": 53,
+      "swordsmanship": 63,
+      "charm": 55,
+      "luck": 84
+    },
+    "navigationLevel": 16,
+    "battleLevel": 17,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 16,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 68
+    },
+    "portraitFile": "portraits/20.png"
+  },
+  {
+    "id": 21,
+    "name": "Xavier Navarro",
+    "firstName": "Xavier",
+    "lastName": "Navarro",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 41,
+    "attributes": {
+      "leadership": 50,
+      "seamanship": 55,
+      "knowledge": 66,
+      "intuition": 66,
+      "courage": 59,
+      "swordsmanship": 79,
+      "charm": 75,
+      "luck": 74
+    },
+    "navigationLevel": 9,
+    "battleLevel": 10,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 17,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE953"
+    },
+    "portraitFile": "portraits/21.png"
+  },
+  {
+    "id": 22,
+    "name": "Bernal Loyola",
+    "firstName": "Bernal",
+    "lastName": "Loyola",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 19,
+    "attributes": {
+      "leadership": 65,
+      "seamanship": 67,
+      "knowledge": 50,
+      "intuition": 52,
+      "courage": 51,
+      "swordsmanship": 86,
+      "charm": 83,
+      "luck": 56
+    },
+    "navigationLevel": 11,
+    "battleLevel": 11,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 18,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xDF91"
+    },
+    "portraitFile": "portraits/22.png"
+  },
+  {
+    "id": 23,
+    "name": "Hernan Chavez",
+    "firstName": "Hernan",
+    "lastName": "Chavez",
+    "nation": "Spain",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 29,
+    "attributes": {
+      "leadership": 88,
+      "seamanship": 63,
+      "knowledge": 75,
+      "intuition": 83,
+      "courage": 71,
+      "swordsmanship": 65,
+      "charm": 89,
+      "luck": 87
+    },
+    "navigationLevel": 16,
+    "battleLevel": 16,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 19,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 69
+    },
+    "portraitFile": "portraits/23.png"
+  },
+  {
+    "id": 24,
+    "name": "Yazid Shabbaz",
+    "firstName": "Yazid",
+    "lastName": "Shabbaz",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 27,
+    "attributes": {
+      "leadership": 70,
+      "seamanship": 77,
+      "knowledge": 65,
+      "intuition": 85,
+      "courage": 77,
+      "swordsmanship": 52,
+      "charm": 51,
+      "luck": 58
+    },
+    "navigationLevel": 12,
+    "battleLevel": 11,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 21,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD649"
+    },
+    "portraitFile": "portraits/24.png"
+  },
+  {
+    "id": 25,
+    "name": "Malik Yasale",
+    "firstName": "Malik",
+    "lastName": "Yasale",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 25,
+    "attributes": {
+      "leadership": 57,
+      "seamanship": 61,
+      "knowledge": 79,
+      "intuition": 70,
+      "courage": 76,
+      "swordsmanship": 84,
+      "charm": 55,
+      "luck": 86
+    },
+    "navigationLevel": 10,
+    "battleLevel": 8,
+    "skills": [
+      "Negotiation",
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": 22,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xEDF2"
+    },
+    "portraitFile": "portraits/25.png"
+  },
+  {
+    "id": 26,
+    "name": "Palah Abdul",
+    "firstName": "Palah",
+    "lastName": "Abdul",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 27,
+    "attributes": {
+      "leadership": 71,
+      "seamanship": 65,
+      "knowledge": 87,
+      "intuition": 79,
+      "courage": 85,
+      "swordsmanship": 77,
+      "charm": 86,
+      "luck": 72
+    },
+    "navigationLevel": 17,
+    "battleLevel": 14,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 23,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 70
+    },
+    "portraitFile": "portraits/26.png"
+  },
+  {
+    "id": 27,
+    "name": "Marwan Hazan",
+    "firstName": "Marwan",
+    "lastName": "Hazan",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 17,
+    "attributes": {
+      "leadership": 76,
+      "seamanship": 70,
+      "knowledge": 59,
+      "intuition": 60,
+      "courage": 73,
+      "swordsmanship": 89,
+      "charm": 88,
+      "luck": 77
+    },
+    "navigationLevel": 14,
+    "battleLevel": 17,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 24,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 71
+    },
+    "portraitFile": "portraits/27.png"
+  },
+  {
+    "id": 28,
+    "name": "Rashid Jabbar",
+    "firstName": "Rashid",
+    "lastName": "Jabbar",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 28,
+    "attributes": {
+      "leadership": 83,
+      "seamanship": 63,
+      "knowledge": 80,
+      "intuition": 58,
+      "courage": 60,
+      "swordsmanship": 67,
+      "charm": 68,
+      "luck": 78
+    },
+    "navigationLevel": 14,
+    "battleLevel": 16,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 25,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 72
+    },
+    "portraitFile": "portraits/28.png"
+  },
+  {
+    "id": 29,
+    "name": "Walid Kemal",
+    "firstName": "Walid",
+    "lastName": "Kemal",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 36,
+    "attributes": {
+      "leadership": 67,
+      "seamanship": 72,
+      "knowledge": 68,
+      "intuition": 52,
+      "courage": 53,
+      "swordsmanship": 58,
+      "charm": 77,
+      "luck": 62
+    },
+    "navigationLevel": 15,
+    "battleLevel": 17,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 26,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 73
+    },
+    "portraitFile": "portraits/29.png"
+  },
+  {
+    "id": 30,
+    "name": "Afmed Muhiddin",
+    "firstName": "Afmed",
+    "lastName": "Muhiddin",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 32,
+    "attributes": {
+      "leadership": 72,
+      "seamanship": 64,
+      "knowledge": 68,
+      "intuition": 62,
+      "courage": 68,
+      "swordsmanship": 84,
+      "charm": 75,
+      "luck": 89
+    },
+    "navigationLevel": 11,
+    "battleLevel": 12,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 27,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xDAF2"
+    },
+    "portraitFile": "portraits/30.png"
+  },
+  {
+    "id": 31,
+    "name": "Sallah Iskal",
+    "firstName": "Sallah",
+    "lastName": "Iskal",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 42,
+    "attributes": {
+      "leadership": 73,
+      "seamanship": 65,
+      "knowledge": 69,
+      "intuition": 89,
+      "courage": 66,
+      "swordsmanship": 58,
+      "charm": 81,
+      "luck": 60
+    },
+    "navigationLevel": 9,
+    "battleLevel": 8,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 28,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC1BC"
+    },
+    "portraitFile": "portraits/31.png"
+  },
+  {
+    "id": 32,
+    "name": "Siddarth Kebin",
+    "firstName": "Siddarth",
+    "lastName": "Kebin",
+    "nation": "Turkey",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 20,
+    "attributes": {
+      "leadership": 69,
+      "seamanship": 84,
+      "knowledge": 74,
+      "intuition": 62,
+      "courage": 85,
+      "swordsmanship": 72,
+      "charm": 83,
+      "luck": 63
+    },
+    "navigationLevel": 13,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 29,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 74
+    },
+    "portraitFile": "portraits/32.png"
+  },
+  {
+    "id": 33,
+    "name": "Joseph Eastman",
+    "firstName": "Joseph",
+    "lastName": "Eastman",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 35,
+    "attributes": {
+      "leadership": 50,
+      "seamanship": 51,
+      "knowledge": 81,
+      "intuition": 73,
+      "courage": 73,
+      "swordsmanship": 54,
+      "charm": 81,
+      "luck": 55
+    },
+    "navigationLevel": 14,
+    "battleLevel": 15,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 31,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 75
+    },
+    "portraitFile": "portraits/33.png"
+  },
+  {
+    "id": 34,
+    "name": "Thomas Grisham",
+    "firstName": "Thomas",
+    "lastName": "Grisham",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 39,
+    "attributes": {
+      "leadership": 64,
+      "seamanship": 55,
+      "knowledge": 58,
+      "intuition": 51,
+      "courage": 86,
+      "swordsmanship": 64,
+      "charm": 86,
+      "luck": 66
+    },
+    "navigationLevel": 8,
+    "battleLevel": 11,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 32,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE6E9"
+    },
+    "portraitFile": "portraits/34.png"
+  },
+  {
+    "id": 35,
+    "name": "Colin Lowe",
+    "firstName": "Colin",
+    "lastName": "Lowe",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 18,
+    "attributes": {
+      "leadership": 89,
+      "seamanship": 85,
+      "knowledge": 70,
+      "intuition": 88,
+      "courage": 72,
+      "swordsmanship": 67,
+      "charm": 83,
+      "luck": 78
+    },
+    "navigationLevel": 17,
+    "battleLevel": 13,
+    "skills": [
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 33,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 76
+    },
+    "portraitFile": "portraits/35.png"
+  },
+  {
+    "id": 36,
+    "name": "Edmund Harvey",
+    "firstName": "Edmund",
+    "lastName": "Harvey",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 36,
+    "attributes": {
+      "leadership": 83,
+      "seamanship": 52,
+      "knowledge": 77,
+      "intuition": 68,
+      "courage": 68,
+      "swordsmanship": 71,
+      "charm": 62,
+      "luck": 73
+    },
+    "navigationLevel": 9,
+    "battleLevel": 8,
+    "skills": [
+      "Negotiation"
+    ],
+    "loyalty": 0,
+    "fleet": 34,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC1EB"
+    },
+    "portraitFile": "portraits/36.png"
+  },
+  {
+    "id": 37,
+    "name": "Robert Wilde",
+    "firstName": "Robert",
+    "lastName": "Wilde",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 26,
+    "attributes": {
+      "leadership": 77,
+      "seamanship": 64,
+      "knowledge": 73,
+      "intuition": 67,
+      "courage": 69,
+      "swordsmanship": 54,
+      "charm": 65,
+      "luck": 82
+    },
+    "navigationLevel": 14,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 35,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 77
+    },
+    "portraitFile": "portraits/37.png"
+  },
+  {
+    "id": 38,
+    "name": "Victor Russell",
+    "firstName": "Victor",
+    "lastName": "Russell",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 42,
+    "attributes": {
+      "leadership": 73,
+      "seamanship": 56,
+      "knowledge": 53,
+      "intuition": 66,
+      "courage": 51,
+      "swordsmanship": 64,
+      "charm": 74,
+      "luck": 80
+    },
+    "navigationLevel": 16,
+    "battleLevel": 13,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 36,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 78
+    },
+    "portraitFile": "portraits/38.png"
+  },
+  {
+    "id": 39,
+    "name": "William Clive",
+    "firstName": "William",
+    "lastName": "Clive",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 38,
+    "attributes": {
+      "leadership": 52,
+      "seamanship": 72,
+      "knowledge": 77,
+      "intuition": 57,
+      "courage": 73,
+      "swordsmanship": 78,
+      "charm": 55,
+      "luck": 83
+    },
+    "navigationLevel": 11,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 37,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCBB3"
+    },
+    "portraitFile": "portraits/39.png"
+  },
+  {
+    "id": 40,
+    "name": "Walter Laurence",
+    "firstName": "Walter",
+    "lastName": "Laurence",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 35,
+    "attributes": {
+      "leadership": 66,
+      "seamanship": 64,
+      "knowledge": 67,
+      "intuition": 51,
+      "courage": 50,
+      "swordsmanship": 66,
+      "charm": 85,
+      "luck": 53
+    },
+    "navigationLevel": 8,
+    "battleLevel": 8,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 38,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xEEA6"
+    },
+    "portraitFile": "portraits/40.png"
+  },
+  {
+    "id": 41,
+    "name": "Charles Grafton",
+    "firstName": "Charles",
+    "lastName": "Grafton",
+    "nation": "England",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 32,
+    "attributes": {
+      "leadership": 82,
+      "seamanship": 64,
+      "knowledge": 58,
+      "intuition": 50,
+      "courage": 59,
+      "swordsmanship": 56,
+      "charm": 68,
+      "luck": 58
+    },
+    "navigationLevel": 11,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 39,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD2DB"
+    },
+    "portraitFile": "portraits/41.png"
+  },
+  {
+    "id": 42,
+    "name": "Guido Benzo",
+    "firstName": "Guido",
+    "lastName": "Benzo",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 28,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 50,
+      "knowledge": 64,
+      "intuition": 65,
+      "courage": 61,
+      "swordsmanship": 75,
+      "charm": 72,
+      "luck": 73
+    },
+    "navigationLevel": 16,
+    "battleLevel": 17,
+    "skills": [
+      "Negotiation",
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 41,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 79
+    },
+    "portraitFile": "portraits/42.png"
+  },
+  {
+    "id": 43,
+    "name": "Jossepi Arleo",
+    "firstName": "Jossepi",
+    "lastName": "Arleo",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 26,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 52,
+      "knowledge": 50,
+      "intuition": 72,
+      "courage": 80,
+      "swordsmanship": 69,
+      "charm": 78,
+      "luck": 63
+    },
+    "navigationLevel": 12,
+    "battleLevel": 10,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 42,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD53C"
+    },
+    "portraitFile": "portraits/43.png"
+  },
+  {
+    "id": 44,
+    "name": "Santino Amadio",
+    "firstName": "Santino",
+    "lastName": "Amadio",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 45,
+    "attributes": {
+      "leadership": 81,
+      "seamanship": 78,
+      "knowledge": 56,
+      "intuition": 84,
+      "courage": 60,
+      "swordsmanship": 74,
+      "charm": 56,
+      "luck": 62
+    },
+    "navigationLevel": 12,
+    "battleLevel": 10,
+    "skills": [
+      "Negotiation"
+    ],
+    "loyalty": 0,
+    "fleet": 43,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFE88"
+    },
+    "portraitFile": "portraits/44.png"
+  },
+  {
+    "id": 45,
+    "name": "Giovanni Aldente",
+    "firstName": "Giovanni",
+    "lastName": "Aldente",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 21,
+    "attributes": {
+      "leadership": 50,
+      "seamanship": 64,
+      "knowledge": 81,
+      "intuition": 71,
+      "courage": 86,
+      "swordsmanship": 51,
+      "charm": 64,
+      "luck": 52
+    },
+    "navigationLevel": 15,
+    "battleLevel": 16,
+    "skills": [
+      "Negotiation",
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 44,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 80
+    },
+    "portraitFile": "portraits/45.png"
+  },
+  {
+    "id": 46,
+    "name": "Andrea Glimani",
+    "firstName": "Andrea",
+    "lastName": "Glimani",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 21,
+    "attributes": {
+      "leadership": 89,
+      "seamanship": 66,
+      "knowledge": 74,
+      "intuition": 57,
+      "courage": 89,
+      "swordsmanship": 78,
+      "charm": 78,
+      "luck": 79
+    },
+    "navigationLevel": 9,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": 45,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 81
+    },
+    "portraitFile": "portraits/46.png"
+  },
+  {
+    "id": 47,
+    "name": "Gabriel Canolli",
+    "firstName": "Gabriel",
+    "lastName": "Canolli",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 26,
+    "attributes": {
+      "leadership": 69,
+      "seamanship": 86,
+      "knowledge": 51,
+      "intuition": 62,
+      "courage": 71,
+      "swordsmanship": 74,
+      "charm": 52,
+      "luck": 66
+    },
+    "navigationLevel": 11,
+    "battleLevel": 12,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 46,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF90C"
+    },
+    "portraitFile": "portraits/47.png"
+  },
+  {
+    "id": 48,
+    "name": "Luigi Mangia",
+    "firstName": "Luigi",
+    "lastName": "Mangia",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 28,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 60,
+      "knowledge": 86,
+      "intuition": 89,
+      "courage": 69,
+      "swordsmanship": 76,
+      "charm": 81,
+      "luck": 50
+    },
+    "navigationLevel": 20,
+    "battleLevel": 21,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 47,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCF3E"
+    },
+    "portraitFile": "portraits/48.png"
+  },
+  {
+    "id": 49,
+    "name": "Vittorio Doria",
+    "firstName": "Vittorio",
+    "lastName": "Doria",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 28,
+    "attributes": {
+      "leadership": 83,
+      "seamanship": 73,
+      "knowledge": 87,
+      "intuition": 55,
+      "courage": 71,
+      "swordsmanship": 68,
+      "charm": 77,
+      "luck": 52
+    },
+    "navigationLevel": 27,
+    "battleLevel": 30,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 48,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 82
+    },
+    "portraitFile": "portraits/49.png"
+  },
+  {
+    "id": 50,
+    "name": "Columbo Vacca",
+    "firstName": "Columbo",
+    "lastName": "Vacca",
+    "nation": "Italy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 45,
+    "attributes": {
+      "leadership": 67,
+      "seamanship": 81,
+      "knowledge": 56,
+      "intuition": 61,
+      "courage": 50,
+      "swordsmanship": 62,
+      "charm": 78,
+      "luck": 87
+    },
+    "navigationLevel": 9,
+    "battleLevel": 9,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 49,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC099"
+    },
+    "portraitFile": "portraits/50.png"
+  },
+  {
+    "id": 51,
+    "name": "Hugo Oljack",
+    "firstName": "Hugo",
+    "lastName": "Oljack",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 31,
+    "attributes": {
+      "leadership": 64,
+      "seamanship": 82,
+      "knowledge": 85,
+      "intuition": 73,
+      "courage": 62,
+      "swordsmanship": 56,
+      "charm": 54,
+      "luck": 52
+    },
+    "navigationLevel": 13,
+    "battleLevel": 15,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 51,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 83
+    },
+    "portraitFile": "portraits/51.png"
+  },
+  {
+    "id": 52,
+    "name": "Marion Glotis",
+    "firstName": "Marion",
+    "lastName": "Glotis",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 29,
+    "attributes": {
+      "leadership": 89,
+      "seamanship": 89,
+      "knowledge": 52,
+      "intuition": 88,
+      "courage": 65,
+      "swordsmanship": 59,
+      "charm": 72,
+      "luck": 50
+    },
+    "navigationLevel": 10,
+    "battleLevel": 11,
+    "skills": [
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 52,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC124"
+    },
+    "portraitFile": "portraits/52.png"
+  },
+  {
+    "id": 53,
+    "name": "Jules Huigen",
+    "firstName": "Jules",
+    "lastName": "Huigen",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 44,
+    "attributes": {
+      "leadership": 68,
+      "seamanship": 56,
+      "knowledge": 70,
+      "intuition": 76,
+      "courage": 54,
+      "swordsmanship": 60,
+      "charm": 71,
+      "luck": 63
+    },
+    "navigationLevel": 9,
+    "battleLevel": 10,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 53,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF05E"
+    },
+    "portraitFile": "portraits/53.png"
+  },
+  {
+    "id": 54,
+    "name": "Maurice Laiden",
+    "firstName": "Maurice",
+    "lastName": "Laiden",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 35,
+    "attributes": {
+      "leadership": 62,
+      "seamanship": 50,
+      "knowledge": 58,
+      "intuition": 82,
+      "courage": 66,
+      "swordsmanship": 75,
+      "charm": 58,
+      "luck": 89
+    },
+    "navigationLevel": 12,
+    "battleLevel": 11,
+    "skills": [
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 54,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC40E"
+    },
+    "portraitFile": "portraits/54.png"
+  },
+  {
+    "id": 55,
+    "name": "Leonie Van Fuyk",
+    "firstName": "Leonie",
+    "lastName": "Van Fuyk",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 43,
+    "attributes": {
+      "leadership": 61,
+      "seamanship": 70,
+      "knowledge": 57,
+      "intuition": 73,
+      "courage": 50,
+      "swordsmanship": 60,
+      "charm": 57,
+      "luck": 68
+    },
+    "navigationLevel": 10,
+    "battleLevel": 8,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 55,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC91D"
+    },
+    "portraitFile": "portraits/55.png"
+  },
+  {
+    "id": 56,
+    "name": "Vilem Hein",
+    "firstName": "Vilem",
+    "lastName": "Hein",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 30,
+    "attributes": {
+      "leadership": 55,
+      "seamanship": 89,
+      "knowledge": 86,
+      "intuition": 64,
+      "courage": 88,
+      "swordsmanship": 69,
+      "charm": 68,
+      "luck": 73
+    },
+    "navigationLevel": 15,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 56,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 84
+    },
+    "portraitFile": "portraits/56.png"
+  },
+  {
+    "id": 57,
+    "name": "Julian Felmer",
+    "firstName": "Julian",
+    "lastName": "Felmer",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 21,
+    "attributes": {
+      "leadership": 68,
+      "seamanship": 83,
+      "knowledge": 61,
+      "intuition": 52,
+      "courage": 56,
+      "swordsmanship": 62,
+      "charm": 85,
+      "luck": 70
+    },
+    "navigationLevel": 12,
+    "battleLevel": 8,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 57,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 85
+    },
+    "portraitFile": "portraits/57.png"
+  },
+  {
+    "id": 58,
+    "name": "Gordon Hendrick",
+    "firstName": "Gordon",
+    "lastName": "Hendrick",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 33,
+    "attributes": {
+      "leadership": 61,
+      "seamanship": 57,
+      "knowledge": 56,
+      "intuition": 88,
+      "courage": 81,
+      "swordsmanship": 67,
+      "charm": 82,
+      "luck": 52
+    },
+    "navigationLevel": 8,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 58,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCD07"
+    },
+    "portraitFile": "portraits/58.png"
+  },
+  {
+    "id": 59,
+    "name": "Jacques Broom",
+    "firstName": "Jacques",
+    "lastName": "Broom",
+    "nation": "Holland",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 26,
+    "attributes": {
+      "leadership": 78,
+      "seamanship": 69,
+      "knowledge": 50,
+      "intuition": 69,
+      "courage": 51,
+      "swordsmanship": 56,
+      "charm": 60,
+      "luck": 85
+    },
+    "navigationLevel": 13,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 59,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 86
+    },
+    "portraitFile": "portraits/59.png"
+  },
+  {
+    "id": 60,
+    "name": "Antonio Khan",
+    "firstName": "Antonio",
+    "lastName": "Khan",
+    "nation": "Portugal",
+    "role": "story fleet",
+    "canVanish": false,
+    "age": 44,
+    "attributes": {
+      "leadership": 81,
+      "seamanship": 78,
+      "knowledge": 89,
+      "intuition": 73,
+      "courage": 68,
+      "swordsmanship": 80,
+      "charm": 70,
+      "luck": 51
+    },
+    "navigationLevel": 7,
+    "battleLevel": 16,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 60,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 87
+    },
+    "portraitFile": "portraits/60.png"
+  },
+  {
+    "id": 61,
+    "name": "Pierre Lugulan",
+    "firstName": "Pierre",
+    "lastName": "Lugulan",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 37,
+    "attributes": {
+      "leadership": 86,
+      "seamanship": 74,
+      "knowledge": 80,
+      "intuition": 55,
+      "courage": 81,
+      "swordsmanship": 50,
+      "charm": 77,
+      "luck": 65
+    },
+    "navigationLevel": 9,
+    "battleLevel": 12,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 62,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCDB8"
+    },
+    "portraitFile": "portraits/61.png"
+  },
+  {
+    "id": 62,
+    "name": "Louis Scott",
+    "firstName": "Louis",
+    "lastName": "Scott",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 20,
+    "attributes": {
+      "leadership": 68,
+      "seamanship": 76,
+      "knowledge": 77,
+      "intuition": 61,
+      "courage": 73,
+      "swordsmanship": 78,
+      "charm": 59,
+      "luck": 73
+    },
+    "navigationLevel": 11,
+    "battleLevel": 16,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 63,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD547"
+    },
+    "portraitFile": "portraits/62.png"
+  },
+  {
+    "id": 63,
+    "name": "John Davis",
+    "firstName": "John",
+    "lastName": "Davis",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 42,
+    "attributes": {
+      "leadership": 85,
+      "seamanship": 56,
+      "knowledge": 71,
+      "intuition": 54,
+      "courage": 86,
+      "swordsmanship": 60,
+      "charm": 79,
+      "luck": 71
+    },
+    "navigationLevel": 10,
+    "battleLevel": 14,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 64,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD4DF"
+    },
+    "portraitFile": "portraits/63.png"
+  },
+  {
+    "id": 64,
+    "name": "Khayr ad-Din",
+    "firstName": "Khayr",
+    "lastName": "ad-Din",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 36,
+    "attributes": {
+      "leadership": 93,
+      "seamanship": 76,
+      "knowledge": 70,
+      "intuition": 79,
+      "courage": 89,
+      "swordsmanship": 93,
+      "charm": 41,
+      "luck": 70
+    },
+    "navigationLevel": 18,
+    "battleLevel": 32,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 65,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 88
+    },
+    "portraitFile": "portraits/64.png"
+  },
+  {
+    "id": 65,
+    "name": "Idin Leis",
+    "firstName": "Idin",
+    "lastName": "Leis",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 32,
+    "attributes": {
+      "leadership": 78,
+      "seamanship": 66,
+      "knowledge": 86,
+      "intuition": 70,
+      "courage": 74,
+      "swordsmanship": 85,
+      "charm": 68,
+      "luck": 54
+    },
+    "navigationLevel": 16,
+    "battleLevel": 30,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": 66,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 89
+    },
+    "portraitFile": "portraits/65.png"
+  },
+  {
+    "id": 66,
+    "name": "Mohommed Syarook",
+    "firstName": "Mohommed",
+    "lastName": "Syarook",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 28,
+    "attributes": {
+      "leadership": 87,
+      "seamanship": 78,
+      "knowledge": 78,
+      "intuition": 66,
+      "courage": 85,
+      "swordsmanship": 92,
+      "charm": 76,
+      "luck": 87
+    },
+    "navigationLevel": 20,
+    "battleLevel": 31,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 67,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 90
+    },
+    "portraitFile": "portraits/66.png"
+  },
+  {
+    "id": 67,
+    "name": "Ulgu Ali",
+    "firstName": "Ulgu",
+    "lastName": "Ali",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": false,
+    "age": 35,
+    "attributes": {
+      "leadership": 52,
+      "seamanship": 79,
+      "knowledge": 62,
+      "intuition": 88,
+      "courage": 60,
+      "swordsmanship": 74,
+      "charm": 59,
+      "luck": 87
+    },
+    "navigationLevel": 21,
+    "battleLevel": 28,
+    "skills": [
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 68,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 91
+    },
+    "portraitFile": "portraits/67.png"
+  },
+  {
+    "id": 68,
+    "name": "Jack Raccam",
+    "firstName": "Jack",
+    "lastName": "Raccam",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 24,
+    "attributes": {
+      "leadership": 88,
+      "seamanship": 66,
+      "knowledge": 68,
+      "intuition": 88,
+      "courage": 51,
+      "swordsmanship": 78,
+      "charm": 96,
+      "luck": 70
+    },
+    "navigationLevel": 9,
+    "battleLevel": 13,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": 69,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF9B3"
+    },
+    "portraitFile": "portraits/68.png"
+  },
+  {
+    "id": 69,
+    "name": "Rocco Alemkel",
+    "firstName": "Rocco",
+    "lastName": "Alemkel",
+    "nation": "Portugal",
+    "role": "story",
+    "canVanish": false,
+    "age": 65,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 82,
+      "knowledge": 84,
+      "intuition": 90,
+      "courage": 93,
+      "swordsmanship": 92,
+      "charm": 70,
+      "luck": 70
+    },
+    "navigationLevel": 30,
+    "battleLevel": 32,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 31
+    },
+    "portraitFile": "portraits/69.png"
+  },
+  {
+    "id": 70,
+    "name": "Enrico Malione",
+    "firstName": "Enrico",
+    "lastName": "Malione",
+    "nation": "Portugal",
+    "role": "story",
+    "canVanish": false,
+    "age": 24,
+    "attributes": {
+      "leadership": 66,
+      "seamanship": 48,
+      "knowledge": 93,
+      "intuition": 55,
+      "courage": 62,
+      "swordsmanship": 48,
+      "charm": 82,
+      "luck": 100
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Accounting"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 32
+    },
+    "portraitFile": "portraits/70.png"
+  },
+  {
+    "id": 71,
+    "name": "Domingo Manana",
+    "firstName": "Domingo",
+    "lastName": "Manana",
+    "nation": "Portugal",
+    "role": "story",
+    "canVanish": false,
+    "age": 17,
+    "attributes": {
+      "leadership": 60,
+      "seamanship": 68,
+      "knowledge": 58,
+      "intuition": 62,
+      "courage": 81,
+      "swordsmanship": 76,
+      "charm": 90,
+      "luck": 100
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Negotiation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 33
+    },
+    "portraitFile": "portraits/71.png"
+  },
+  {
+    "id": 72,
+    "name": "Emilio Sanude",
+    "firstName": "Emilio",
+    "lastName": "Sanude",
+    "nation": "Spain",
+    "role": "story",
+    "canVanish": false,
+    "age": 20,
+    "attributes": {
+      "leadership": 71,
+      "seamanship": 55,
+      "knowledge": 40,
+      "intuition": 43,
+      "courage": 79,
+      "swordsmanship": 80,
+      "charm": 65,
+      "luck": 70
+    },
+    "navigationLevel": 8,
+    "battleLevel": 11,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 34
+    },
+    "portraitFile": "portraits/72.png"
+  },
+  {
+    "id": 73,
+    "name": "Andreas Paella",
+    "firstName": "Andreas",
+    "lastName": "Paella",
+    "nation": "Spain",
+    "role": "story",
+    "canVanish": false,
+    "age": 26,
+    "attributes": {
+      "leadership": 70,
+      "seamanship": 44,
+      "knowledge": 32,
+      "intuition": 60,
+      "courage": 95,
+      "swordsmanship": 82,
+      "charm": 70,
+      "luck": 80
+    },
+    "navigationLevel": 9,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 35
+    },
+    "portraitFile": "portraits/73.png"
+  },
+  {
+    "id": 74,
+    "name": "Edmund Gilbert",
+    "firstName": "Edmund",
+    "lastName": "Gilbert",
+    "nation": "England",
+    "role": "story",
+    "canVanish": false,
+    "age": 30,
+    "attributes": {
+      "leadership": 62,
+      "seamanship": 52,
+      "knowledge": 90,
+      "intuition": 35,
+      "courage": 37,
+      "swordsmanship": 42,
+      "charm": 55,
+      "luck": 15
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 26
+    },
+    "portraitFile": "portraits/74.png"
+  },
+  {
+    "id": 75,
+    "name": "Matthew Loy",
+    "firstName": "Matthew",
+    "lastName": "Loy",
+    "nation": "England",
+    "role": "story",
+    "canVanish": false,
+    "age": 27,
+    "attributes": {
+      "leadership": 81,
+      "seamanship": 75,
+      "knowledge": 52,
+      "intuition": 74,
+      "courage": 77,
+      "swordsmanship": 70,
+      "charm": 69,
+      "luck": 95
+    },
+    "navigationLevel": 7,
+    "battleLevel": 10,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 36
+    },
+    "portraitFile": "portraits/75.png"
+  },
+  {
+    "id": 76,
+    "name": "Camillo Stefano",
+    "firstName": "Camillo",
+    "lastName": "Stefano",
+    "nation": "Italy",
+    "role": "story",
+    "canVanish": false,
+    "age": 31,
+    "attributes": {
+      "leadership": 71,
+      "seamanship": 72,
+      "knowledge": 66,
+      "intuition": 78,
+      "courage": 51,
+      "swordsmanship": 60,
+      "charm": 68,
+      "luck": 75
+    },
+    "navigationLevel": 3,
+    "battleLevel": 2,
+    "skills": [
+      "Accounting",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 38
+    },
+    "portraitFile": "portraits/76.png"
+  },
+  {
+    "id": 77,
+    "name": "Hans Starten",
+    "firstName": "Hans",
+    "lastName": "Starten",
+    "nation": "Holland",
+    "role": "story",
+    "canVanish": false,
+    "age": 37,
+    "attributes": {
+      "leadership": 74,
+      "seamanship": 85,
+      "knowledge": 80,
+      "intuition": 69,
+      "courage": 42,
+      "swordsmanship": 38,
+      "charm": 71,
+      "luck": 89
+    },
+    "navigationLevel": 10,
+    "battleLevel": 2,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 39
+    },
+    "portraitFile": "portraits/77.png"
+  },
+  {
+    "id": 78,
+    "name": "Salim Jahan",
+    "firstName": "Salim",
+    "lastName": "Jahan",
+    "nation": "Turkey",
+    "role": "story",
+    "canVanish": false,
+    "age": 19,
+    "attributes": {
+      "leadership": 82,
+      "seamanship": 80,
+      "knowledge": 84,
+      "intuition": 44,
+      "courage": 71,
+      "swordsmanship": 79,
+      "charm": 60,
+      "luck": 65
+    },
+    "navigationLevel": 3,
+    "battleLevel": 7,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 100,
+    "fleet": null,
+    "port": null,
+    "portName": null,
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 40
+    },
+    "portraitFile": "portraits/78.png"
+  },
+  {
+    "id": 79,
+    "name": "Pilly Reis",
+    "firstName": "Pilly",
+    "lastName": "Reis",
+    "nation": "Turkey",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 37,
+    "attributes": {
+      "leadership": 80,
+      "seamanship": 100,
+      "knowledge": 100,
+      "intuition": 100,
+      "courage": 68,
+      "swordsmanship": 52,
+      "charm": 74,
+      "luck": 100
+    },
+    "navigationLevel": 60,
+    "battleLevel": 50,
+    "skills": [
+      "Negotiation",
+      "Accounting",
+      "Gunnery",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 2,
+    "portName": "Istanbul",
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 41
+    },
+    "portraitFile": "portraits/79.png"
+  },
+  {
+    "id": 80,
+    "name": "Afmet Glanie",
+    "firstName": "Afmet",
+    "lastName": "Glanie",
+    "nation": "Turkey",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 27,
+    "attributes": {
+      "leadership": 82,
+      "seamanship": 79,
+      "knowledge": 53,
+      "intuition": 78,
+      "courage": 83,
+      "swordsmanship": 58,
+      "charm": 66,
+      "luck": 88
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 18,
+    "portName": "Alexandria",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 48
+    },
+    "portraitFile": "portraits/80.png"
+  },
+  {
+    "id": 81,
+    "name": "Al Fasi",
+    "firstName": "Al",
+    "lastName": "Fasi",
+    "nation": "Turkey",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 19,
+    "attributes": {
+      "leadership": 73,
+      "seamanship": 67,
+      "knowledge": 89,
+      "intuition": 81,
+      "courage": 63,
+      "swordsmanship": 86,
+      "charm": 89,
+      "luck": 74
+    },
+    "navigationLevel": 2,
+    "battleLevel": 3,
+    "skills": [
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 22,
+    "portName": "Tripoli",
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xED12"
+    },
+    "portraitFile": "portraits/81.png"
+  },
+  {
+    "id": 82,
+    "name": "Zaganos Bei",
+    "firstName": "Zaganos",
+    "lastName": "Bei",
+    "nation": "Turkey",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 35,
+    "attributes": {
+      "leadership": 51,
+      "seamanship": 58,
+      "knowledge": 87,
+      "intuition": 82,
+      "courage": 61,
+      "swordsmanship": 88,
+      "charm": 61,
+      "luck": 73
+    },
+    "navigationLevel": 2,
+    "battleLevel": 1,
+    "skills": [
+      "Negotiation",
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 75,
+    "portName": "Cairo",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 49
+    },
+    "portraitFile": "portraits/82.png"
+  },
+  {
+    "id": 83,
+    "name": "Fernan Pinto",
+    "firstName": "Fernan",
+    "lastName": "Pinto",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 19,
+    "attributes": {
+      "leadership": 78,
+      "seamanship": 73,
+      "knowledge": 77,
+      "intuition": 83,
+      "courage": 88,
+      "swordsmanship": 69,
+      "charm": 66,
+      "luck": 42
+    },
+    "navigationLevel": 12,
+    "battleLevel": 7,
+    "skills": [
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 13,
+    "portName": "Venice",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 42
+    },
+    "portraitFile": "portraits/83.png"
+  },
+  {
+    "id": 84,
+    "name": "Roberto Almanzan",
+    "firstName": "Roberto",
+    "lastName": "Almanzan",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 22,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 52,
+      "knowledge": 75,
+      "intuition": 56,
+      "courage": 69,
+      "swordsmanship": 79,
+      "charm": 54,
+      "luck": 88
+    },
+    "navigationLevel": 2,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 8,
+    "portName": "Genoa",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC74D"
+    },
+    "portraitFile": "portraits/84.png"
+  },
+  {
+    "id": 85,
+    "name": "Miguel Solis",
+    "firstName": "Miguel",
+    "lastName": "Solis",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 34,
+    "attributes": {
+      "leadership": 84,
+      "seamanship": 73,
+      "knowledge": 77,
+      "intuition": 84,
+      "courage": 84,
+      "swordsmanship": 54,
+      "charm": 86,
+      "luck": 64
+    },
+    "navigationLevel": 7,
+    "battleLevel": 6,
+    "skills": [
+      "Negotiation",
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 0,
+    "portName": "Lisbon",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 44
+    },
+    "portraitFile": "portraits/85.png"
+  },
+  {
+    "id": 86,
+    "name": "Diego Fagundes",
+    "firstName": "Diego",
+    "lastName": "Fagundes",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 20,
+    "attributes": {
+      "leadership": 53,
+      "seamanship": 83,
+      "knowledge": 64,
+      "intuition": 65,
+      "courage": 76,
+      "swordsmanship": 81,
+      "charm": 88,
+      "luck": 83
+    },
+    "navigationLevel": 6,
+    "battleLevel": 6,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 6,
+    "portName": "Valencia",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xCDC9"
+    },
+    "portraitFile": "portraits/86.png"
+  },
+  {
+    "id": 87,
+    "name": "Dante Peleira",
+    "firstName": "Dante",
+    "lastName": "Peleira",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 39,
+    "attributes": {
+      "leadership": 67,
+      "seamanship": 79,
+      "knowledge": 68,
+      "intuition": 61,
+      "courage": 76,
+      "swordsmanship": 66,
+      "charm": 65,
+      "luck": 61
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 10,
+    "portName": "Naples",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 43
+    },
+    "portraitFile": "portraits/87.png"
+  },
+  {
+    "id": 88,
+    "name": "Manuel Melgoza",
+    "firstName": "Manuel",
+    "lastName": "Melgoza",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 20,
+    "attributes": {
+      "leadership": 65,
+      "seamanship": 83,
+      "knowledge": 67,
+      "intuition": 79,
+      "courage": 60,
+      "swordsmanship": 78,
+      "charm": 71,
+      "luck": 15
+    },
+    "navigationLevel": 2,
+    "battleLevel": 2,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 92,
+    "portName": "Calicut",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE444"
+    },
+    "portraitFile": "portraits/88.png"
+  },
+  {
+    "id": 89,
+    "name": "Cisco Alvarez",
+    "firstName": "Cisco",
+    "lastName": "Alvarez",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 41,
+    "attributes": {
+      "leadership": 51,
+      "seamanship": 74,
+      "knowledge": 67,
+      "intuition": 54,
+      "courage": 57,
+      "swordsmanship": 64,
+      "charm": 74,
+      "luck": 68
+    },
+    "navigationLevel": 5,
+    "battleLevel": 5,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 52,
+    "portName": "Pernambuco",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE6BC"
+    },
+    "portraitFile": "portraits/89.png"
+  },
+  {
+    "id": 90,
+    "name": "Louis Fareiro",
+    "firstName": "Louis",
+    "lastName": "Fareiro",
+    "nation": "Portugal",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 22,
+    "attributes": {
+      "leadership": 58,
+      "seamanship": 55,
+      "knowledge": 62,
+      "intuition": 64,
+      "courage": 58,
+      "swordsmanship": 53,
+      "charm": 63,
+      "luck": 5
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 37,
+    "portName": "Stockholm",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC28C"
+    },
+    "portraitFile": "portraits/90.png"
+  },
+  {
+    "id": 91,
+    "name": "Luka Ullman",
+    "firstName": "Luka",
+    "lastName": "Ullman",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 36,
+    "attributes": {
+      "leadership": 87,
+      "seamanship": 87,
+      "knowledge": 52,
+      "intuition": 74,
+      "courage": 82,
+      "swordsmanship": 85,
+      "charm": 72,
+      "luck": 65
+    },
+    "navigationLevel": 1,
+    "battleLevel": 2,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 3,
+    "portName": "Barcelona",
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 46
+    },
+    "portraitFile": "portraits/91.png"
+  },
+  {
+    "id": 92,
+    "name": "Sabino Balboa",
+    "firstName": "Sabino",
+    "lastName": "Balboa",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 30,
+    "attributes": {
+      "leadership": 87,
+      "seamanship": 77,
+      "knowledge": 60,
+      "intuition": 62,
+      "courage": 85,
+      "swordsmanship": 87,
+      "charm": 71,
+      "luck": 43
+    },
+    "navigationLevel": 13,
+    "battleLevel": 8,
+    "skills": [
+      "Negotiation",
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 77,
+    "portName": "Mecca",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE6A6"
+    },
+    "portraitFile": "portraits/92.png"
+  },
+  {
+    "id": 93,
+    "name": "Benito Gomez",
+    "firstName": "Benito",
+    "lastName": "Gomez",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 25,
+    "attributes": {
+      "leadership": 83,
+      "seamanship": 70,
+      "knowledge": 80,
+      "intuition": 71,
+      "courage": 65,
+      "swordsmanship": 88,
+      "charm": 83,
+      "luck": 77
+    },
+    "navigationLevel": 14,
+    "battleLevel": 12,
+    "skills": [
+      "Accounting",
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 18,
+    "portName": "Alexandria",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 47
+    },
+    "portraitFile": "portraits/93.png"
+  },
+  {
+    "id": 94,
+    "name": "Bernardo Sanchez",
+    "firstName": "Bernardo",
+    "lastName": "Sanchez",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 33,
+    "attributes": {
+      "leadership": 73,
+      "seamanship": 75,
+      "knowledge": 69,
+      "intuition": 78,
+      "courage": 64,
+      "swordsmanship": 54,
+      "charm": 76,
+      "luck": 79
+    },
+    "navigationLevel": 11,
+    "battleLevel": 7,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 1,
+    "portName": "Seville",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 45
+    },
+    "portraitFile": "portraits/94.png"
+  },
+  {
+    "id": 95,
+    "name": "Omar Kashani",
+    "firstName": "Omar",
+    "lastName": "Kashani",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 35,
+    "attributes": {
+      "leadership": 64,
+      "seamanship": 78,
+      "knowledge": 81,
+      "intuition": 84,
+      "courage": 59,
+      "swordsmanship": 61,
+      "charm": 86,
+      "luck": 10
+    },
+    "navigationLevel": 6,
+    "battleLevel": 5,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 42,
+    "portName": "Caracas",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF020"
+    },
+    "portraitFile": "portraits/95.png"
+  },
+  {
+    "id": 96,
+    "name": "Alonzo Oreida",
+    "firstName": "Alonzo",
+    "lastName": "Oreida",
+    "nation": "Spain",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 24,
+    "attributes": {
+      "leadership": 59,
+      "seamanship": 65,
+      "knowledge": 80,
+      "intuition": 71,
+      "courage": 68,
+      "swordsmanship": 53,
+      "charm": 64,
+      "luck": 77
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 0,
+    "portName": "Lisbon",
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xDD04"
+    },
+    "portraitFile": "portraits/96.png"
+  },
+  {
+    "id": 97,
+    "name": "Gus Johnson",
+    "firstName": "Gus",
+    "lastName": "Johnson",
+    "nation": "England",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 19,
+    "attributes": {
+      "leadership": 62,
+      "seamanship": 66,
+      "knowledge": 76,
+      "intuition": 84,
+      "courage": 89,
+      "swordsmanship": 67,
+      "charm": 72,
+      "luck": 54
+    },
+    "navigationLevel": 2,
+    "battleLevel": 3,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 16,
+    "portName": "Athens",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 51
+    },
+    "portraitFile": "portraits/97.png"
+  },
+  {
+    "id": 98,
+    "name": "Lawrence Edwards",
+    "firstName": "Lawrence",
+    "lastName": "Edwards",
+    "nation": "England",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 31,
+    "attributes": {
+      "leadership": 51,
+      "seamanship": 88,
+      "knowledge": 84,
+      "intuition": 66,
+      "courage": 62,
+      "swordsmanship": 52,
+      "charm": 79,
+      "luck": 60
+    },
+    "navigationLevel": 7,
+    "battleLevel": 9,
+    "skills": [
+      "Negotiation",
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 29,
+    "portName": "London",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 50
+    },
+    "portraitFile": "portraits/98.png"
+  },
+  {
+    "id": 99,
+    "name": "Antoine Fitch",
+    "firstName": "Antoine",
+    "lastName": "Fitch",
+    "nation": "England",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 23,
+    "attributes": {
+      "leadership": 85,
+      "seamanship": 76,
+      "knowledge": 51,
+      "intuition": 63,
+      "courage": 73,
+      "swordsmanship": 74,
+      "charm": 84,
+      "luck": 63
+    },
+    "navigationLevel": 2,
+    "battleLevel": 1,
+    "skills": [
+      "Accounting",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 29,
+    "portName": "London",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 52
+    },
+    "portraitFile": "portraits/99.png"
+  },
+  {
+    "id": 100,
+    "name": "Anthony Morgan",
+    "firstName": "Anthony",
+    "lastName": "Morgan",
+    "nation": "England",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 21,
+    "attributes": {
+      "leadership": 66,
+      "seamanship": 87,
+      "knowledge": 67,
+      "intuition": 68,
+      "courage": 65,
+      "swordsmanship": 53,
+      "charm": 78,
+      "luck": 41
+    },
+    "navigationLevel": 2,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 30,
+    "portName": "Bristol",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFA5B"
+    },
+    "portraitFile": "portraits/100.png"
+  },
+  {
+    "id": 101,
+    "name": "Aloiji Jovanni",
+    "firstName": "Aloiji",
+    "lastName": "Jovanni",
+    "nation": "Italy",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 17,
+    "attributes": {
+      "leadership": 61,
+      "seamanship": 85,
+      "knowledge": 89,
+      "intuition": 60,
+      "courage": 70,
+      "swordsmanship": 86,
+      "charm": 76,
+      "luck": 61
+    },
+    "navigationLevel": 14,
+    "battleLevel": 9,
+    "skills": [
+      "Negotiation",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 1,
+    "portName": "Seville",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 53
+    },
+    "portraitFile": "portraits/101.png"
+  },
+  {
+    "id": 102,
+    "name": "Fritz Ramsey",
+    "firstName": "Fritz",
+    "lastName": "Ramsey",
+    "nation": "Italy",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 37,
+    "attributes": {
+      "leadership": 85,
+      "seamanship": 71,
+      "knowledge": 80,
+      "intuition": 75,
+      "courage": 80,
+      "swordsmanship": 77,
+      "charm": 76,
+      "luck": 85
+    },
+    "navigationLevel": 2,
+    "battleLevel": 2,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 9,
+    "portName": "Pisa",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 54
+    },
+    "portraitFile": "portraits/102.png"
+  },
+  {
+    "id": 103,
+    "name": "Nicolo Montagna",
+    "firstName": "Nicolo",
+    "lastName": "Montagna",
+    "nation": "Italy",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 41,
+    "attributes": {
+      "leadership": 79,
+      "seamanship": 79,
+      "knowledge": 65,
+      "intuition": 70,
+      "courage": 74,
+      "swordsmanship": 73,
+      "charm": 78,
+      "luck": 56
+    },
+    "navigationLevel": 8,
+    "battleLevel": 5,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 8,
+    "portName": "Genoa",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 55
+    },
+    "portraitFile": "portraits/103.png"
+  },
+  {
+    "id": 104,
+    "name": "Amerigo Bassio",
+    "firstName": "Amerigo",
+    "lastName": "Bassio",
+    "nation": "Italy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 18,
+    "attributes": {
+      "leadership": 83,
+      "seamanship": 74,
+      "knowledge": 76,
+      "intuition": 60,
+      "courage": 77,
+      "swordsmanship": 64,
+      "charm": 83,
+      "luck": 72
+    },
+    "navigationLevel": 7,
+    "battleLevel": 8,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 25,
+    "portName": "Trebizond",
+    "foundIn": "Lodge",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xF67E"
+    },
+    "portraitFile": "portraits/104.png"
+  },
+  {
+    "id": 105,
+    "name": "Carmine Ragussa",
+    "firstName": "Carmine",
+    "lastName": "Ragussa",
+    "nation": "Italy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 35,
+    "attributes": {
+      "leadership": 54,
+      "seamanship": 68,
+      "knowledge": 71,
+      "intuition": 79,
+      "courage": 67,
+      "swordsmanship": 79,
+      "charm": 58,
+      "luck": 0
+    },
+    "navigationLevel": 5,
+    "battleLevel": 5,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 2,
+    "portName": "Istanbul",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xC50A"
+    },
+    "portraitFile": "portraits/105.png"
+  },
+  {
+    "id": 106,
+    "name": "Klaus Shouten",
+    "firstName": "Klaus",
+    "lastName": "Shouten",
+    "nation": "Holland",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 31,
+    "attributes": {
+      "leadership": 75,
+      "seamanship": 61,
+      "knowledge": 76,
+      "intuition": 80,
+      "courage": 53,
+      "swordsmanship": 62,
+      "charm": 88,
+      "luck": 56
+    },
+    "navigationLevel": 5,
+    "battleLevel": 6,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 33,
+    "portName": "Amsterdam",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xD238"
+    },
+    "portraitFile": "portraits/106.png"
+  },
+  {
+    "id": 107,
+    "name": "Ambroise Einger",
+    "firstName": "Ambroise",
+    "lastName": "Einger",
+    "nation": "Holland",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 22,
+    "attributes": {
+      "leadership": 81,
+      "seamanship": 77,
+      "knowledge": 77,
+      "intuition": 55,
+      "courage": 78,
+      "swordsmanship": 84,
+      "charm": 59,
+      "luck": 54
+    },
+    "navigationLevel": 1,
+    "battleLevel": 2,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 83,
+    "portName": "Ceylon",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFB25"
+    },
+    "portraitFile": "portraits/107.png"
+  },
+  {
+    "id": 108,
+    "name": "Georg Scholl",
+    "firstName": "Georg",
+    "lastName": "Scholl",
+    "nation": "Holland",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 26,
+    "attributes": {
+      "leadership": 57,
+      "seamanship": 71,
+      "knowledge": 58,
+      "intuition": 78,
+      "courage": 67,
+      "swordsmanship": 83,
+      "charm": 71,
+      "luck": 76
+    },
+    "navigationLevel": 3,
+    "battleLevel": 4,
+    "skills": [
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 85,
+    "portName": "Goa",
+    "foundIn": "Lodge",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 56
+    },
+    "portraitFile": "portraits/108.png"
+  },
+  {
+    "id": 109,
+    "name": "Patrick Toman",
+    "firstName": "Patrick",
+    "lastName": "Toman",
+    "nation": "Holland",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 38,
+    "attributes": {
+      "leadership": 82,
+      "seamanship": 57,
+      "knowledge": 52,
+      "intuition": 51,
+      "courage": 57,
+      "swordsmanship": 86,
+      "charm": 84,
+      "luck": 50
+    },
+    "navigationLevel": 7,
+    "battleLevel": 9,
+    "skills": [
+      "Cartography",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 33,
+    "portName": "Amsterdam",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 57
+    },
+    "portraitFile": "portraits/109.png"
+  },
+  {
+    "id": 110,
+    "name": "Jacob Walweik",
+    "firstName": "Jacob",
+    "lastName": "Walweik",
+    "nation": "Holland",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 18,
+    "attributes": {
+      "leadership": 64,
+      "seamanship": 52,
+      "knowledge": 82,
+      "intuition": 53,
+      "courage": 88,
+      "swordsmanship": 77,
+      "charm": 67,
+      "luck": 51
+    },
+    "navigationLevel": 5,
+    "battleLevel": 3,
+    "skills": [
+      "Accounting"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 27,
+    "portName": "Bordeaux",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 58
+    },
+    "portraitFile": "portraits/110.png"
+  },
+  {
+    "id": 111,
+    "name": "Ivan Soledad",
+    "firstName": "Ivan",
+    "lastName": "Soledad",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 24,
+    "attributes": {
+      "leadership": 54,
+      "seamanship": 75,
+      "knowledge": 43,
+      "intuition": 54,
+      "courage": 78,
+      "swordsmanship": 84,
+      "charm": 75,
+      "luck": 29
+    },
+    "navigationLevel": 1,
+    "battleLevel": 3,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 48,
+    "portName": "Santo Domingo",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xDE1F"
+    },
+    "portraitFile": "portraits/111.png"
+  },
+  {
+    "id": 112,
+    "name": "Antonio Pintado",
+    "firstName": "Antonio",
+    "lastName": "Pintado",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 21,
+    "attributes": {
+      "leadership": 70,
+      "seamanship": 44,
+      "knowledge": 65,
+      "intuition": 87,
+      "courage": 82,
+      "swordsmanship": 75,
+      "charm": 46,
+      "luck": 67
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 59,
+    "portName": "San Jorge",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xEE5E"
+    },
+    "portraitFile": "portraits/112.png"
+  },
+  {
+    "id": 113,
+    "name": "Cizzaro Fedeliti",
+    "firstName": "Cizzaro",
+    "lastName": "Fedeliti",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 21,
+    "attributes": {
+      "leadership": 85,
+      "seamanship": 62,
+      "knowledge": 68,
+      "intuition": 80,
+      "courage": 74,
+      "swordsmanship": 70,
+      "charm": 59,
+      "luck": 81
+    },
+    "navigationLevel": 1,
+    "battleLevel": 2,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 7,
+    "portName": "Marseille",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xDAD4"
+    },
+    "portraitFile": "portraits/113.png"
+  },
+  {
+    "id": 114,
+    "name": "Hamid Lal",
+    "firstName": "Hamid",
+    "lastName": "Lal",
+    "nation": "Piracy",
+    "role": "fleet captain",
+    "canVanish": true,
+    "age": 22,
+    "attributes": {
+      "leadership": 72,
+      "seamanship": 66,
+      "knowledge": 71,
+      "intuition": 81,
+      "courage": 52,
+      "swordsmanship": 76,
+      "charm": 89,
+      "luck": 66
+    },
+    "navigationLevel": 9,
+    "battleLevel": 15,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": 61,
+    "port": null,
+    "portName": null,
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xE3CC"
+    },
+    "portraitFile": "portraits/114.png"
+  },
+  {
+    "id": 115,
+    "name": "Henry Mancine",
+    "firstName": "Henry",
+    "lastName": "Mancine",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 20,
+    "attributes": {
+      "leadership": 60,
+      "seamanship": 72,
+      "knowledge": 58,
+      "intuition": 61,
+      "courage": 78,
+      "swordsmanship": 70,
+      "charm": 43,
+      "luck": 11
+    },
+    "navigationLevel": 2,
+    "battleLevel": 3,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 69,
+    "portName": "Mombasa",
+    "foundIn": "Pub",
+    "staysInPort": false,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xEBFD"
+    },
+    "portraitFile": "portraits/115.png"
+  },
+  {
+    "id": 116,
+    "name": "George Eggel",
+    "firstName": "George",
+    "lastName": "Eggel",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 29,
+    "attributes": {
+      "leadership": 69,
+      "seamanship": 87,
+      "knowledge": 73,
+      "intuition": 59,
+      "courage": 81,
+      "swordsmanship": 72,
+      "charm": 76,
+      "luck": 72
+    },
+    "navigationLevel": 1,
+    "battleLevel": 1,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 35,
+    "portName": "Hamburg",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFCE3"
+    },
+    "portraitFile": "portraits/116.png"
+  },
+  {
+    "id": 117,
+    "name": "Jack Diffson",
+    "firstName": "Jack",
+    "lastName": "Diffson",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 27,
+    "attributes": {
+      "leadership": 71,
+      "seamanship": 71,
+      "knowledge": 54,
+      "intuition": 58,
+      "courage": 62,
+      "swordsmanship": 79,
+      "charm": 41,
+      "luck": 88
+    },
+    "navigationLevel": 5,
+    "battleLevel": 8,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 99,
+    "portName": "Nagasaki",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFF97"
+    },
+    "portraitFile": "portraits/117.png"
+  },
+  {
+    "id": 118,
+    "name": "Robert Donahue",
+    "firstName": "Robert",
+    "lastName": "Donahue",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": false,
+    "age": 26,
+    "attributes": {
+      "leadership": 69,
+      "seamanship": 67,
+      "knowledge": 62,
+      "intuition": 62,
+      "courage": 73,
+      "swordsmanship": 89,
+      "charm": 82,
+      "luck": 86
+    },
+    "navigationLevel": 9,
+    "battleLevel": 12,
+    "skills": [
+      "Gunnery",
+      "Celestial Navigation"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 66,
+    "portName": "Sofala",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": false,
+    "portrait": {
+      "kind": "fixed",
+      "kao": 60
+    },
+    "portraitFile": "portraits/118.png"
+  },
+  {
+    "id": 119,
+    "name": "Richard Huxley",
+    "firstName": "Richard",
+    "lastName": "Huxley",
+    "nation": "Piracy",
+    "role": "vagabond",
+    "canVanish": true,
+    "age": 22,
+    "attributes": {
+      "leadership": 51,
+      "seamanship": 69,
+      "knowledge": 48,
+      "intuition": 83,
+      "courage": 87,
+      "swordsmanship": 67,
+      "charm": 50,
+      "luck": 75
+    },
+    "navigationLevel": 1,
+    "battleLevel": 2,
+    "skills": [
+      "Gunnery"
+    ],
+    "loyalty": 0,
+    "fleet": null,
+    "port": 50,
+    "portName": "Jamaica",
+    "foundIn": "Pub",
+    "staysInPort": true,
+    "pirateCommander": true,
+    "portrait": {
+      "kind": "generated",
+      "selector": "0xFFF6"
+    },
+    "portraitFile": "portraits/119.png"
+  }
+]

@@ -1,0 +1,188 @@
+[
+  {
+    "id": 0,
+    "name": "Butler Marco",
+    "role": "collector",
+    "port": 0,
+    "portName": "Lisbon",
+    "goldPercent": 100,
+    "portrait": "portraits/6.png"
+  },
+  {
+    "id": 1,
+    "name": "Count Morie",
+    "role": "collector",
+    "port": 34,
+    "portName": "Copenhagen",
+    "goldPercent": 80,
+    "portrait": "portraits/7.png"
+  },
+  {
+    "id": 2,
+    "name": "Ranajame",
+    "role": "collector",
+    "port": 18,
+    "portName": "Alexandria",
+    "goldPercent": 80,
+    "portrait": "portraits/8.png"
+  },
+  {
+    "id": 3,
+    "name": "Duke of Modena",
+    "role": "collector",
+    "port": 9,
+    "portName": "Pisa",
+    "goldPercent": 60,
+    "portrait": "portraits/9.png"
+  },
+  {
+    "id": 4,
+    "name": "Professor Mordes",
+    "role": "collector",
+    "port": 27,
+    "portName": "Bordeaux",
+    "goldPercent": 100,
+    "portrait": "portraits/10.png"
+  },
+  {
+    "id": 5,
+    "name": "Giovanni Verrazano",
+    "role": "cartographer",
+    "port": 13,
+    "portName": "Venice",
+    "goldPerCell": 80,
+    "portrait": "portraits/11.png"
+  },
+  {
+    "id": 6,
+    "name": "Gerard de Jode",
+    "role": "cartographer",
+    "port": 32,
+    "portName": "Antwerp",
+    "goldPerCell": 80,
+    "portrait": "portraits/12.png"
+  },
+  {
+    "id": 7,
+    "name": "Diogo Ribeiro",
+    "role": "cartographer",
+    "port": 3,
+    "portName": "Barcelona",
+    "goldPerCell": 80,
+    "portrait": "portraits/13.png"
+  },
+  {
+    "id": 8,
+    "name": "Olives",
+    "role": "cartographer",
+    "port": 12,
+    "portName": "Palma",
+    "goldPerCell": 80,
+    "portrait": "portraits/14.png"
+  },
+  {
+    "id": 9,
+    "name": "Mercator",
+    "role": "cartographer",
+    "port": 33,
+    "portName": "Amsterdam",
+    "goldPerCell": 80,
+    "portrait": "portraits/15.png"
+  },
+  {
+    "id": 10,
+    "name": "Manuel I",
+    "role": "ruler",
+    "nation": "Portugal",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/20.png"
+  },
+  {
+    "id": 11,
+    "name": "Carlos I",
+    "role": "ruler",
+    "nation": "Spain",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/24.png"
+  },
+  {
+    "id": 12,
+    "name": "Suleiman II",
+    "role": "ruler",
+    "nation": "Turkey",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/29.png"
+  },
+  {
+    "id": 13,
+    "name": "Henry VIII",
+    "role": "ruler",
+    "nation": "England",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/27.png"
+  },
+  {
+    "id": 14,
+    "name": "Governor-General",
+    "role": "ruler",
+    "nation": "Italy",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/37.png"
+  },
+  {
+    "id": 15,
+    "name": "Governor-General",
+    "role": "ruler",
+    "nation": "Holland",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/28.png"
+  },
+  {
+    "id": 16,
+    "name": "Paula",
+    "role": "story character",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/30.png"
+  },
+  {
+    "id": 17,
+    "name": "Sapha",
+    "role": "story character",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/127.png"
+  },
+  {
+    "id": 18,
+    "name": "Professor Juliano",
+    "role": "skill teacher",
+    "skill": "Celestial Navigation",
+    "port": 10,
+    "portName": "Naples",
+    "portrait": "portraits/16.png"
+  },
+  {
+    "id": 19,
+    "name": "Dr. Wolf",
+    "role": "skill teacher",
+    "skill": "Gunnery",
+    "port": 35,
+    "portName": "Hamburg",
+    "portrait": "portraits/17.png"
+  },
+  {
+    "id": 20,
+    "name": "Carlotta",
+    "role": "Pub owner",
+    "port": null,
+    "portName": null,
+    "portrait": "portraits/97.png"
+  }
+]

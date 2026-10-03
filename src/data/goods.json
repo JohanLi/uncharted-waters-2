@@ -1,0 +1,232 @@
+[
+  {
+    "id": 0,
+    "name": "Clove",
+    "category": 0
+  },
+  {
+    "id": 1,
+    "name": "Cinnamon",
+    "category": 0
+  },
+  {
+    "id": 2,
+    "name": "Pepper",
+    "category": 0
+  },
+  {
+    "id": 3,
+    "name": "Nutmeg",
+    "category": 0
+  },
+  {
+    "id": 4,
+    "name": "Pimento",
+    "category": 0
+  },
+  {
+    "id": 5,
+    "name": "Ginger",
+    "category": 0
+  },
+  {
+    "id": 6,
+    "name": "Tobacco",
+    "category": 1
+  },
+  {
+    "id": 7,
+    "name": "Tea",
+    "category": 1
+  },
+  {
+    "id": 8,
+    "name": "Coffee",
+    "category": 1
+  },
+  {
+    "id": 9,
+    "name": "Cacao",
+    "category": 1
+  },
+  {
+    "id": 10,
+    "name": "Sugar",
+    "category": 2
+  },
+  {
+    "id": 11,
+    "name": "Cheese",
+    "category": 2
+  },
+  {
+    "id": 12,
+    "name": "Fish",
+    "category": 2
+  },
+  {
+    "id": 13,
+    "name": "Grain",
+    "category": 2
+  },
+  {
+    "id": 14,
+    "name": "Olive Oil",
+    "category": 2
+  },
+  {
+    "id": 15,
+    "name": "Wine",
+    "category": 2
+  },
+  {
+    "id": 16,
+    "name": "Rock Salt",
+    "category": 2
+  },
+  {
+    "id": 17,
+    "name": "Silk",
+    "category": 3
+  },
+  {
+    "id": 18,
+    "name": "Cotton",
+    "category": 3
+  },
+  {
+    "id": 19,
+    "name": "Wool",
+    "category": 3
+  },
+  {
+    "id": 20,
+    "name": "Flax",
+    "category": 3
+  },
+  {
+    "id": 21,
+    "name": "Cotton Cloth",
+    "category": 4
+  },
+  {
+    "id": 22,
+    "name": "Silk Cloth",
+    "category": 4
+  },
+  {
+    "id": 23,
+    "name": "Wool Cloth",
+    "category": 4
+  },
+  {
+    "id": 24,
+    "name": "Velvet",
+    "category": 4
+  },
+  {
+    "id": 25,
+    "name": "Linen Cloth",
+    "category": 4
+  },
+  {
+    "id": 26,
+    "name": "Coral",
+    "category": 5
+  },
+  {
+    "id": 27,
+    "name": "Amber",
+    "category": 5
+  },
+  {
+    "id": 28,
+    "name": "Ivory",
+    "category": 5
+  },
+  {
+    "id": 29,
+    "name": "Pearl",
+    "category": 5
+  },
+  {
+    "id": 30,
+    "name": "Tortoise Shell",
+    "category": 5
+  },
+  {
+    "id": 31,
+    "name": "Gold",
+    "category": 6
+  },
+  {
+    "id": 32,
+    "name": "Silver",
+    "category": 6
+  },
+  {
+    "id": 33,
+    "name": "Copper Ore",
+    "category": 7
+  },
+  {
+    "id": 34,
+    "name": "Tin Ore",
+    "category": 7
+  },
+  {
+    "id": 35,
+    "name": "Iron Ore",
+    "category": 7
+  },
+  {
+    "id": 36,
+    "name": "Art",
+    "category": 8
+  },
+  {
+    "id": 37,
+    "name": "Carpet",
+    "category": 8
+  },
+  {
+    "id": 38,
+    "name": "Musk",
+    "category": 8
+  },
+  {
+    "id": 39,
+    "name": "Perfume",
+    "category": 8
+  },
+  {
+    "id": 40,
+    "name": "Glass Beads",
+    "category": 9
+  },
+  {
+    "id": 41,
+    "name": "Dye",
+    "category": 9
+  },
+  {
+    "id": 42,
+    "name": "Porcelain",
+    "category": 9
+  },
+  {
+    "id": 43,
+    "name": "Glassware",
+    "category": 9
+  },
+  {
+    "id": 44,
+    "name": "Arms",
+    "category": 9
+  },
+  {
+    "id": 45,
+    "name": "Wood",
+    "category": 9
+  }
+]

@@ -1,0 +1,224 @@
+---
+title: Catalina Erantzo
+aliases: [Catalina]
+story: catalina
+sailor: 1
+fame: piracy
+start:
+  port: 1
+  ship: { model: 10, name: Rebel }
+  summary: >-
+    After Michael's death and Commander Ezequiel's refusal to let her take
+    revenge, Catalina takes Emilio's Galleon, the Rebel, and Emilio joins her.
+parts:
+  - { section: 0, title: "Michael's death and the mutiny" }
+  - { section: 1, gate: "1 Piracy Fame", title: The Spanish pursuit and Andreas }
+  - { section: 2, gate: "1,500 and 2,000 Piracy Fame", title: News of João }
+  - { section: 3, gate: "2,000 Piracy Fame", title: Finding João }
+  - { section: 4, gate: "8,000 Piracy Fame", title: "Bret Perot's hunt" }
+  - { section: 5, title: Lucia and Bret Perot }
+  - { section: 6, gate: "15,000 Piracy Fame", title: Massawa and the Turkish fleet }
+  - { section: 7, gate: "30,000 Piracy Fame", title: "Raul, Lucia, and Neo-Atlantis" }
+names:
+  83: Captured navigator
+identities: []
+---
+
+<!-- The layout renders from data: At a glance under the title (portrait,
+     nation, age, attributes, levels, skills), then the game's description as the opening
+     paragraph, and after the body,
+     Crew (from the stories exporter) and Story characters (in order of first
+     appearance). Every part after the first is hidden behind a placeholder
+     until the reader shows it. -->
+
+Catalina's story is driven by **Piracy Fame**: each new part begins once she
+reaches the next threshold
+({% link page="progression/fame" %}Fame{% /link %}). The story itself awards
+none; she earns it in battle.
+
+## Story
+
+{% part section=0 %}
+In Seville, Commander Ezequiel tells Catalina that her brother Michael's
+fleet was lost off Santo Domingo. Sailors in the Pub say the attackers flew
+the red cross of Duke Franco. When Ezequiel refuses to risk a war with
+Portugal, Catalina quits the Navy, takes a Galleon with the help of her
+loyal Emilio, and sails as a pirate.
+
+{% walkthrough %}
+1. Visit the **Naval headquarters**, to the right of the Palace: Ezequiel
+   tells Catalina of Michael's death.
+2. Optional: visit the headquarters again before going to the Pub. The first
+   time, Ezequiel gives her Michael's Saber. It replaces whatever
+   is in the first slot of her items, so check that slot first.
+3. Visit the **Pub** to hear the sailors' rumour.
+4. Return to the **Naval headquarters**: Ezequiel refuses her a fleet.
+5. Visit the **Pub**: Catalina decides to quit the Navy, and a stranger
+   taunts her.
+6. Visit the **Harbor**. Catalina takes Emilio's Galleon, the _Rebel_, with
+   120 crew, 50 guns, and 10 Gold in its hold. Emilio joins as First Mate.
+7. Set sail. On the first day at sea, Spain's Friendship toward Catalina
+   drops to its lowest.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=1 %}
+{% event image=4 /%}
+
+Ezequiel has orders to arrest her, and the Spanish navy gives chase. A
+mocking stranger from the Seville Pub turns the battle.
+
+{% walkthrough %}
+1. With 1 Piracy Fame, enter any building outside Seville other than a
+   Palace: Emilio warns that Ezequiel has orders to arrest her. Five Spanish
+   fleets set out from Seville after her.
+2. Meet one of the Spanish fleets; the battle starts at once. Finish it
+   without losing; fleeing also counts. Ezequiel offers a pardon.
+3. Meet a Spanish fleet again and finish that battle too.
+
+4. Andreas sets fire to the Spanish line and joins the crew. The Spanish
+   fleets go home.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=2 %}
+Word comes that Duke Franco has disowned his son João, who is now at sea.
+Catalina starts asking for him in every Pub.
+
+{% walkthrough %}
+1. With 1,500 Piracy Fame, enter any building other than a Pub or Palace in
+   a European or Mediterranean port: Emilio and Andreas report that João has
+   left Lisbon.
+2. With 2,000 Piracy Fame, enter any **Pub**, where Catalina questions the
+   bartender. Before 2,000, the questioning repeats in each Pub without moving
+   on.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=3 %}
+{% event image=0 /%}
+
+Rumours of a missing prince lead Catalina through the ports of Europe until
+she finally comes face to face with João.
+
+{% walkthrough %}
+1. With 2,000 Piracy Fame, enter any other building, then a building other
+   than a Palace in a European or Mediterranean port outside Lisbon and
+   Seville: Andreas reminds Catalina that João is still at large. Set sail.
+2. Enter such a building again: Emilio hears that Portugal's prince is
+   missing. Set sail again.
+3. Enter such a building between 04:20 and 17:00, other than a Harbor or
+   Shipyard: Emilio sees people running into the Shipyard.
+
+4. Visit that port's **Shipyard** the same day: Catalina saves João from a
+   gang of pirates, then draws her sword on him, until Ezequiel's men arrive.
+   If she misses it, the Shipyard closes; visit any **Harbor** on a later day
+   to meet João there instead.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=4 %}
+A pirate called Bret Perot claims to know where João is headed, and
+Catalina follows his lead to a Mediterranean port.
+
+{% walkthrough %}
+1. With 8,000 Piracy Fame, and once Catalina has reached the third day of a
+   voyage since meeting João, enter any building other than a Pub: Andreas has quarrelled with the pirate Bret
+   Perot, who knows where João is.
+2. Enter any **Pub**. Perot names a Mediterranean port João is heading for;
+   it's chosen at random.
+3. Optional: before asking at that port's Pub, visit the **Franco home** in
+   Lisbon. Marco gives Catalina 1,000 gold for news of João. After the
+   bartender's questioning, the chance is gone.
+4. In Perot's port, visit the **Pub**, then any other building except the
+   Palace, then the **Pub** again: the bartender admits he warned João.
+5. Search the town: enter buildings other than the Market and Palace (the Pub
+   counts). Each visit is a 25% chance, but success looks the same as a
+   failure; once people answer "No Joao here", visit the **Market** to free
+   Emilio and Andreas.
+6. Visit the **Harbor**: João's fleet has just left.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=5 %}
+Perot offers a new lead if Catalina brings him a girl from Lisbon called
+Lucia. In Alexandria, Otto Baynes warns her who Perot really works for.
+
+{% walkthrough %}
+1. Enter a **Pub** in a European or Mediterranean port other than Lisbon,
+   Seville, Ceuta, and Perot's port from the last part. Perot asks Catalina
+   to bring Lucia from the Lisbon Pub to the Ceuta Lodge.
+2. Visit the **Lisbon Pub** by 21:00: Catalina meets Lucia, who will wait at
+   the Lodge. From 21:20 the Pub is closed until the next day.
+3. Visit the **Lisbon Lodge** until Lucia comes aboard; it takes three visits
+   that day.
+4. In Ceuta, visit the **Lodge**, then the **Pub**: Perot says João is in
+   Alexandria.
+5. Enter any building in Alexandria. Otto Baynes reveals who Perot works
+   for, and Perot's fleet sets out from near Istanbul after Catalina.
+6. Defeat Perot's fleet by sinking or capturing every ship. If any of his
+   ships escape, he comes back for another battle.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=6 %}
+A prisoner says João is defending Massawa against the Turks. Catalina sails
+to the Red Sea to settle things with him, and learns the truth about
+Michael's fleet.
+
+{% walkthrough %}
+1. With 15,000 Piracy Fame, enter any building other than the Franco home or
+   the Pub in Lisbon, then defeat
+   any fleet in battle by sinking or capturing every ship. A navigator
+   hiding in its hold says João is defending Massawa.
+2. In Massawa, enter any building other than the Harbor and the residence,
+   then visit the **Harbor**: João asks to fight the Turks first.
+3. Enter any Massawa building: Catalina decides to help. Five Turkish fleets
+   set out from near Aden after her.
+4. Meet one of the Turkish fleets; the battle starts at once. Finish it
+   without losing.
+5. Visit the **residence** in Massawa. Pietro Conti and João show Catalina
+   the truth about Michael's fleet, and she lets João go.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=7 %}
+The Franco family names Michael's real killer, and Catalina crosses to the
+New World to rescue Lucia and face the fortress of Neo-Atlantis.
+
+{% event image=1 /%}
+
+{% event image=2 /%}
+
+{% event image=5 /%}
+
+{% walkthrough %}
+1. With 30,000 Piracy Fame, stay at sea until the fifth day of a voyage,
+   then visit a **Lodge** outside Lisbon: Ali Vezas says Pietro wants to see
+   Catalina.
+2. Visit the **Franco home** in Lisbon. Duchess Christiana, Pietro, and Raul
+   Franco name Michael's real killer, Marquis Martinez.
+3. In the Caribbean or South America, enter buildings other than the Pub,
+   at 08:20 or later, until someone is chased into the Pub. Each visit is a
+   10% chance.
+4. Enter that port's **Pub**: Catalina duels Pirate Rudolph so João can
+   escape with Lucia. Winning or losing the duel makes no difference.
+5. Visit any **Harbor** in the Caribbean or South America: João agrees to
+   seek Ezequiel's help, and the Spanish fleets close in.
+
+6. Meet one of the Spanish fleets: Ezequiel joins the alliance, and a pirate
+   force gathers south of Margarita. From here on, **never answer Yes** when
+   asked whether to attack João's or Ezequiel's fleets: the story ends
+   without its ending.
+7. Battle one of the pirate fleets: Martinez leads it. Defeat it by sinking
+   or capturing every ship.
+
+8. The fortress falls and the ending plays.
+{% /walkthrough %}
+{% /part %}
+
+{% note %}
+**Defecting:** from the mutiny on, Catalina is a Pirate, and almost every
+part requires her to stay one; if she joins a nation at a Palace, the story
+stalls ({% link page="nations/friendship" %}Friendship{% /link %}).
+{% /note %}

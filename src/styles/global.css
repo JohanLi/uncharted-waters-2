@@ -1,0 +1,289 @@
+/* Clean Wiki style (see the research repo's wiki-structure/clean-wiki-style.md).
+   Dark mode follows the system unless a page sets data-theme on <html>. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #5b6370;
+  --line: #e3e6eb;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eefc;
+  --bar-bg: #eceff4;
+
+  --font-body: "Figtree", system-ui, sans-serif;
+  --font-head: "Figtree", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 8px;
+  --page-width: 1120px;
+  --prose-width: 46rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --line: #2a313c;
+    --accent: #6b9bff;
+    --accent-ink: #0d1117;
+    --accent-soft: #1c2a4a;
+    --bar-bg: #222a35;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #e6e9ef;
+  --muted: #9aa3b2;
+  --line: #2a313c;
+  --accent: #6b9bff;
+  --accent-ink: #0d1117;
+  --accent-soft: #1c2a4a;
+  --bar-bg: #222a35;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2.2rem;
+  letter-spacing: -0.02em;
+  margin: 0.25rem 0 0.75rem;
+}
+h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+  margin: 2rem 0 0.75rem;
+}
+h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th,
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+th {
+  font-weight: 600;
+}
+
+code,
+kbd {
+  font-family: var(--font-data);
+  font-size: 0.875em;
+}
+
+/* Game art is low-resolution pixel art, shown at whole-number scales only. */
+.pixel {
+  image-rendering: pixelated;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared components. */
+.kicker {
+  display: block;
+  font: 600 0.72rem/1 var(--font-data);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 700 0.9rem var(--font-body);
+  text-decoration: none;
+}
+.btn-alt {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+/* Key/value lists: muted label, mono value on the right. */
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.kv dt {
+  color: var(--muted);
+}
+.kv dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Stat bars: label | bar | value. */
+.stats {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 0;
+  font-size: 0.82rem;
+}
+.stats dt {
+  color: var(--muted);
+}
+.stats .bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bar-bg);
+  overflow: hidden;
+}
+.stats .bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.stats dd {
+  margin: 0;
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Spoilers (see components/Spoilers.astro): while hidden, spoiler content
+   isn't displayed and a placeholder stands in for it, unless its scope has
+   been shown. */
+:root[data-spoilers="hidden"] .spoiler-scope:not(.shown) .spoiler {
+  display: none !important;
+}
+/* The reverse: shown only while spoilers are hidden (a character's cover
+   identity, for instance). Without JavaScript both show. */
+:root[data-spoilers="shown"] .spoiler-cover,
+.spoiler-scope.shown .spoiler-cover {
+  display: none !important;
+}
+.spoiler-placeholder {
+  display: none;
+}
+:root[data-spoilers="hidden"] .spoiler-scope:not(.shown) .spoiler-placeholder {
+  display: block;
+  position: relative;
+}
+.spoiler-placeholder .filler {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  filter: blur(5px);
+  opacity: 0.45;
+  user-select: none;
+}
+.spoiler-placeholder .message {
+  display: block;
+  color: var(--muted);
+}
+.show-spoilers {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: 600 0.78rem/1.6 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.spoiler-placeholder .filler + .show-spoilers {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.when-spoilers-shown,
+.when-spoilers-hidden {
+  display: none;
+}
+:root[data-spoilers="shown"] .when-spoilers-shown,
+:root[data-spoilers="hidden"] .when-spoilers-hidden {
+  display: inline;
+}

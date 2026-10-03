@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import MainCharacterGrid from "../components/MainCharacterGrid.astro";
+import { SITE_SUBTITLE } from "../lib/site";
+---
+
+<Base
+  wide
+  description={`An accurate guide to how ${SITE_SUBTITLE} really works.`}
+>
+  <section class="hero">
+    <div class="copy">
+      <span class="kicker">{SITE_SUBTITLE}</span>
+      <h1>Uncharted Waters 2</h1>
+      <p class="muted">
+        An accurate guide to how {SITE_SUBTITLE} really works, from the game's
+        own data and code.
+      </p>
+      <div class="buttons">
+        <a class="btn" href="/characters/main-characters">
+          Main characters
+        </a>
+        <a class="btn btn-alt" href="/search">
+          Search
+        </a>
+      </div>
+    </div>
+    <div class="art">
+      <img
+        class="pixel"
+        src="/images/event-art/event0-00-192x144.png"
+        alt=""
+        width="384"
+        height="288"
+      />
+    </div>
+  </section>
+
+  <h2>Choose your main character</h2>
+  <MainCharacterGrid />
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding-block: 8px 16px;
+  }
+  .copy {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+  .copy h1 {
+    margin: 0;
+  }
+  .copy p {
+    margin: 0;
+    max-width: 46ch;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  /* 2× pixel art, cropped to 16:10. */
+  .copy,
+  .art {
+    min-width: 0;
+  }
+  /* On narrow screens the 2× art is cropped at the sides, never shrunk. */
+  .art {
+    justify-self: end;
+    width: min(384px, 100%);
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .art img {
+    display: block;
+    width: 384px;
+    height: 288px;
+    max-width: none;
+    margin-top: -24px;
+    margin-left: calc((100% - 384px) / 2);
+  }
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .art {
+      justify-self: start;
+    }
+  }
+</style>

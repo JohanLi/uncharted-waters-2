@@ -1,0 +1,167 @@
+---
+title: Otto Baynes
+aliases: [Otto]
+story: otto
+sailor: 2
+fame: piracy
+start:
+  port: 29
+  ship: { model: 5, name: Idiot }
+  summary: >-
+    Henry VIII makes Otto a Page with orders to gain experience at sea. He
+    receives a Short Sword, Leather Armor, an English Letter of Marque, and
+    300 gold, and the Shipyard hands over a Caravela Latina that Gilbert has
+    named the Idiot.
+parts:
+  - { section: 0, title: The commission and the stolen galleon }
+  - { section: 1, title: The Spanish counterattack }
+  - { section: 2, gate: "5,000 Piracy Fame", title: The ghost in the sack and Catalina }
+  - { section: 3, gate: "15,000 Piracy Fame, optional", title: "Pietro's story" }
+  - { section: 4, gate: "30,000 Piracy Fame", title: The Armada campaign }
+  - { section: 5, gate: "30,000 Piracy Fame", title: Ezequiel and the Bordeaux appointment }
+names: {}
+identities: []
+---
+
+<!-- The layout renders from data: At a glance under the title (portrait,
+     nation, age, attributes, levels, skills), then the game's description as the opening
+     paragraph, and after the body,
+     Crew (from the stories exporter) and Story characters (in order of first
+     appearance). Every part after the first is hidden behind a placeholder
+     until the reader shows it. -->
+
+Otto's story is driven by **Piracy Fame**: each new part begins once he
+reaches the next threshold
+({% link page="progression/fame" %}Fame{% /link %}).
+
+## Story
+
+{% part section=0 %}
+Otto arrives late at the Palace, to the scorn of Sir Gilbert, and Henry VIII
+sends him to sea to gain experience. Before he leaves London, the brawler
+Matthew Loy picks a fight with him and ends up as his First Mate. Matthew's
+first idea is to spy on the Spanish in Seville, where the town is celebrating
+the launch of its newest galleon.
+
+{% event image=4 /%}
+
+{% walkthrough %}
+1. Visit the **Palace**. Henry VIII makes Otto a Page and gives him a Short
+   Sword, Leather Armor, an English Letter of Marque, and 300 gold.
+2. Visit the **Shipyard** to collect the _Idiot_.
+3. Visit the **Harbor**: Matthew challenges Otto to meet him at the Pub.
+4. Visit the **Pub** and fight Matthew's duel. Win or lose, he joins as First
+   Mate.
+5. Set sail. On the first day at sea, Matthew suggests spying on Seville.
+6. Visit the **Seville Pub**: Matthew gathers a crowd of sailors and steals
+   the new galleon.
+7. Visit the **Seville Harbor**. The _Idiot_ is replaced by the Galleon
+   _Fools_, with 150 crew and 70 guns.
+8. Set sail. On the first day at sea, Otto finds 10,000 gold in the captain's
+   cabin, and Spain and England blockade each other.
+
+Optional: visiting two Harbors outside Seville skips the theft, along with
+the _Fools_ and the gold.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=1 %}
+Spain wants its ship back, and a Spanish fleet has been tailing Otto since
+Seville.
+
+{% walkthrough %}
+1. Enter any building in port. Matthew warns that a Spanish fleet is
+   following them.
+2. Fight Bernal Loyola's fleet when it catches up (500 Piracy Fame).
+{% /walkthrough %}
+{% /part %}
+
+{% part section=2 %}
+{% event image=1 /%}
+
+In a quiet port, a trader's sack is said to be haunted. Inside are two of
+Catalina Erantzo's men, and Catalina herself soon follows, with a story of
+revenge on the Franco family.
+
+{% walkthrough %}
+1. With 5,000 Piracy Fame, enter any **Pub**. The rest of this part happens in
+   that port: its Harbor won't let Otto leave until it's over.
+2. Visit the **Market** at 06:00 or later. Otto frees Emilio and Andreas from
+   a sack, and Catalina agrees to meet at the Pub in about two hours.
+3. Return to the **Pub** between 2:00 and 3:40 after entering the Market
+   (500 Piracy Fame). If Otto is late, Catalina has left, and the story moves
+   on without the Fame.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=3 %}
+In London, Pietro Conti offers to sell a story to pay off his debts: a
+Spanish ship loaded with New World gold.
+
+{% walkthrough %}
+1. With 15,000 Piracy Fame, visit the **London Pub** before entering any other
+   building at 20,000; after that, the chance is gone. Pietro only appears
+   while Esteban Ortega's merchant fleet is still afloat.
+2. Have 10,000 gold on hand and answer **Yes**. A gold ship leaves Veracruz
+   for Seville at once, carrying 120 Gold. Then choose:
+   - **Pay** 10,000 gold, or **Bargain** for 5,000: Pietro names its captain.
+   - **Don't Pay**: Pietro renames Otto "Chintzy".
+3. Optional: intercept the gold ship before it reaches Seville. The next part
+   starts a month later.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=4 %}
+{% event image=2 /%}
+
+Half of the Royal Navy has been lost, and Henry VIII orders Otto to destroy
+the Invincible Fleet under Commander Ezequiel. Otto chases it from Nantes
+across the Atlantic, only for Catalina to ask him for mercy.
+
+{% walkthrough %}
+1. With 30,000 Piracy Fame, visit any **Harbor**: Henry VIII is looking for
+   Otto. Until the Guild in step 3, the London Harbor won't let him leave.
+2. Visit the **London Palace** for the King's orders.
+3. Visit the **London Guild**: the Invincible Fleet is gathering at Nantes.
+4. Fight one of the five Spanish fleets there (1,000 Piracy Fame). The rest
+   sail west.
+5. Enter any building in a New World port other than Santo Domingo for news
+   of the fleet, then fight one of the fleets at Santo Domingo (1,000 Piracy
+   Fame).
+6. Meet the fleets again near the Amazon. Catalina asks Otto to spare
+   Ezequiel, and the fleets head home to Seville. **Don't attack them:** after
+   four warnings, Catalina drops most of Otto's stats to 10.
+7. Stay at sea until the fifth day of the voyage.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=5 %}
+{% event image=3 /%}
+
+A distinguished stranger in a Pub turns out to be Ezequiel himself, and he
+challenges Otto to settle things off Bordeaux.
+
+{% event image=2 /%}
+
+{% walkthrough %}
+1. With 30,000 Piracy Fame, visit any **Harbor**.
+2. Enter a **Pub** in a European or Mediterranean port other than a capital.
+   Ezequiel challenges Otto to a battle off Bordeaux in one month.
+   - **Yes** sets the date.
+   - **No** makes Otto a coward: Pubs elsewhere turn him away, and in London
+     Gilbert renames him "Loser". Visit the **Command Room** in Seville for a
+     second chance.
+3. Enter a building outside London and Seville for a countdown from Matthew.
+4. On the day of the battle, Ezequiel's fleet sets out near Bordeaux. Defeat
+   it within a month of the date, or the chance is lost and the story ends
+   without its ending.
+
+5. Return to the **London Palace** for the ending.
+{% /walkthrough %}
+{% /part %}
+
+{% note %}
+**Defecting:** from part 3 on, Otto's story only moves on while he serves
+England; if he defects, it waits until he returns
+({% link page="nations/friendship" %}Friendship{% /link %}).
+{% /note %}

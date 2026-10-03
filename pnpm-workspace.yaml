@@ -1,0 +1,9 @@
+# Its own workspace root, so pnpm doesn't treat this folder as part of the
+# research repo's workspace.
+packages:
+  - "."
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

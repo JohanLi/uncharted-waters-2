@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Search">
+  <Fragment slot="head">
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  </Fragment>
+  <h1>Search</h1>
+  <div id="search" data-pagefind-ignore></div>
+  <noscript>Search needs JavaScript.</noscript>
+  <!-- Pagefind builds its index into dist/pagefind after astro build, so
+       search only works in a production build (pnpm build, then preview). -->
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    if (window.PagefindUI) {
+      const ui = new PagefindUI({ element: "#search", showSubResults: true });
+      // The search field in the navigation bar submits ?q=…
+      const query = new URLSearchParams(location.search).get("q");
+      if (query) ui.triggerSearch(query);
+    } else
+      document.getElementById("search").textContent =
+        "Search is available in production builds only.";
+  </script>
+</Base>
+
+<style is:global>
+  #search {
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--line);
+    --pagefind-ui-tag: var(--accent-soft);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: var(--font-body);
+  }
+</style>

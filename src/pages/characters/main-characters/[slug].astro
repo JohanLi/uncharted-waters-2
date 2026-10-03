@@ -1,0 +1,430 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import Spoilers from "../../../components/Spoilers.astro";
+import SpoilerPlaceholder from "../../../components/SpoilerPlaceholder.astro";
+import { portraitUrl, sailors, storyOf } from "../../../lib/data";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("mainCharacters");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const sailor = sailors[data.sailor]!;
+const story = storyOf(data.sailor);
+const partOf = (section: number) =>
+  Math.max(
+    0,
+    data.parts.findIndex((part) => part.section === section),
+  );
+
+// A crew member whose true identity a later part reveals.
+const identityOf = (sailorId: number) =>
+  data.identities.find((identity) => identity.cover.sailor === sailorId);
+const nameAt = (kao: number) =>
+  data.names[kao] ??
+  story.characters.find((character) => character.portrait === kao)?.name ??
+  "Unknown";
+
+const crew = story.recruits.map((recruit) => {
+  const kao = sailors[recruit.sailor]!.portrait.kao;
+  const identity = identityOf(recruit.sailor);
+  return {
+    name: recruit.name,
+    kao,
+    part: partOf(recruit.section),
+    revealed: identity && {
+      name: nameAt(identity.revealed.portrait),
+      kao: identity.revealed.portrait,
+      part: partOf(identity.section),
+    },
+  };
+});
+
+// Portraits stand for characters; a revealed identity is not listed twice,
+// nor is the crew.
+const hiddenPortraits = new Set(
+  data.identities.map((identity) => identity.revealed.portrait),
+);
+const crewPortraits = new Set(crew.map((member) => member.kao));
+const characters = story.characters
+  .filter(
+    (character) =>
+      !hiddenPortraits.has(character.portrait) &&
+      !crewPortraits.has(character.portrait),
+  )
+  .map((character) => ({
+    name: data.names[character.portrait] ?? character.name ?? "Unknown",
+    kao: character.portrait,
+    part: partOf(character.firstSection),
+    mainCharacter:
+      character.kind === "sailor" &&
+      character.id !== undefined &&
+      character.id < 6,
+  }));
+
+// While spoilers are hidden, one card stands in for everyone who joins or
+// first appears after part 1.
+const laterCrew = crew.filter((member) => member.part > 0).length;
+const laterCharacters = characters.filter(
+  (character) => character.part > 0,
+).length;
+const later = (count: number, what: string) =>
+  `${count} more ${count === 1 ? what : `${what}s`} later in the story`;
+
+// The attributes in the selection screen's order (read across, two to a
+// row) and with its names, so Swordplay. Luck is left out: the game hides
+// it, and a new game rolls a main character's Luck at random.
+const attributes = (
+  [
+    ["Leadership", "leadership"],
+    ["Seamanship", "seamanship"],
+    ["Knowledge", "knowledge"],
+    ["Intuition", "intuition"],
+    ["Courage", "courage"],
+    ["Charm", "charm"],
+    ["Swordplay", "swordsmanship"],
+  ] as const
+).map(([name, key]) => [name, sailor.attributes[key]!] as const);
+// Every skill, in the game's order; the known ones are highlighted.
+const SKILLS = [
+  "Celestial Navigation",
+  "Cartography",
+  "Gunnery",
+  "Accounting",
+  "Negotiation",
+];
+---
+
+<Base title={data.title} description={data.start.summary}>
+  <Spoilers slot="head" />
+
+  <span class="kicker">Main character</span>
+  <h1>{data.title}</h1>
+
+  {/* Draws on the game's selection and sailor-info screens. */}
+  <section class="glance card" aria-label="At a glance">
+    <div class="who">
+      <img
+        class="pixel portrait"
+        src={portraitUrl(data.sailor)}
+        alt=""
+        width="128"
+        height="160"
+      />
+      <p class="identity">
+        <b>{sailor.nation}</b>
+        <span>Age {sailor.age}</span>
+      </p>
+    </div>
+    <div class="figures">
+      {/* Each attribute with a bar out of 100, as on the sailor-info screen. */}
+      <dl class="attributes">
+        {attributes.map(([name, value]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+            <i aria-hidden="true" style={`--value: ${Math.min(value, 100)}%`} />
+          </div>
+        ))}
+      </dl>
+      <dl class="levels">
+        <div>
+          <dt>Navigation Level</dt>
+          <dd>{sailor.navigationLevel}</dd>
+        </div>
+        <div>
+          <dt>Battle Level</dt>
+          <dd>{sailor.battleLevel}</dd>
+        </div>
+      </dl>
+      <div class="skills">
+        <h2>Skills</h2>
+        <ul>
+          {SKILLS.map((skill) => {
+            const known = sailor.skills.includes(skill);
+            return (
+              <li class:list={{ known }}>
+                {skill}
+                {!known && <span class="visually-hidden"> (not known)</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* The game's own description opens the text. */}
+  <p>{story.description}</p>
+
+  <Content />
+
+  <section aria-labelledby="crew">
+    <h2 id="crew">Crew</h2>
+    <ul class="people spoiler-scope">
+      {crew.map((member) => (
+        <li class:list={{ spoiler: member.part > 0 }} data-part={member.part}>
+          {/* Someone revealed to be someone else shows as their cover
+              while spoilers are hidden, and as who they are once shown. */}
+          <div class:list={["person", { "spoiler-cover": member.revealed }]}>
+            {member.kao !== undefined && (
+              <img
+                class="pixel"
+                src={portraitUrl(member.kao)}
+                alt=""
+                width="64"
+                height="80"
+              />
+            )}
+            <span>{member.name}</span>
+          </div>
+          {member.revealed && (
+            <div class="person spoiler" data-part={member.revealed.part}>
+              <img
+                class="pixel"
+                src={portraitUrl(member.revealed.kao)}
+                alt=""
+                width="64"
+                height="80"
+              />
+              <span>
+                {member.revealed.name}{" "}
+                <span class="cover-name">joined as {member.name}</span>
+              </span>
+            </div>
+          )}
+        </li>
+      ))}
+      {laterCrew > 0 && (
+        <SpoilerPlaceholder as="li" label="Show crew">
+          {later(laterCrew, "crew member")}
+        </SpoilerPlaceholder>
+      )}
+    </ul>
+  </section>
+
+  <section aria-labelledby="characters">
+    <h2 id="characters">Story characters</h2>
+    <ul class="people spoiler-scope">
+      {characters.map((character) => (
+        <li
+          class:list={{ spoiler: character.part > 0 }}
+          data-part={character.part}
+        >
+          <div class="person">
+            <img
+              class="pixel"
+              src={portraitUrl(character.kao)}
+              alt=""
+              width="64"
+              height="80"
+            />
+            <span>
+              {character.name}{" "}
+              {character.mainCharacter && (
+                <span class="tag">Main character</span>
+              )}
+            </span>
+          </div>
+        </li>
+      ))}
+      {laterCharacters > 0 && (
+        <SpoilerPlaceholder as="li" label="Show characters">
+          {later(laterCharacters, "character")}
+        </SpoilerPlaceholder>
+      )}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  /* Who on the left: the portrait, with nation and age under it. The game
+     figures on the right, each section in a form of its own: the attributes
+     as rows with bars, the levels as badges, the skills as tags. On narrow
+     screens the attributes, one to a row, stay beside the portrait and the
+     levels and skills go underneath. */
+  .glance {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-areas:
+      "who attributes"
+      "levels levels"
+      "skills skills";
+    gap: 0 20px;
+    margin: 0 0 1.5rem;
+    font-size: 0.875rem;
+  }
+  .who {
+    grid-area: who;
+  }
+  .figures {
+    display: contents;
+    font-size: 0.82rem;
+  }
+  @media (min-width: 40rem) {
+    .glance {
+      grid-template-areas: "who figures";
+    }
+    .figures {
+      grid-area: figures;
+      display: block;
+    }
+  }
+  .portrait {
+    display: block;
+    border-radius: 4px;
+  }
+  /* Nation and age as a caption under the portrait. */
+  .identity {
+    display: grid;
+    margin: 8px 0 0;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .identity b {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .identity span {
+    color: var(--muted);
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Attributes two to a row, in columns narrow enough to keep a label near
+     its value; a thin bar under each. */
+  .attributes {
+    grid-area: attributes;
+    display: grid;
+    grid-template-columns: minmax(0, 12rem);
+    gap: 6px 32px;
+  }
+  @media (min-width: 40rem) {
+    .attributes {
+      grid-template-columns: repeat(2, minmax(0, 12rem));
+    }
+  }
+  .attributes div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+  }
+  .attributes i {
+    grid-column: 1 / -1;
+    height: 4px;
+    margin-top: 2px;
+    border-radius: 99px;
+    background:
+      linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / var(--value)
+        100%,
+      var(--bar-bg);
+  }
+  /* The levels as badges: a different kind of value from the attributes. */
+  .levels {
+    grid-area: levels;
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .levels div {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+  .levels dd {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  /* Skills: a label, then one row of tags, known ones highlighted and the
+     rest dimmed. */
+  .skills {
+    grid-area: skills;
+    margin-top: 16px;
+  }
+  .skills h2 {
+    margin: 0 0 6px;
+    font: inherit;
+    color: var(--muted);
+  }
+  .skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .skills li {
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+  .skills li.known {
+    border-color: transparent;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    opacity: 1;
+  }
+  .people {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 12px;
+  }
+  .people > :global(li) {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .people :global(.spoiler-placeholder) {
+    align-content: center;
+    font-size: 0.875rem;
+  }
+  .people :global(.show-spoilers) {
+    margin-top: 6px;
+  }
+  .person {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .cover-name {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .people img {
+    flex: none;
+    border-radius: 4px;
+  }
+  .people .tag {
+    display: table;
+    margin-top: 4px;
+  }
+</style>

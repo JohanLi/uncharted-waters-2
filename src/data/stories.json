@@ -1,0 +1,1008 @@
+[
+  {
+    "mainCharacter": 0,
+    "name": "Joao Franco",
+    "description": "The son of Portugal's Duke Leon. An adventurer who travels around the world to find the secret of Atlantis.",
+    "sections": 6,
+    "recruits": [
+      {
+        "sailor": 69,
+        "name": "Rocco Alemkel",
+        "section": 0
+      },
+      {
+        "sailor": 70,
+        "name": "Enrico Malione",
+        "section": 0
+      },
+      {
+        "sailor": 71,
+        "name": "Domingo Manana",
+        "section": 0
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 6,
+        "firstSection": 0,
+        "name": "Butler Marco",
+        "kind": "named character",
+        "id": 0
+      },
+      {
+        "portrait": 19,
+        "firstSection": 0,
+        "name": "Duchess Christiana",
+        "kind": "story character"
+      },
+      {
+        "portrait": 31,
+        "firstSection": 0,
+        "name": "Rocco Alemkel",
+        "kind": "sailor",
+        "id": 69
+      },
+      {
+        "portrait": 18,
+        "firstSection": 0,
+        "name": "Duke Leon",
+        "kind": "story character"
+      },
+      {
+        "portrait": 97,
+        "firstSection": 0,
+        "name": "Carlotta",
+        "kind": "named character",
+        "id": 20
+      },
+      {
+        "portrait": 98,
+        "firstSection": 0,
+        "name": "Lucia",
+        "kind": "waitress",
+        "id": 1
+      },
+      {
+        "portrait": 32,
+        "firstSection": 0,
+        "name": "Enrico Malione",
+        "kind": "sailor",
+        "id": 70
+      },
+      {
+        "portrait": 33,
+        "firstSection": 0,
+        "name": "Domingo Manana",
+        "kind": "sailor",
+        "id": 71
+      },
+      {
+        "portrait": 87,
+        "firstSection": 1,
+        "name": "Antonio Khan",
+        "kind": "sailor",
+        "id": 60
+      },
+      {
+        "portrait": 1,
+        "firstSection": 1,
+        "name": "Catalina Erantzo",
+        "kind": "sailor",
+        "id": 1
+      },
+      {
+        "portrait": 21,
+        "firstSection": 1,
+        "name": "Prince Alberto",
+        "kind": "story character"
+      },
+      {
+        "portrait": 23,
+        "firstSection": 1,
+        "name": "Marquis Martinez",
+        "kind": "story character"
+      },
+      {
+        "portrait": 20,
+        "firstSection": 1,
+        "name": "Manuel I",
+        "kind": "named character",
+        "id": 10
+      },
+      {
+        "portrait": 5,
+        "firstSection": 2,
+        "name": "Ali Vezas",
+        "kind": "sailor",
+        "id": 5
+      },
+      {
+        "portrait": 40,
+        "firstSection": 2,
+        "name": "Salim Jahan",
+        "kind": "sailor",
+        "id": 78
+      },
+      {
+        "portrait": 127,
+        "firstSection": 2,
+        "name": "Sapha",
+        "kind": "named character",
+        "id": 17
+      },
+      {
+        "portrait": 95,
+        "firstSection": 3,
+        "name": "Meconbe",
+        "kind": "story character"
+      },
+      {
+        "portrait": 94,
+        "firstSection": 3,
+        "name": "Lord Taphali",
+        "kind": "story character"
+      },
+      {
+        "portrait": 4,
+        "firstSection": 3,
+        "name": "Pietro Conti",
+        "kind": "sailor",
+        "id": 4
+      },
+      {
+        "portrait": 59,
+        "firstSection": 5,
+        "name": "Pirate Rudolph",
+        "kind": "story character"
+      },
+      {
+        "portrait": 25,
+        "firstSection": 5,
+        "name": "Commander Ezequiel",
+        "kind": "story character"
+      }
+    ],
+    "ports": [
+      {
+        "port": 0,
+        "name": "Lisbon",
+        "sections": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "port": 2,
+        "name": "Istanbul",
+        "sections": [
+          2
+        ]
+      },
+      {
+        "port": 74,
+        "name": "Massawa",
+        "sections": [
+          3
+        ]
+      },
+      {
+        "port": 98,
+        "name": "Sakai",
+        "sections": [
+          5
+        ]
+      },
+      {
+        "port": 99,
+        "name": "Nagasaki",
+        "sections": [
+          4
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 1,
+        "image": 0,
+        "file": "scripts/art/output/event-art/event1-00-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event1-03-192x144.png"
+      },
+      {
+        "section": 5,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event1-01-192x144.png"
+      },
+      {
+        "section": 5,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event1-04-192x144.png"
+      }
+    ]
+  },
+  {
+    "mainCharacter": 1,
+    "name": "Catalina Erantzo",
+    "description": "Spanish Naval Officer. She leaves the Navy for a life of piracy to avenge the mysterious loss of her brother and fiance.",
+    "sections": 8,
+    "recruits": [
+      {
+        "sailor": 72,
+        "name": "Emilio Sanude",
+        "section": 0
+      },
+      {
+        "sailor": 73,
+        "name": "Andreas Paella",
+        "section": 1
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 34,
+        "firstSection": 0,
+        "name": "Emilio Sanude",
+        "kind": "sailor",
+        "id": 72
+      },
+      {
+        "portrait": 45,
+        "firstSection": 0,
+        "name": "Bernardo Sanchez",
+        "kind": "sailor",
+        "id": 94
+      },
+      {
+        "portrait": 53,
+        "firstSection": 0,
+        "name": "Aloiji Jovanni",
+        "kind": "sailor",
+        "id": 101
+      },
+      {
+        "portrait": 25,
+        "firstSection": 0,
+        "name": "Commander Ezequiel",
+        "kind": "story character"
+      },
+      {
+        "portrait": 35,
+        "firstSection": 0,
+        "name": "Andreas Paella",
+        "kind": "sailor",
+        "id": 73
+      },
+      {
+        "portrait": 6,
+        "firstSection": 1,
+        "name": "Butler Marco",
+        "kind": "named character",
+        "id": 0
+      },
+      {
+        "portrait": 87,
+        "firstSection": 3,
+        "name": "Antonio Khan",
+        "kind": "sailor",
+        "id": 60
+      },
+      {
+        "portrait": 0,
+        "firstSection": 3,
+        "name": "Joao Franco",
+        "kind": "sailor",
+        "id": 0
+      },
+      {
+        "portrait": 96,
+        "firstSection": 4,
+        "name": "Bret Perot",
+        "kind": "story character"
+      },
+      {
+        "portrait": 97,
+        "firstSection": 5,
+        "name": "Carlotta",
+        "kind": "named character",
+        "id": 20
+      },
+      {
+        "portrait": 98,
+        "firstSection": 5,
+        "name": "Lucia",
+        "kind": "waitress",
+        "id": 1
+      },
+      {
+        "portrait": 2,
+        "firstSection": 5,
+        "name": "Otto Baynes",
+        "kind": "sailor",
+        "id": 2
+      },
+      {
+        "portrait": 36,
+        "firstSection": 5,
+        "name": "Matthew Loy",
+        "kind": "sailor",
+        "id": 75
+      },
+      {
+        "portrait": 83,
+        "firstSection": 6,
+        "name": "Hugo Oljack",
+        "kind": "sailor",
+        "id": 51
+      },
+      {
+        "portrait": 95,
+        "firstSection": 6,
+        "name": "Meconbe",
+        "kind": "story character"
+      },
+      {
+        "portrait": 31,
+        "firstSection": 6,
+        "name": "Rocco Alemkel",
+        "kind": "sailor",
+        "id": 69
+      },
+      {
+        "portrait": 32,
+        "firstSection": 6,
+        "name": "Enrico Malione",
+        "kind": "sailor",
+        "id": 70
+      },
+      {
+        "portrait": 4,
+        "firstSection": 6,
+        "name": "Pietro Conti",
+        "kind": "sailor",
+        "id": 4
+      },
+      {
+        "portrait": 5,
+        "firstSection": 7,
+        "name": "Ali Vezas",
+        "kind": "sailor",
+        "id": 5
+      },
+      {
+        "portrait": 19,
+        "firstSection": 7,
+        "name": "Duchess Christiana",
+        "kind": "story character"
+      },
+      {
+        "portrait": 22,
+        "firstSection": 7,
+        "name": "Raul Franco",
+        "kind": "story character"
+      },
+      {
+        "portrait": 59,
+        "firstSection": 7,
+        "name": "Pirate Rudolph",
+        "kind": "story character"
+      },
+      {
+        "portrait": 23,
+        "firstSection": 7,
+        "name": "Marquis Martinez",
+        "kind": "story character"
+      }
+    ],
+    "ports": [
+      {
+        "port": 0,
+        "name": "Lisbon",
+        "sections": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "port": 1,
+        "name": "Seville",
+        "sections": [
+          0
+        ]
+      },
+      {
+        "port": 18,
+        "name": "Alexandria",
+        "sections": [
+          5
+        ]
+      },
+      {
+        "port": 26,
+        "name": "Ceuta",
+        "sections": [
+          5
+        ]
+      },
+      {
+        "port": 74,
+        "name": "Massawa",
+        "sections": [
+          6
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 1,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event2-04-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 0,
+        "file": "scripts/art/output/event-art/event2-00-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 0,
+        "file": "scripts/art/output/event-art/event2-00-192x144.png"
+      },
+      {
+        "section": 7,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event2-01-192x144.png"
+      },
+      {
+        "section": 7,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event2-02-192x144.png"
+      },
+      {
+        "section": 7,
+        "image": 5,
+        "file": "scripts/art/output/event-art/event2-05-192x144.png"
+      }
+    ]
+  },
+  {
+    "mainCharacter": 2,
+    "name": "Otto Baynes",
+    "description": "British Privateer. Appointed by King Henry VIII to the Royal Knights in a secret mission to defeat the Spanish Armada.",
+    "sections": 6,
+    "recruits": [
+      {
+        "sailor": 75,
+        "name": "Matthew Loy",
+        "section": 0
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 26,
+        "firstSection": 0,
+        "name": "Edmund Gilbert",
+        "kind": "sailor",
+        "id": 74
+      },
+      {
+        "portrait": 27,
+        "firstSection": 0,
+        "name": "Henry VIII",
+        "kind": "named character",
+        "id": 13
+      },
+      {
+        "portrait": 36,
+        "firstSection": 0,
+        "name": "Matthew Loy",
+        "kind": "sailor",
+        "id": 75
+      },
+      {
+        "portrait": 34,
+        "firstSection": 2,
+        "name": "Emilio Sanude",
+        "kind": "sailor",
+        "id": 72
+      },
+      {
+        "portrait": 35,
+        "firstSection": 2,
+        "name": "Andreas Paella",
+        "kind": "sailor",
+        "id": 73
+      },
+      {
+        "portrait": 1,
+        "firstSection": 2,
+        "name": "Catalina Erantzo",
+        "kind": "sailor",
+        "id": 1
+      },
+      {
+        "portrait": 4,
+        "firstSection": 3,
+        "name": "Pietro Conti",
+        "kind": "sailor",
+        "id": 4
+      },
+      {
+        "portrait": 25,
+        "firstSection": 5,
+        "name": "Commander Ezequiel",
+        "kind": "story character"
+      }
+    ],
+    "ports": [
+      {
+        "port": 1,
+        "name": "Seville",
+        "sections": [
+          0,
+          5
+        ]
+      },
+      {
+        "port": 29,
+        "name": "London",
+        "sections": [
+          0,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 0,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event3-04-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event3-01-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event3-02-192x144.png"
+      },
+      {
+        "section": 5,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event3-03-192x144.png"
+      },
+      {
+        "section": 5,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event3-02-192x144.png"
+      }
+    ]
+  },
+  {
+    "mainCharacter": 3,
+    "name": "Ernst Von Bohr",
+    "description": "Dutch Geographer. Hired by his cartographer friend Mercator, to explore far off lands and make a map of the entire world.",
+    "sections": 5,
+    "recruits": [
+      {
+        "sailor": 77,
+        "name": "Hans Starten",
+        "section": 0
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 15,
+        "firstSection": 0,
+        "name": "Mercator",
+        "kind": "named character",
+        "id": 9
+      },
+      {
+        "portrait": 39,
+        "firstSection": 0,
+        "name": "Hans Starten",
+        "kind": "sailor",
+        "id": 77
+      },
+      {
+        "portrait": 30,
+        "firstSection": 1,
+        "name": "Paula",
+        "kind": "named character",
+        "id": 16
+      }
+    ],
+    "ports": [
+      {
+        "port": 33,
+        "name": "Amsterdam",
+        "sections": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "port": 97,
+        "name": "Changan",
+        "sections": [
+          4
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 1,
+        "image": 0,
+        "file": "scripts/art/output/event-art/event4-00-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event4-04-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event4-01-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event4-03-192x144.png"
+      }
+    ]
+  },
+  {
+    "mainCharacter": 4,
+    "name": "Pietro Conti",
+    "description": "Italian Adventurer. Roams the world in search of treasure and the unknown to pay for the debt his father left him.",
+    "sections": 4,
+    "recruits": [
+      {
+        "sailor": 76,
+        "name": "Camillo Stefano",
+        "section": 0
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 38,
+        "firstSection": 0,
+        "name": "Camillo Stefano",
+        "kind": "sailor",
+        "id": 76
+      },
+      {
+        "portrait": 6,
+        "firstSection": 0,
+        "name": "Butler Marco",
+        "kind": "named character",
+        "id": 0
+      },
+      {
+        "portrait": 19,
+        "firstSection": 0,
+        "name": "Duchess Christiana",
+        "kind": "story character"
+      },
+      {
+        "portrait": 0,
+        "firstSection": 2,
+        "name": "Joao Franco",
+        "kind": "sailor",
+        "id": 0
+      },
+      {
+        "portrait": 95,
+        "firstSection": 2,
+        "name": "Meconbe",
+        "kind": "story character"
+      },
+      {
+        "portrait": 5,
+        "firstSection": 3,
+        "name": "Ali Vezas",
+        "kind": "sailor",
+        "id": 5
+      },
+      {
+        "portrait": 3,
+        "firstSection": 3,
+        "name": "Ernst Von Bohr",
+        "kind": "sailor",
+        "id": 3
+      },
+      {
+        "portrait": 22,
+        "firstSection": 3,
+        "name": "Raul Franco",
+        "kind": "story character"
+      }
+    ],
+    "ports": [
+      {
+        "port": 0,
+        "name": "Lisbon",
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "port": 8,
+        "name": "Genoa",
+        "sections": [
+          0
+        ]
+      },
+      {
+        "port": 74,
+        "name": "Massawa",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 0,
+        "image": 0,
+        "file": "scripts/art/output/event-art/event5-00-192x144.png"
+      },
+      {
+        "section": 0,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event5-02-192x144.png"
+      },
+      {
+        "section": 1,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event5-01-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event5-04-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event5-04-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 4,
+        "file": "scripts/art/output/event-art/event5-04-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event5-03-192x144.png"
+      }
+    ]
+  },
+  {
+    "mainCharacter": 5,
+    "name": "Ali Vezas",
+    "description": "Turkish Merchant. Grew up as an orphan in poverty. A twist of fate brings him a merchant ship and a chance to make his fortune.",
+    "sections": 6,
+    "recruits": [
+      {
+        "sailor": 78,
+        "name": "Salim Jahan",
+        "section": 0
+      }
+    ],
+    "characters": [
+      {
+        "portrait": 40,
+        "firstSection": 0,
+        "name": "Salim Jahan",
+        "kind": "sailor",
+        "id": 78
+      },
+      {
+        "portrait": 99,
+        "firstSection": 0,
+        "name": "Ladia",
+        "kind": "waitress",
+        "id": 2
+      },
+      {
+        "portrait": 4,
+        "firstSection": 1,
+        "name": "Pietro Conti",
+        "kind": "sailor",
+        "id": 4
+      },
+      {
+        "portrait": 93,
+        "firstSection": 1,
+        "name": "Howell",
+        "kind": "story character"
+      },
+      {
+        "portrait": 29,
+        "firstSection": 1,
+        "name": "Suleiman II",
+        "kind": "named character",
+        "id": 12
+      },
+      {
+        "portrait": 0,
+        "firstSection": 2,
+        "name": "Joao Franco",
+        "kind": "sailor",
+        "id": 0
+      },
+      {
+        "portrait": 1,
+        "firstSection": 2,
+        "name": "Catalina Erantzo",
+        "kind": "sailor",
+        "id": 1
+      },
+      {
+        "portrait": 127,
+        "firstSection": 2,
+        "name": "Sapha",
+        "kind": "named character",
+        "id": 17
+      },
+      {
+        "portrait": 6,
+        "firstSection": 3,
+        "name": "Butler Marco",
+        "kind": "named character",
+        "id": 0
+      },
+      {
+        "portrait": 19,
+        "firstSection": 3,
+        "name": "Duchess Christiana",
+        "kind": "story character"
+      }
+    ],
+    "ports": [
+      {
+        "port": 0,
+        "name": "Lisbon",
+        "sections": [
+          3
+        ]
+      },
+      {
+        "port": 2,
+        "name": "Istanbul",
+        "sections": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "port": 13,
+        "name": "Venice",
+        "sections": [
+          3,
+          5
+        ]
+      },
+      {
+        "port": 76,
+        "name": "Basra",
+        "sections": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "port": 98,
+        "name": "Sakai",
+        "sections": [
+          3
+        ]
+      },
+      {
+        "port": 99,
+        "name": "Nagasaki",
+        "sections": [
+          3
+        ]
+      }
+    ],
+    "eventArt": [
+      {
+        "section": 1,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event6-01-192x144.png"
+      },
+      {
+        "section": 1,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event6-01-192x144.png"
+      },
+      {
+        "section": 1,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event6-01-192x144.png"
+      },
+      {
+        "section": 1,
+        "image": 1,
+        "file": "scripts/art/output/event-art/event6-01-192x144.png"
+      },
+      {
+        "section": 1,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event6-03-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 2,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 3,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 3,
+        "file": "scripts/art/output/event-art/event6-03-192x144.png"
+      },
+      {
+        "section": 4,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      },
+      {
+        "section": 5,
+        "image": 2,
+        "file": "scripts/art/output/event-art/event6-02-192x144.png"
+      }
+    ]
+  }
+]

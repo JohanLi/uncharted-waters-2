@@ -1,0 +1,188 @@
+---
+import "../styles/global.css";
+import { SITE_NAME, SITE_SUBTITLE } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Use the full page width instead of a reading column. */
+  wide?: boolean;
+}
+
+const { title, description, wide = false } = Astro.props;
+const fullTitle = title
+  ? `${title} · ${SITE_NAME}`
+  : `${SITE_NAME} (${SITE_SUBTITLE})`;
+
+const links = [
+  { href: "/characters/main-characters", label: "Main characters" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+const isSearch = path === "/search";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="site-name" href="/">
+          {SITE_NAME}
+        </a>
+        <nav aria-label="Main">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class:list={{ active: isActive(link.href) }}
+              aria-current={isActive(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        {!isSearch && (
+          <form class="search" action="/search" role="search">
+            <input
+              type="search"
+              name="q"
+              placeholder="Search the guide…"
+              aria-label="Search the guide"
+            />
+            <kbd>⌘K</kbd>
+          </form>
+        )}
+      </div>
+    </header>
+    <main data-pagefind-body class:list={{ wide }}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      A guide to how {SITE_SUBTITLE} really works.
+    </footer>
+    <script>
+      // ⌘K / Ctrl+K focuses the search field.
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key.toLowerCase() === "k" &&
+          (event.metaKey || event.ctrlKey)
+        ) {
+          const input = document.querySelector<HTMLInputElement>(
+            ".search input, #search input",
+          );
+          if (input) {
+            event.preventDefault();
+            input.focus();
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+  .site-name {
+    font: 700 1.05rem/1 var(--font-head);
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+  nav a {
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  nav a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .search {
+    margin-left: auto;
+    flex: 0 1 260px;
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .search:focus-within {
+    border-color: var(--accent);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: 0.88rem var(--font-body);
+    outline: none;
+  }
+  .search input::placeholder {
+    color: var(--muted);
+  }
+  .search kbd {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+  main {
+    max-width: calc(var(--prose-width) + 32px);
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  main.wide {
+    max-width: var(--page-width);
+  }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 16px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  @media (max-width: 820px) {
+    .search {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+</style>

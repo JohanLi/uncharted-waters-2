@@ -1,0 +1,46 @@
+---
+// Story spoilers. While spoilers are hidden, anything marked
+// `class="spoiler"` (every story part after the first, and the characters
+// who appear in them) isn't displayed, and SpoilerPlaceholder stands in for
+// it. Two ways to show them:
+//
+// - A placeholder's button shows the spoilers of its `.spoiler-scope` only
+//   (one part, or one character list), for this visit.
+// - "Show all spoilers" (`data-show-spoilers`) shows everything, and "Hide
+//   spoilers" (`data-hide-spoilers`) hides it again; this choice is
+//   remembered across the site.
+//
+// Spoilers stay in the HTML so search engines index them, and without
+// JavaScript everything is shown. The looks are in global.css.
+---
+
+<script is:inline>
+  // Runs before the page renders, so spoilers never flash on screen.
+  let shown = false;
+  try {
+    shown = localStorage.getItem("spoilers") === "shown";
+  } catch {}
+  document.documentElement.dataset.spoilers = shown ? "shown" : "hidden";
+</script>
+
+<script>
+  function set(shown: boolean): void {
+    document.documentElement.dataset.spoilers = shown ? "shown" : "hidden";
+    try {
+      localStorage.setItem("spoilers", shown ? "shown" : "hidden");
+    } catch {}
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const scopeButton = event.target.closest("[data-show-scope]");
+    if (scopeButton)
+      scopeButton.closest(".spoiler-scope")?.classList.add("shown");
+    else if (event.target.closest("[data-show-spoilers]")) set(true);
+    else if (event.target.closest("[data-hide-spoilers]")) {
+      for (const scope of document.querySelectorAll(".spoiler-scope.shown"))
+        scope.classList.remove("shown");
+      set(false);
+    }
+  });
+</script>

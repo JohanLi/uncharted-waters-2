@@ -1,0 +1,137 @@
+---
+title: Ernst von Bohr
+aliases: [Ernst]
+story: ernst
+sailor: 3
+fame: adventure
+start:
+  port: 33
+  ship: { model: 5, name: Mercator }
+  summary: >-
+    Ernst starts without a ship. Mercator hires him as his explorer, sets his
+    gold to 5,000, introduces Hans, provides the Caravela Latina Mercator,
+    and gives him a cartographer contract; Ernst already knows Cartography.
+parts:
+  - { section: 0, title: "Mercator's expedition" }
+  - { section: 1, gate: "1,000 Adventure Fame", title: Paula }
+  - { section: 2, gate: "5,000 Adventure Fame", title: "Paula's travel conversations" }
+  - { section: 3, gate: "20,000 Adventure Fame", title: More travel conversations }
+  - { section: 4, gate: "40,000 Adventure Fame", title: "Zipangu and Paula's home" }
+names: {}
+identities: []
+---
+
+<!-- The layout renders from data: At a glance under the title (portrait,
+     nation, age, attributes, levels, skills), then the game's description as the opening
+     paragraph, and after the body,
+     Crew (from the stories exporter) and Story characters (in order of first
+     appearance). Every part after the first is hidden behind a placeholder
+     until the reader shows it. -->
+
+Ernst's story is driven by **Adventure Fame**: each new part begins once he
+reaches the next threshold
+({% link page="progression/fame" %}Fame{% /link %}).
+
+## Story
+
+Most of Ernst's Adventure Fame comes from charting the world and reporting
+to Mercator in Amsterdam
+({% link page="exploration/cartography" %}Cartography{% /link %}). **Don't
+sign with another cartographer:** the next time Ernst visits Mercator, he
+renews his own contract and halves Ernst's Trade, Piracy, and Adventure Fame,
+which can push him back below the next threshold. It happens on every such
+return.
+
+{% part section=0 %}
+Mercator dreams of a map of the entire world, but he is old and hates ships.
+He offers to fund Ernst as his explorer, gives him a ship, which Ernst names
+the _Mercator_ in his honour, and introduces Hans, an old sailor who owes
+Ernst's father a debt and comes along to teach him the ropes.
+
+{% walkthrough %}
+1. In Amsterdam, visit **Mercator's residence**. Mercator sets Ernst's gold
+   to 5,000, Hans joins as First Mate, and Ernst receives the Caravela Latina
+   _Mercator_ and Mercator's cartographer contract. Until this scene, the
+   other shops send Ernst to Mercator and the Harbor turns him away.
+2. Recruit crew at the **Pub**; the _Mercator_ starts with none.
+3. Visit the **Amsterdam Harbor** for Hans's advice on where to sail and how
+   to make money.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=1 %}
+{% event image=0 /%}
+
+Mercator's maps are becoming popular, with Ernst listed beside him as a
+cartographer. Back in Amsterdam, a young girl named Paula begs to come
+aboard: the trader who raised her has died, and his last words told her to
+find her real homeland.
+
+{% walkthrough %}
+1. With 1,000 Adventure Fame, return to the **Amsterdam Harbor**; no other
+   port will do. Paula asks to come aboard and Hans talks Ernst into it. She
+   travels with Ernst but isn't a mate.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=2 %}
+Paula meets Mercator, and on the long voyages she, Hans, and Ernst talk
+about the sea, Mercator's growing fame, and the homeland they have yet to
+find.
+
+{% walkthrough %}
+1. With 5,000 Adventure Fame, visit a **Harbor** outside Europe and the
+   Mediterranean (Caracas doesn't count either). A conversation with Paula
+   and Hans plays, and the story moves on.
+2. Optional: visit **Mercator's residence** to introduce Paula.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=3 %}
+Mercator's atlas is now published abroad. The search for Paula's homeland
+goes on, and Ernst asks Hans whether he has a dream of his own.
+
+{% walkthrough %}
+1. With 20,000 Adventure Fame, visit a **Harbor** outside Europe and the
+   Mediterranean, as before.
+{% /walkthrough %}
+{% /part %}
+
+{% part section=4 %}
+{% event image=4 /%}
+
+Hans confesses his lifelong wish to see Zipangu, the golden country of
+Marco Polo, and the three sail east to find it. Zipangu is not what they
+expected, but its people remind Ernst of Paula, and her memory of a muddy,
+yellow "sea" points the way to her home.
+
+{% event image=1 /%}
+
+{% event image=3 /%}
+
+{% walkthrough %}
+1. With 40,000 Adventure Fame, visit a **Harbor** outside Europe and the
+   Mediterranean, as before. A conversation plays, but nothing shows that
+   the story has moved on.
+2. Visit a **Harbor** again, anywhere except Zeiton, Macao, Hanoi, Changan,
+   Sakai, and Nagasaki: Hans tells of Zipangu. Until now, Changan, Sakai,
+   and Nagasaki couldn't be sighted from sea.
+3. Sail to Zeiton, Macao, or Hanoi and visit the **Harbor**: Zipangu lies
+   farther northeast. From here on, Sakai and Nagasaki can be sighted.
+
+4. Visit the **Harbor** in Sakai or Nagasaki: this is Zipangu. From here on,
+   Changan can be sighted.
+5. Enter any other building in the same port: Paula remembers a yellow
+   "sea".
+6. In Zeiton, Macao, Hanoi, Changan, Sakai, or Nagasaki, ask in buildings
+   until someone names the Huang He; each visit is a one-in-three chance.
+   Then visit a **Harbor** in one of those ports. If the clue came at a
+   Harbor, this follows at once.
+
+7. Sail up the Huang He, whose mouth is at 37°N 120°E, to Changan. Its
+   Harbor won't let Ernst leave again, so finish anything else first.
+
+8. Enter the **residence** in Changan: Paula recognises it, and the ending
+   begins.
+{% /walkthrough %}
+{% /part %}

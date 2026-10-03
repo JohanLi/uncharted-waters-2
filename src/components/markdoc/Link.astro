@@ -1,0 +1,14 @@
+---
+import { pageUrl } from "../../lib/site";
+
+interface Props {
+  page: string;
+  anchor?: string;
+}
+
+const { page, anchor } = Astro.props;
+---
+
+<a href={pageUrl(page, anchor)}>
+  <slot />
+</a>

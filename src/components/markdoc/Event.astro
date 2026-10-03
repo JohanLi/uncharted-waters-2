@@ -1,0 +1,35 @@
+---
+import { eventArtUrl, storyOf } from "../../lib/data";
+import { mainCharacterAt } from "../../lib/page-context";
+
+interface Props {
+  image: number;
+}
+
+const { image } = Astro.props;
+const { data } = await mainCharacterAt(Astro.url);
+const src = eventArtUrl(storyOf(data.sailor), image);
+if (!src)
+  throw new Error(`${data.title}: the story has no event image ${image}`);
+---
+
+<figure class="event">
+  <img class="pixel" src={src} alt="" width="384" height="288" loading="lazy" />
+</figure>
+
+<style>
+  .event {
+    margin: 1rem 0;
+  }
+  /* 2× pixel art; 1× where the column is narrower than 384px. */
+  .event img {
+    display: block;
+    border-radius: var(--radius);
+  }
+  @media (max-width: 420px) {
+    .event img {
+      width: 192px;
+      height: 144px;
+    }
+  }
+</style>

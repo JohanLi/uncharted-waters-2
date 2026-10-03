@@ -1,0 +1,23 @@
+---
+---
+
+<aside class="note">
+  <slot />
+</aside>
+
+<style>
+  /* Tip box. */
+  .note {
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    margin-block: 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+  }
+  .note > :global(:first-child) {
+    margin-top: 0;
+  }
+  .note > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

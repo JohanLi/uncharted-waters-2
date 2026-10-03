@@ -1,0 +1,25 @@
+---
+// The steps of a story part, collapsed until opened.
+---
+
+<details class="walkthrough">
+  <summary>Walkthrough</summary>
+  <slot />
+</details>
+
+<style>
+  .walkthrough {
+    margin-top: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    background: var(--surface);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .walkthrough[open] summary {
+    margin-bottom: 0.5rem;
+  }
+</style>

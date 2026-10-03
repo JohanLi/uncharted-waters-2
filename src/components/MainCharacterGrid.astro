@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import { portraitUrl, sailors } from "../lib/data";
+import { FAME_NAMES } from "../lib/site";
+
+const entries = (await getCollection("mainCharacters")).sort(
+  (a, b) => a.data.sailor - b.data.sailor,
+);
+---
+
+<ul class="tiles">
+  {entries.map(({ id, data }) => (
+    <li>
+      <a href={`/characters/main-characters/${id}`}>
+        <img
+          class="pixel"
+          src={portraitUrl(data.sailor)}
+          alt=""
+          width="64"
+          height="80"
+        />
+        <span>
+          <b>{data.title}</b>{" "}
+          <small>
+            {sailors[data.sailor]!.nation} · {FAME_NAMES[data.fame]}
+          </small>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tiles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 12px;
+  }
+  a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  img {
+    flex: none;
+    border-radius: 4px;
+  }
+  b {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  small {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
