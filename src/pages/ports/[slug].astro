@@ -19,6 +19,7 @@ import {
   ships,
   slug,
   stories,
+  townMapUrl,
   waitressPortraitUrl,
   waitresses,
   type Port,
@@ -41,6 +42,68 @@ const region = regionOf(id);
 const controller = controllerOf(port);
 const market = portMarkets[id]!;
 const buildings = buildingsOf(port);
+
+// Town map: the 96 × 96 tile map, with each building's name by its
+// entrance. Entrances count from the first walkable tile, one in from the
+// map's edge. A name goes in the first place by its entrance that covers no
+// name already placed, and stays inside the map. Sizes are in tiles,
+// estimated for the map at the column's full width.
+const TOWN_TILES = 96;
+const LABEL_HEIGHT = 2.8;
+const labelWidth = (name: string) => (name.length * 6 + 14) / 7.6;
+type Box = { left: number; right: number; top: number; bottom: number };
+const placed: Box[] = [];
+const overlaps = (box: Box) =>
+  placed.some(
+    (other) =>
+      box.left < other.right &&
+      other.left < box.right &&
+      box.top < other.bottom &&
+      other.top < box.bottom,
+  );
+// Where a name can go, in order of preference: centred on the entrance,
+// then starting or ending at it, each above and then below.
+const PLACES = [
+  ["middle", "above"],
+  ["middle", "below"],
+  ["start", "above"],
+  ["end", "above"],
+  ["start", "below"],
+  ["end", "below"],
+] as const;
+const entrances = Object.values(port.buildings ?? {}).map((at, index) => {
+  const name = buildings[index]!;
+  const width = labelWidth(name);
+  const boxOf = ([align, side]: (typeof PLACES)[number]) => {
+    // The door's tile spans at.x + 1 to at.x + 2 on the map.
+    const anchor =
+      align === "middle" ? at.x + 1.5 : align === "start" ? at.x + 1 : at.x + 2;
+    const raw =
+      align === "middle"
+        ? anchor - width / 2
+        : align === "start"
+          ? anchor
+          : anchor - width;
+    const left = Math.min(Math.max(raw, 0), TOWN_TILES - width);
+    const top = side === "above" ? at.y + 1 - LABEL_HEIGHT : at.y + 2;
+    return { left, right: left + width, top, bottom: top + LABEL_HEIGHT };
+  };
+  const place =
+    PLACES.find((candidate) => !overlaps(boxOf(candidate))) ?? PLACES[0];
+  const box = boxOf(place);
+  placed.push(box);
+  const percent = (tiles: number) => `${(tiles / TOWN_TILES) * 100}%`;
+  return {
+    name,
+    // The label's centre and top; a numbered pin sits on the door instead.
+    style: [
+      `--label-x: ${percent((box.left + box.right) / 2)}`,
+      `--label-y: ${percent(box.top)}`,
+      `--door-x: ${percent(at.x + 1.5)}`,
+      `--door-y: ${percent(at.y + 1)}`,
+    ].join("; "),
+  };
+});
 
 // Each nation's support, highest first, leaving out nations with none.
 const support = (port.allegiances ?? [])
@@ -146,7 +209,31 @@ const shopLine = shop
     </div>
   </dl>
   {support.length > 0 && <p class="muted support">{supportLine}</p>}
-  <p class="muted">Buildings: {buildings.join(", ")}.</p>
+
+  <h2 id="town">Town</h2>
+  <figure class="town">
+    <div class="map">
+      <a href={townMapUrl(port, id)}>
+        <img
+          src={townMapUrl(port, id)}
+          alt={`Map of ${port.name}: ${buildings.join(", ")}.`}
+          width="1536"
+          height="1536"
+        />
+      </a>
+      {entrances.map((entrance, index) => (
+        <span class="entrance" style={entrance.style} aria-hidden="true">
+          <span class="label">{entrance.name}</span>
+          <span class="number">{index + 1}</span>
+        </span>
+      ))}
+    </div>
+    <ol class="key" aria-hidden="true">
+      {entrances.map((entrance) => (
+        <li>{entrance.name}</li>
+      ))}
+    </ol>
+  </figure>
 
   <h2 id="market">Market</h2>
   {market.specialty && (
@@ -305,6 +392,67 @@ const shopLine = shop
   }
   .support {
     margin-bottom: 0.25rem;
+  }
+  .town {
+    margin: 0.5rem 0 0;
+    container-type: inline-size;
+  }
+  /* The map is square: at most most of the screen's height, so it can be
+     seen whole. */
+  .map {
+    position: relative;
+    width: min(100%, 85vh);
+  }
+  /* Smoothed, not pixelated: at half size the dithered tiles would
+     shimmer. The full-size picture is a click away. */
+  .town img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  /* A building's name by its entrance. */
+  .entrance {
+    position: absolute;
+    left: var(--label-x);
+    top: var(--label-y);
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  /* Where names would overlap, numbered pins and a key below the map. */
+  .number,
+  .key {
+    display: none;
+  }
+  @container (max-width: 34rem) {
+    .entrance {
+      left: var(--door-x);
+      top: var(--door-y);
+      transform: translate(-50%, -100%);
+      padding: 0 4px;
+      font-size: 0.65rem;
+    }
+    .label {
+      display: none;
+    }
+    .number {
+      display: inline;
+    }
+    .key {
+      display: block;
+      columns: 8rem;
+      margin: 0.5rem 0 0;
+      padding-left: 1.5rem;
+      font-size: 0.875rem;
+    }
   }
   .market {
     margin: 0.5rem 0;

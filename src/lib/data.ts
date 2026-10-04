@@ -103,8 +103,9 @@ export interface Port {
   /** The town's look; 2 is Middle Eastern, whose religious building is a
    * Mosque. */
   tileset?: number;
-  /** The port's buildings, keyed by building ID (see BUILDINGS). */
-  buildings?: Record<string, unknown>;
+  /** The port's buildings' entrances in town tiles (0–93), keyed by
+   * building ID (see BUILDINGS). */
+  buildings?: Record<string, { x: number; y: number }>;
 }
 export const ports = portsJson as Port[];
 
@@ -266,6 +267,10 @@ export const slug = (name: string): string =>
 /** Any sailor's portrait, generated faces included. */
 export const sailorPortraitUrl = (sailor: { name: string }): string =>
   `/images/sailors/${slug(sailor.name)}.png`;
+
+/** A port's town map; the supply ports share one. */
+export const townMapUrl = (port: { name: string }, id: number): string =>
+  `/images/towns/${id >= REGULAR_PORTS ? "supply-port" : slug(port.name)}.png`;
 
 /** A waitress's portrait (their names are unique). */
 export const waitressPortraitUrl = (waitress: { name: string }): string =>
