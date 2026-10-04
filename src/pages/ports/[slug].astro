@@ -3,12 +3,13 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
+import MarketTable, { type MarketRow } from "../../components/MarketTable";
 import {
   NATIONS,
   REGULAR_PORTS,
   buildingsOf,
   characterPortraitUrl,
-  controllerOf,
+  allyOf,
   items,
   namedCharacters,
   portMarkets,
@@ -39,8 +40,14 @@ export function getStaticPaths() {
 const { id } = Astro.props as { id: number };
 const port: Port = ports[id]!;
 const region = regionOf(id);
-const controller = controllerOf(port);
+const ally = allyOf(port);
 const market = portMarkets[id]!;
+const marketRows: MarketRow[] = market.buy.map((good) => ({
+  name: good.name,
+  basePrice: good.basePrice,
+  index: market.categoryRates[good.category]! + 50,
+  specialty: market.specialty?.good === good.good,
+}));
 const buildings = buildingsOf(port);
 
 // Town map: the 96 × 96 tile map, with each building's name by its
@@ -105,11 +112,11 @@ const entrances = Object.values(port.buildings ?? {}).map((at, index) => {
   };
 });
 
-// Each nation's support, highest first, leaving out nations with none.
-const support = (port.allegiances ?? [])
-  .map((value, index) => ({ nation: NATIONS[index]!, value }))
-  .filter((entry) => entry.value > 0)
-  .sort((a, b) => b.value - a.value);
+// Each nation's support, in the game's order, as Port Info lists it.
+const support = (port.allegiances ?? []).map((value, index) => ({
+  nation: NATIONS[index]!,
+  value,
+}));
 
 // Shipyard: the port's shipyard's new ships, those its Industry allows now
 // and those that need more.
@@ -165,16 +172,9 @@ const storyVisits = stories
 const gold = (n: number) => n.toLocaleString("en");
 
 // Sentences ending in a list, built whole so the full stop stays attached.
-const permitNote =
-  "Prices per lot at the start. The list grows as the port\u2019s Economy rises." +
-  (controller
-    ? " The lower price needs the Tax Free Permit of " +
-      controller +
-      ", which controls the port."
-    : "");
-const supportLine = `Support: ${support
-  .map((entry) => `${entry.nation} ${entry.value}%`)
-  .join(", ")}. A nation controls a port from 75%.`;
+const allyNote =
+  "A nation with 75% support or more is the port\u2019s ally" +
+  (ally ? "." : "; none has that yet.");
 const buildableLine = `New ships built here at the start: ${
   buildable.map((ship) => ship.name).join(", ") || "none"
 }.`;
@@ -196,10 +196,6 @@ const shopLine = shop
 
   <dl class="facts">
     <div>
-      <dt>Controlled by</dt>
-      <dd>{controller ?? "No one"}</dd>
-    </div>
-    <div>
       <dt>Economy</dt>
       <dd class="num">{port.economy}</dd>
     </div>
@@ -208,7 +204,30 @@ const shopLine = shop
       <dd class="num">{port.industry}</dd>
     </div>
   </dl>
-  {support.length > 0 && <p class="muted support">{supportLine}</p>}
+
+  <table class="support">
+    <thead>
+      <tr>
+        <th scope="col">Nation</th>
+        <th scope="col" class="num">
+          Support
+        </th>
+        <th scope="col">
+          <span class="visually-hidden">Ally</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {support.map((entry) => (
+        <tr class:list={{ ally: entry.nation === ally }}>
+          <td>{entry.nation}</td>
+          <td class="num">{entry.value}%</td>
+          <td>{entry.nation === ally && <span class="tag">Ally</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="aside">{allyNote}</p>
 
   <h2 id="town">Town</h2>
   <figure class="town">
@@ -236,41 +255,7 @@ const shopLine = shop
   </figure>
 
   <h2 id="market">Market</h2>
-  {market.specialty && (
-    <p>
-      The local specialty is <b>{market.specialty.name}</b>.
-    </p>
-  )}
-  <table class="market">
-    <thead>
-      <tr>
-        <th scope="col">Goods for sale</th>
-        <th scope="col" class="num">
-          Price
-        </th>
-        {controller && (
-          <th scope="col" class="num">
-            With a Tax Free Permit
-          </th>
-        )}
-      </tr>
-    </thead>
-    <tbody>
-      {market.buy.map((good) => (
-        <tr>
-          <td>
-            {good.name}
-            {market.specialty?.good === good.good && (
-              <span class="tag">specialty</span>
-            )}
-          </td>
-          <td class="num">{good.price}</td>
-          {controller && <td class="num">{good.priceWithPermit}</td>}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <p class="aside">{permitNote}</p>
+  <MarketTable client:load rows={marketRows} permitApplies={!!ally} />
 
   <h2 id="shipyard">Shipyard</h2>
   <p>{buildableLine}</p>
@@ -391,7 +376,10 @@ const shopLine = shop
     font-size: 0.9375rem;
   }
   .support {
-    margin-bottom: 0.25rem;
+    margin: 1rem 0 0.25rem;
+  }
+  .support tr.ally td:first-child {
+    font-weight: 600;
   }
   .town {
     margin: 0.5rem 0 0;
@@ -453,9 +441,6 @@ const shopLine = shop
       padding-left: 1.5rem;
       font-size: 0.875rem;
     }
-  }
-  .market {
-    margin: 0.5rem 0;
   }
   .tag {
     margin-left: 6px;

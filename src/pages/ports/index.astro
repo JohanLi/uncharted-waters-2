@@ -8,7 +8,7 @@ import {
   REGIONS,
   REGULAR_PORTS,
   buildingsOf,
-  controllerOf,
+  allyOf,
   portMarkets,
   ports,
   regionOf,
@@ -32,7 +32,7 @@ const rows: PortRow[] = ports.slice(0, REGULAR_PORTS).map((port, id) => ({
   name: port.name,
   href: pageUrl(`ports/${slug(port.name)}`),
   region: regionOf(id)!,
-  controller: controllerOf(port) ?? "None",
+  ally: allyOf(port) ?? "None",
   economy: port.economy!,
   industry: port.industry!,
   specialty: portMarkets[id]?.specialty?.name ?? "",
@@ -60,7 +60,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 
 <Base
   title="Ports"
-  description="All 100 ports as a new game starts: region, controlling nation, Economy, Industry, Market specialty, and buildings."
+  description="All 100 ports as a new game starts: region, allied nation, Economy, Industry, Market specialty, and buildings."
 >
   <div class="intro">
     <h1>Ports</h1>
@@ -74,7 +74,8 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
         which ships the Shipyard can build. Both change as nations invest.
       </li>
       <li>
-        A nation <b>controls</b> a port once its support there reaches 75%, as
+        A port is a nation’s <b>ally</b> once that nation’s support there
+        reaches 75%, as
         <a href={pageUrl("nations/sphere-of-influence")}>Sphere of influence</a>
         explains.
       </li>

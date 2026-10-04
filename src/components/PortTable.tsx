@@ -3,7 +3,7 @@ import "./SailorTable.css";
 import "./PortTable.css";
 
 // Every regular port in one table, in a section per region and in the game's own
-// port order within each: name, controlling nation, Economy and Industry
+// port order within each: name, allied nation, Economy and Industry
 // (the two that sort, within each section),
 // the Market's specialty, and the buildings not every port has. Filters for
 // region, nation, and building. Rendered on the server too, so the full
@@ -13,7 +13,8 @@ export interface PortRow {
   name: string;
   href: string;
   region: string;
-  controller: string;
+  /** The port's ally, or "None". */
+  ally: string;
   economy: number;
   industry: number;
   specialty: string;
@@ -45,7 +46,7 @@ export default function PortTable({
 
   const shown = (row: PortRow) =>
     (!region || row.region === region) &&
-    (!nation || row.controller === nation) &&
+    (!nation || row.ally === nation) &&
     (!building || row.buildings.includes(building));
   // Sorting applies within each section.
   const ordered = (rows: PortRow[]) => {
@@ -116,7 +117,7 @@ export default function PortTable({
     <div class="sailor-table port-table">
       <div class="filters">
         {select("Region", region, setRegion, regions)}
-        {select("Controlled by", nation, setNation, nations)}
+        {select("Ally", nation, setNation, nations)}
         {select("Building", building, setBuilding, buildings)}
         <span class="count" aria-live="polite">
           {count === total ? `${total} ports` : `${count} of ${total} ports`}
@@ -130,7 +131,7 @@ export default function PortTable({
                 Port
               </th>
               <th scope="col" class="text">
-                Controlled by
+                Ally
               </th>
               {header("economy", "Economy")}
               {header("industry", "Industry")}
@@ -159,7 +160,7 @@ export default function PortTable({
                         <a href={row.href}>{row.name}</a>
                       </span>
                     </th>
-                    <td class="text">{row.controller}</td>
+                    <td class="text">{row.ally}</td>
                     <td class="num">{row.economy}</td>
                     <td class="num">{row.industry}</td>
                     <td class="text">{row.specialty || "—"}</td>

@@ -148,8 +148,9 @@ export const buildingsOf = (port: Port): string[] =>
     id === "10" && port.tileset === 2 ? "Mosque" : BUILDINGS[Number(id)]!,
   );
 
-/** The nation that controls a port: 75% support or more. */
-export const controllerOf = (port: Port): string | undefined => {
+/** A port's ally, as the game calls it: the nation with 75% support or
+ * more there. */
+export const allyOf = (port: Port): string | undefined => {
   const index = port.allegiances?.findIndex((support) => support >= 75);
   return index === undefined || index < 0 ? undefined : NATIONS[index];
 };
@@ -158,8 +159,17 @@ export interface PortMarket {
   port: number;
   name: string;
   economy: number;
+  /** Each goods category's stored rate; its price index is the rate + 50. */
+  categoryRates: number[];
   specialty: { good: number; name: string; basePrice: number } | null;
-  buy: { good: number; name: string; price: number; priceWithPermit: number }[];
+  buy: {
+    good: number;
+    name: string;
+    basePrice: number;
+    category: number;
+    price: number;
+    priceWithPermit: number;
+  }[];
 }
 export const portMarkets = portMarketsJson as unknown as PortMarket[];
 

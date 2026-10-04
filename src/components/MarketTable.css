@@ -1,0 +1,51 @@
+/* A port's Market Buy list (MarketTable.tsx). */
+.market-table {
+  max-width: var(--prose-width);
+  margin: 0.5rem 0;
+}
+.market-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+.market-controls .shift {
+  display: grid;
+  gap: 2px;
+  min-width: min(100%, 18rem);
+}
+.market-controls .shift b {
+  font-weight: 600;
+}
+.market-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.market-controls .permit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.market-controls .permit input {
+  accent-color: var(--accent);
+}
+.market-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.market-table .tag {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+/* The specialty once its index reaches 140. */
+.market-table tr.gone td {
+  color: var(--muted);
+}
