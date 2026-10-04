@@ -1,0 +1,264 @@
+{
+  "0": [
+    {
+      "shipId": "0",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "5",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "7",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "19",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    },
+    {
+      "shipId": "10",
+      "industryRequirement": 800
+    }
+  ],
+  "1": [
+    {
+      "shipId": "6",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    },
+    {
+      "shipId": "10",
+      "industryRequirement": 800
+    },
+    {
+      "shipId": "13",
+      "industryRequirement": 850
+    },
+    {
+      "shipId": "14",
+      "industryRequirement": 1000
+    },
+    {
+      "shipId": "15",
+      "industryRequirement": 1000
+    }
+  ],
+  "2": [
+    {
+      "shipId": "1",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "5",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    },
+    {
+      "shipId": "10",
+      "industryRequirement": 800
+    },
+    {
+      "shipId": "14",
+      "industryRequirement": 1000
+    },
+    {
+      "shipId": "16",
+      "industryRequirement": 1000
+    }
+  ],
+  "3": [
+    {
+      "shipId": "1",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "6",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "19",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "12",
+      "industryRequirement": 550
+    },
+    {
+      "shipId": "21",
+      "industryRequirement": 600
+    }
+  ],
+  "4": [
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "4",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "5",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "3",
+      "industryRequirement": 700
+    },
+    {
+      "shipId": "19",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "20",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    }
+  ],
+  "5": [
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "5",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "19",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "11",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "20",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    }
+  ],
+  "6": [
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "2",
+      "industryRequirement": 300
+    },
+    {
+      "shipId": "11",
+      "industryRequirement": 500
+    }
+  ],
+  "7": [
+    {
+      "shipId": "18",
+      "industryRequirement": 100
+    },
+    {
+      "shipId": "6",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    }
+  ],
+  "8": [
+    {
+      "shipId": "17",
+      "industryRequirement": 300
+    }
+  ],
+  "9": [
+    {
+      "shipId": "24",
+      "industryRequirement": 200
+    },
+    {
+      "shipId": "23",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "22",
+      "industryRequirement": 1000
+    }
+  ],
+  "10": [
+    {
+      "shipId": "7",
+      "industryRequirement": 400
+    },
+    {
+      "shipId": "12",
+      "industryRequirement": 550
+    },
+    {
+      "shipId": "8",
+      "industryRequirement": 500
+    },
+    {
+      "shipId": "9",
+      "industryRequirement": 600
+    },
+    {
+      "shipId": "10",
+      "industryRequirement": 800
+    }
+  ]
+}
