@@ -9,6 +9,7 @@ import fleetsJson from "../data/fleets.json";
 import waitressesJson from "../data/waitresses.json";
 import itemsJson from "../data/items.json";
 import portMarketsJson from "../data/port-markets.json";
+import portraitFilesJson from "../data/portrait-files.json";
 
 export interface Sailor {
   id: number;
@@ -360,9 +361,12 @@ export const slug = (name: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// Every character's portrait is in /images/characters, by name: sailors,
+// named characters, waitresses, and the people in the stories.
+
 /** Any sailor's portrait, generated faces included. */
 export const sailorPortraitUrl = (sailor: { name: string }): string =>
-  `/images/sailors/${slug(sailor.name)}.png`;
+  `/images/characters/${slug(sailor.name)}.png`;
 
 /** A port's town map; the supply ports share one. */
 export const townMapUrl = (port: { name: string }, id: number): string =>
@@ -380,9 +384,9 @@ export const discoveryImageUrl = (discovery: { name: string }): string =>
 export const itemImageUrl = (item: { name: string }): string =>
   `/images/items/${slug(item.name)}.png`;
 
-/** A waitress's portrait (their names are unique). */
+/** A waitress's portrait. */
 export const waitressPortraitUrl = (waitress: { name: string }): string =>
-  `/images/waitresses/${slug(waitress.name)}.png`;
+  `/images/characters/${slug(waitress.name)}.png`;
 
 /** A named character's portrait; a repeated name gets the nation added. */
 export const characterPortraitUrl = (character: NamedCharacter): string =>
@@ -393,8 +397,12 @@ export const characterPortraitUrl = (character: NamedCharacter): string =>
       : slug(character.name)
   }.png`;
 
-export const portraitUrl = (kao: number): string =>
-  `/images/portraits/${kao}.png`;
+/** The portrait with picture number `kao`, the number stories use. */
+export const portraitUrl = (kao: number): string => {
+  const file = (portraitFilesJson as Record<string, string>)[String(kao)];
+  if (!file) throw new Error(`No portrait file for picture ${kao}`);
+  return `/images/characters/${file}.png`;
+};
 
 /** The event art a story shows as image `image`, or undefined. */
 export const eventArtUrl = (

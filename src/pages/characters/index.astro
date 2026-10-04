@@ -7,7 +7,6 @@ import {
   characterPortraitUrl,
   fleets,
   namedCharacters,
-  portraitUrl,
   sailorPortraitUrl,
   sailors,
   waitressPortraitUrl,
@@ -54,7 +53,7 @@ const groups = [
     count: mainCharacters.length,
     faces: mainCharacters.map((sailor) => ({
       name: sailor.name,
-      src: portraitUrl(sailor.portrait.kao!),
+      src: sailorPortraitUrl(sailor),
     })),
   },
   {

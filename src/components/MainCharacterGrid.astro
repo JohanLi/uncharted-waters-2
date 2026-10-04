@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { byNationThenName, portraitUrl, sailors } from "../lib/data";
+import { byNationThenName, sailorPortraitUrl, sailors } from "../lib/data";
 import { FAME_NAMES } from "../lib/site";
 
 // By nation, in the order the site lists nations everywhere.
@@ -15,7 +15,7 @@ const entries = (await getCollection("mainCharacters")).sort((a, b) =>
       <a href={`/characters/main-characters/${id}`}>
         <img
           class="pixel"
-          src={portraitUrl(data.sailor)}
+          src={sailorPortraitUrl(sailors[data.sailor]!)}
           alt=""
           width="64"
           height="80"
