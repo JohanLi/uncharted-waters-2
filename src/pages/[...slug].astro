@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Spoilers from "../components/Spoilers.astro";
+import { pageUrl } from "../lib/site";
+
+// Every guide page, at its path: "at-sea", "nations/friendship". A section
+// page ("nations") lists its pages after its own text; a page names its
+// section above the title.
+export async function getStaticPaths() {
+  const entries = await getCollection("guides");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, entries },
+  }));
+}
+
+const { entry, entries } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const parentId = entry.id.includes("/")
+  ? entry.id.slice(0, entry.id.lastIndexOf("/"))
+  : undefined;
+const parent = entries.find((other) => other.id === parentId);
+const children = entries
+  .filter(
+    (other) =>
+      other.id.startsWith(`${entry.id}/`) &&
+      !other.id.slice(entry.id.length + 1).includes("/"),
+  )
+  .sort(
+    (a, b) =>
+      a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+  );
+---
+
+<Base title={data.title} description={data.summary}>
+  <Spoilers slot="head" />
+  {parent ? (
+    <a class="kicker" href={pageUrl(parent.id)}>
+      {parent.data.title}
+    </a>
+  ) : (
+    <span class="kicker">Guide</span>
+  )}
+  <h1>{data.title}</h1>
+
+  <Content />
+
+  {children.length > 0 && (
+    <section aria-labelledby="in-this-section">
+      <h2 id="in-this-section">In this section</h2>
+      <ul class="children">
+        {children.map((child) => (
+          <li>
+            <a href={pageUrl(child.id)}>{child.data.title}</a>
+            <span>{child.data.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  a.kicker {
+    text-decoration: none;
+  }
+  .children {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .children li {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .children a {
+    font-weight: 600;
+  }
+  .children span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+title: Trade
+aliases: [Trading, Goods, Commerce, Economy]
+summary: Goods, markets, prices, haggling, investment, and Tax Free Permits.
+order: 0
+---
+
+<!-- The overview of trading as an activity. The Market page owns the
+     commands and their formulas; this page summarises and links there. -->
+
+Trading means buying goods where they're cheap and selling them where they
+fetch more. Every port's {% link page="buildings/market" %}Market{% /link %}
+buys every good, but each sells only some, so profit comes from carrying
+goods between regions.
+
+## Goods and markets {% #goods-and-markets %}
+
+The game has 46 goods in ten kinds. Each kind has its own price index in
+every port, so buying or selling one good moves the prices of the others of
+its kind there too.
+
+| Kind    | Goods                                                 |
+| ------- | ----------------------------------------------------- |
+| Spice   | Clove, Cinnamon, Pepper, Nutmeg, Pimento, Ginger      |
+| Special | Tobacco, Tea, Coffee, Cacao                           |
+| Food    | Sugar, Cheese, Fish, Grain, Olive Oil, Wine, Rock Salt |
+| Fabric  | Silk, Cotton, Wool, Flax                              |
+| Cloth   | Cotton Cloth, Silk Cloth, Wool Cloth, Velvet, Linen Cloth |
+| Gem     | Coral, Amber, Ivory, Pearl, Tortoise Shell            |
+| Jewelry | Gold, Silver                                          |
+| Ore     | Copper Ore, Tin Ore, Iron Ore                         |
+| Luxury  | Art, Carpet, Musk, Perfume                            |
+| Other   | Glass Beads, Dye, Porcelain, Glassware, Arms, Wood    |
+
+The 100 ports share 13 regional markets, each with its own list of up to
+nine goods for sale: Iberia's include Cheese, Wine, Velvet, Dye, and Arms;
+India's Clove, Pepper, and Tea; the Far East's Ginger, Pearl, Art, and
+Porcelain. Each good on a list waits for the port's **Economy**: some are
+sold from the start, others only once investment has raised the port's
+Economy far enough. Each port's page lists what its Market sells at the
+start.
+
+### Specialties {% #specialties %}
+
+67 ports also have a **specialty**, a good of their own on top of the
+regional list, once their Economy reaches its threshold. A port's specialty
+is out of stock while its price index is 140% or more, and comes back once the
+index falls. A port pays only half price when you sell it its own
+specialty.
+
+Markets have no stock otherwise: you can buy as many lots as you can carry
+and afford. A ship carries at most five different goods.
+
+## Prices {% #prices %}
+
+Every good has a base price in each regional market, scaled by its kind's
+price index in the port: 100% is the base price. Buying adds a **20%
+markup**, which a Tax Free Permit removes ([below](#tax-free-permits)).
+Selling pays the scaled price, with no markup.
+
+Large deals move the price index of the good's kind, and slightly every
+kind's index in the port: buying raises them, selling lowers them. Small
+deals change nothing. Each month every index drifts 1 to 5 points back
+toward 100%. A large sale, made first, lowers the prices of what you then
+buy in the same port.
+
+{% main page="buildings/market" anchor="buying" title="Market: buying and how trading moves prices" /%}
+
+## Haggling {% #haggling %}
+
+When the seller turns down your offer, a captain with the **Negotiation**
+skill, or a Bookkeeper with **Accounting**, can bring the price down to the
+seller's lowest: 5% off, and another 5% for each of your titles in a port of
+your own nation.
+
+{% main page="buildings/market" anchor="buying" title="Market: buying" /%}
+
+## Investment {% #investment %}
+
+Investing at the Market raises a port's Economy, and investing at the
+Shipyard its Industry: each by a three-hundredth of the month's investment,
+at the end of the month, up to 1,000. Either kind also raises your nation's
+support in the port; at 75% the port becomes your nation's ally. A higher
+Economy adds goods to the Market's list, and a higher Industry adds ships to
+the Shipyard's.
+
+{% main page="buildings/market" anchor="investing" title="Market: investing" /%}
+
+See also {% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}.
+
+## Tax Free Permits {% #tax-free-permits %}
+
+A nation's Tax Free Permit removes the 20% markup on purchases in every port
+allied to that nation. A port with no ally always charges the markup.
+
+Rulers sell permits at their Palace; the price falls with your title, and
+your own ruler gives one free from Viscount up
+({% link page="buildings/palace" anchor="tax-free-permit" %}Palace{% /link %}).
+Six Item Shops sell one as their secret item, between 2:00 and 3:00 AM, for
+10,000 gold:
+
+| Item Shop | Permit           |
+| --------- | ---------------- |
+| Salonika  | Tax Permit (P), Portugal |
+| Azov      | Tax Permit (S), Spain    |
+| Tripoli   | Tax Permit (O), Turkey   |
+| Danzig    | Tax Permit (E), England  |
+| Syracuse  | Tax Permit (I), Italy    |
+| Antwerp   | Tax Permit (H), Holland  |
+
+Permits last half a year. At the end of March and of September every permit
+you carry disappears, wherever you got it.
+
+## Trade Fame {% #trade-fame %}
+
+Buying and selling earn no Fame. Trade Fame comes from making a port your
+nation's ally by investing, and from the Guild's trade jobs
+({% link page="progression/fame" %}Fame{% /link %}, {% link page="buildings/guild" anchor="job-assignment" %}Guild{% /link %}).

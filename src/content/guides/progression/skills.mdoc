@@ -1,0 +1,59 @@
+---
+title: Skills
+aliases: [Negotiation, Accounting, Gunnery, Cartography, Celestial Navigation]
+summary: The five skills, whose skill the game checks for each use, and where to learn them.
+order: 4
+---
+
+A sailor either has a skill or doesn't; there are no degrees. There are five:
+**Negotiation**, **Accounting**, **Gunnery**, **Cartography**, and
+**Celestial Navigation**. Each main character starts with some of them, and
+so does every navigator you can hire
+({% link page="characters/vagabonds" %}Vagabonds{% /link %}).
+
+## Whose skill counts {% #whose-skill-counts %}
+
+A skill only helps when the right person has it. Often that's a mate in a
+particular duty, not you
+({% link page="fleet/duties" %}Duties{% /link %}).
+
+| Skill                | Use                                                    | Whose skill counts                                                                                     |
+| -------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Negotiation          | Haggling at the Market                                 | Yours; without it, your Bookkeeper's Accounting does the same                                          |
+| Accounting           | Haggling at the Market                                 | Your Bookkeeper's, if you don't have Negotiation                                                       |
+| Accounting           | The Shipyard's suggested offer                         | Your Bookkeeper's only: exact with Accounting, a guess without                                         |
+| Accounting           | Log of Goods (where a good you carry sells best)       | Yours; otherwise your Bookkeeper's                                                                     |
+| Gunnery              | Cannon damage in battle, roughly doubled               | Each ship's captain; on your flagship, yours, your First Mate's, or your Chief Navigator's             |
+| Cartography          | A contract with a cartographer                         | Yours                                                                                                  |
+| Celestial Navigation | Auto Sail                                              | Your First Mate's only                                                                                 |
+| Celestial Navigation | Measuring latitude and longitude with an instrument    | Yours, or a mate's you choose; without it the reading can be far off                                   |
+
+How each use works is on its own page: haggling on the {% link page="buildings/market" anchor="buying" %}Market{% /link %},
+the suggested offer on the {% link page="buildings/shipyard" anchor="new-ship" %}Shipyard{% /link %},
+Gunnery in {% link page="battle" %}Battle{% /link %}, and Auto Sail and
+instruments {% link page="at-sea" %}At sea{% /link %}.
+
+## Learning skills {% #learning %}
+
+Three skills can be learned, each from one kind of teacher, if three of your
+attributes are high enough:
+
+| Skill                | Taught by                                | You need                                  |
+| -------------------- | ---------------------------------------- | ----------------------------------------- |
+| Cartography          | Any of the five cartographers            | Seamanship 75, Knowledge 75, Intuition 75 |
+| Celestial Navigation | Professor Juliano, in Naples             | Seamanship 80, Knowledge 70, Intuition 70 |
+| Gunnery              | Dr. Wolf, in Hamburg                     | Leadership 75, Knowledge 65, Courage 80   |
+
+Every lesson costs the same, and less the higher your Charm: 60,000 gold
+below Charm 60, down to 43,800 at Charm 100
+({% link page="buildings/residences" anchor="skill-teachers" %}Residences{% /link %}).
+
+Negotiation and Accounting can't be learned. To have them, hire a mate who
+has them, and make that mate your Bookkeeper for Accounting.
+
+{% note %}
+Navigators the game makes up as it goes, the generated sailors, have each
+of Negotiation, Accounting, Gunnery, and Cartography on a coin flip, and
+never Celestial Navigation
+({% link page="characters/generated-sailors" %}Generated sailors{% /link %}).
+{% /note %}

@@ -75,4 +75,19 @@ const buildings = defineCollection({
   }),
 });
 
-export const collections = { mainCharacters, buildings };
+// Guide pages: every other prose page, by path. A section page sits at
+// "<section>.mdoc" and its pages under "<section>/"; the section page lists
+// them after its own text.
+const guides = defineCollection({
+  loader: glob({ pattern: "**/*.mdoc", base: "./src/content/guides" }),
+  schema: z.object({
+    title: z.string(),
+    aliases: z.array(z.string()).default([]),
+    /** One line for the section page's list and the page description. */
+    summary: z.string(),
+    /** Position among the section's pages. */
+    order: z.number().int().default(0),
+  }),
+});
+
+export const collections = { mainCharacters, buildings, guides };

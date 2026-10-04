@@ -33,6 +33,11 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Spoiler.astro"),
       attributes: { label: { type: String, required: true } },
     },
+    // The catalogue of all 98 possible discoveries.
+    discoveries: {
+      render: component("./src/components/markdoc/Discoveries.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
     },

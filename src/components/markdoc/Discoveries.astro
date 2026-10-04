@@ -1,0 +1,108 @@
+---
+import discoveriesJson from "../../data/discoveries.json";
+
+// The catalogue of all 98 possible discoveries, in the game's own order
+// (the order the collectors' Rumor works through). Only 50 exist in any one
+// game. Gold is what Lisbon and Bordeaux pay; the other collectors pay less.
+interface Discovery {
+  id: number;
+  name: string;
+  type: string;
+  description: string;
+  latitude: string;
+  longitude: string;
+  difficulty: number;
+  starred: boolean;
+  adventureFame: number;
+  gold: number;
+}
+const discoveries = discoveriesJson as Discovery[];
+
+const number = (n: number) => n.toLocaleString("en");
+// "51N" → "51°N"
+const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
+---
+
+<div class="scroll">
+  <table class="discoveries">
+    <thead>
+      <tr>
+        <th scope="col">Discovery</th>
+        <th scope="col">Type</th>
+        <th scope="col">Where</th>
+        <th scope="col" class="num">
+          Difficulty
+        </th>
+        <th scope="col" class="num">
+          Adventure Fame
+        </th>
+        <th scope="col" class="num">
+          Gold
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {discoveries.map((discovery) => (
+        <tr>
+          <th scope="row">
+            <span class="name">
+              {discovery.name}
+              {discovery.starred && (
+                <span class="star" title="Star-ranked">
+                  ★
+                </span>
+              )}
+            </span>
+            <span class="description">{discovery.description}</span>
+          </th>
+          <td>{discovery.type}</td>
+          <td class="where">
+            {degrees(discovery.latitude)} {degrees(discovery.longitude)}
+          </td>
+          <td class="num">{discovery.difficulty}</td>
+          <td class="num">{number(discovery.adventureFame)}</td>
+          <td class="num">{number(discovery.gold)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+  }
+  .discoveries {
+    margin: 0.75rem 0 1rem;
+  }
+  .discoveries th[scope="row"] {
+    font-weight: 400;
+    min-width: 16rem;
+    max-width: 28rem;
+  }
+  .name {
+    display: block;
+    font-weight: 600;
+  }
+  .star {
+    margin-left: 4px;
+    color: var(--accent);
+  }
+  .description {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .where {
+    white-space: nowrap;
+  }
+  .num {
+    text-align: right;
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+  td,
+  th {
+    vertical-align: top;
+  }
+</style>

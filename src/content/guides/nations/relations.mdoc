@@ -1,0 +1,92 @@
+---
+title: Relations
+aliases: [Diplomacy, Alliances, Blockades]
+summary: How the nations see each other, their alliances and blockades, and why it matters when you attack a fleet.
+order: 2
+---
+
+Relations are how the nations, and the pirates, see **each other**. Not to be
+confused with {% link page="nations/friendship" %}Friendship{% /link %}, how
+each nation sees you.
+
+The Guild's Country Info shows a nation's Relations with the other five, its
+alliances and blockades, and which nation it's out to get
+({% link page="buildings/guild" anchor="country-info" %}Guild{% /link %}).
+
+## At the start {% #start %}
+
+| From / toward | Portugal | Spain | Turkey | England | Italy | Holland | Pirates |
+| ------------- | -------: | ----: | -----: | ------: | ----: | ------: | ------: |
+| Portugal      |          |  55 A |      0 |      20 |    40 |      20 |      10 |
+| Spain         |     55 A |       |      5 |      15 |    35 |      20 |     −10 |
+| Turkey        |        0 |     5 |        |      25 |  −5 B |      20 |      40 |
+| England       |       20 |    15 |     25 |         |    20 |      30 |      30 |
+| Italy         |       40 |    35 |   −5 B |      20 |       |      20 |       0 |
+| Holland       |       20 |    20 |     20 |      30 |    20 |         |      30 |
+| Pirates       |       10 |   −10 |     40 |      30 |     0 |      30 |         |
+
+**A**: Portugal and Spain are allied. **B**: Turkey and Italy blockade each
+other.
+
+## Alliances and blockades {% #alliances %}
+
+Alliances and blockades never form or end on their own: the game starts with
+these two, and only main characters' stories add more. An alliance:
+
+- shows on the Relations screen;
+- keeps the pair's Relations from rising;
+- makes attacking your ally's fleets costly when you carry your own nation's
+  Letter of Marque (below).
+
+It doesn't make allied fleets help each other in battle, or stop them fighting.
+
+A blockade also freezes the pair's Relations, makes the blockading nation's
+ports post guards against the other's subjects, and makes your attacks on a
+blockading nation's fleets more rewarding (below).
+
+## How Relations change {% #changes %}
+
+- **Royal missions**: delivering documents between two rulers raises their
+  nations' Relations with each other by 5, negotiating a treaty by 10, up to
+  +70 ({% link page="nations/royal-missions" %}Royal missions{% /link %}).
+- **Battles**: every fleet you defeat lowers its nation's Relations with
+  yours, and yours with it, by 3 to 7. Computer fleets fighting each other
+  lower their nations' Relations by 2 or 3.
+- **Each month**, a pair of nations with neither an alliance nor a blockade
+  can warm to each other by 3 to 7, depending on their Relations and on how
+  their Profits compare.
+
+## Who a nation is out to get {% #targets %}
+
+At the start of each month every nation picks a target: usually the power it
+likes least, weighted by how strong that power's economy is. It can pick you
+instead, more likely the worse your Friendship with it, unless you serve it
+({% link page="nations/friendship" anchor="targeted" %}Friendship{% /link %}).
+The pirates pick the nation they dislike most among the strongest, or you.
+
+A ruler's mission to defeat a fleet always names the nation your own nation is
+out to get
+({% link page="nations/royal-missions" anchor="defeat-a-fleet" %}Royal missions{% /link %}).
+
+## Letters of Marque and Piracy Fame {% #letter-of-marque %}
+
+Without your own nation's Letter of Marque, every victory over a nation's fleet
+earns the same Piracy Fame, whoever it belongs to. With the Letter, the
+Relations between your nation and the victim's decide how much it's worth,
+and how your Friendships change:
+
+| The victim's nation, as your nation sees it | Piracy Fame |
+| -------------------------------------------- | ----------: |
+| Disliked (Relations +10 or less)             |          ×2 |
+| Blockading your nation                       |          ×3 |
+| The nation yours is out to get               |          ×4 |
+| Liked (+30 or more), or allied               |          ×1 |
+| Anything else                                |          ×1 |
+
+Where several fit, the lower row in this order counts: disliked, blockading,
+out to get, liked, allied. The Relations that count are those at the start of
+the battle. Attacking a liked or allied nation also costs your own nation's
+Friendship instead of winning it
+({% link page="nations/friendship" anchor="battles" %}Friendship{% /link %}).
+The Letter comes from your ruler
+({% link page="buildings/palace" anchor="letter-of-marque" %}Palace{% /link %}).

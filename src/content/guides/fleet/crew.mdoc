@@ -1,0 +1,72 @@
+---
+title: Crew
+aliases: [Sailors, Recruit Crew]
+summary: Recruiting sailors, how many each ship needs, and how crews are lost.
+order: 1
+---
+
+Crew are the ordinary sailors aboard your ships, counted by number. They earn
+no wages: you pay once, when you recruit them, and after that they cost only
+the food and water they eat.
+
+## Recruiting and dismissing {% #recruiting %}
+
+Sailors are recruited at a {% link page="buildings/pub" anchor="recruit-crew" %}Pub{% /link %}. How many come forward depends
+on how keen the Pub is, which starts from your Charm and rises when you {% link page="buildings/pub" anchor="treat" %}Treat{% /link %} the house, and on the port's Economy and your title. Each
+sailor costs the port's Economy divided by 20, plus 5 gold: cheap in a poor
+port, dear in a rich one.
+
+New sailors are then spread over your ships. The Pub's Dismiss Crew uses the
+same screen to move sailors between ships, and any you leave unassigned can
+be discharged.
+
+## How much crew a ship takes {% #limits %}
+
+Every ship model has a **minimum crew** and a **maximum crew**. The maximum
+is the number of crew bunks set when the ship was built or remodeled: space
+given to bunks is taken from cargo
+({% link page="buildings/shipyard" anchor="remodel" %}Remodel{% /link %}).
+
+Each ship's crew is divided into three shares: those sailing the ship, those
+on lookout, and the rest, who fight.
+
+- **Sailing.** A ship sails at full speed only while its sailing share is at
+  least its model's minimum crew. With fewer, it slows in proportion, and the
+  whole fleet sails at the speed of its slowest ship.
+- **Lookout.** The ship with the best lookout share sets how far you can
+  see: a dozen sailors on lookout already reach the farthest range
+  ({% link page="at-sea" anchor="navigation" %}At sea{% /link %}).
+- **Fighting.** Only the fighting share counts in cannon fire and boarding
+  ({% link page="battle" %}Battle{% /link %}).
+
+A ship captured in battle comes with a quarter of its crew on lookout and
+half sailing.
+
+## How crews are lost {% #losses %}
+
+- **Health.** Each ship's crew has a health from 0 to 100, which short
+  rations wear down and full rations rebuild slowly, faster under a captain
+  with high Leadership. Below 20, the ship loses crew every day
+  ({% link page="at-sea" anchor="supplies" %}At sea{% /link %}).
+- **Running out of food or water** drives health down fast.
+- **Scurvy**, after two months at sea, kills sailors every day until you
+  reach a port or use Lime Juice; a captain with high Knowledge loses fewer.
+- **Sea events** such as the Sirens take a quarter of every ship's crew.
+- **Battle**: cannon fire and boarding both kill crew.
+- **Going ashore** can cost sailors when a landing party meets trouble.
+
+A ship with no crew left can't sail or fight. Losing every sailor in the
+fleet ends the game.
+
+## How much crew do I need? {% #how-much %}
+
+- **To sail at full speed**, every ship needs at least its minimum crew in
+  its sailing share. Below that, the ship slows the whole fleet.
+- **To see far**, a small lookout share on one ship is enough.
+- **To fight**, fill the bunks: a bigger fighting share fires more guns and
+  wins boarding fights.
+- **To trade**, carry little more than the minimum. Every bunk you don't
+  need is cargo space, and fewer sailors eat less.
+
+Remember the food and water: each sailor eats and drinks every day, so a full
+crew empties the hold faster.

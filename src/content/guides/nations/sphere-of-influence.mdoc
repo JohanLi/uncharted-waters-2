@@ -1,0 +1,110 @@
+---
+title: Sphere of influence
+aliases: [Allied ports, Support, Economic power, Profit]
+summary: Allied ports, how investment wins them, and the economic power they give a nation.
+order: 3
+---
+
+A nation's sphere of influence is its **allied ports**. They set its economic
+power, which the Guild reports as **Profit** and which pays for your royal aid.
+
+## Support and allies {% #support %}
+
+Every regular port has a support figure for each of the six nations, adding up
+to at most 100%. A nation with 75% or more is the port's **ally**. Each port's
+page shows its support as a new game starts.
+
+The game updates each port's ally at midnight: a port whose support crosses
+75% changes sides that night. On a new game's first day a few ports are still
+on their old sides: Bordeaux, Nantes, Oslo, and Stockholm, with 80–85%
+English support, have no ally yet, and Algiers and Tunis count as Portuguese.
+
+Supply ports have no support and no ally. The six capitals always stay with
+their nations.
+
+## Winning ports {% #investing %}
+
+Investing at a port's Market or Shipyard raises your nation's support there by
+the amount divided by the port's Economy (Market) or Industry (Shipyard),
+taking it evenly from the other nations
+({% link page="buildings/market" anchor="investing" %}Market{% /link %}). A
+poor port is therefore cheap to win: in a port with Economy 100, 7,500 gold
+buys 75% support.
+
+When your investment makes the port your nation's ally:
+
+- you earn Trade Fame equal to the port's Economy plus its Industry;
+- the nation that lost the port likes you 5 less, and your own nation 5 more
+  ({% link page="nations/friendship" anchor="investment" %}Friendship{% /link %}).
+
+A pirate's investment wins support for no one. Capitals take no investment.
+
+## Economic power {% #economic-power %}
+
+A nation's economic power in a region is the total Economy of its allied ports
+there, divided by the region's weight:
+
+| Region         | Economy divided by |
+| -------------- | -----------------: |
+| Europe         |                  4 |
+| New World      |                  3 |
+| West Africa    |                  3 |
+| East Africa    |                  2 |
+| Middle East    |                  3 |
+| India          |                  1 |
+| Southeast Asia |                  1 |
+| Far East       |                  1 |
+
+A region counts only if the nation can supply it: its allied ports there must
+have at least 300 Industry in all, and for the farther regions the regions on
+the way must too:
+
+| Region         | Also needs 300 allied Industry in                |
+| -------------- | ------------------------------------------------ |
+| East Africa    | West Africa or the Middle East                   |
+| India          | the Middle East                                  |
+| Southeast Asia | the Middle East and India                        |
+| Far East       | the Middle East, India, and Southeast Asia       |
+
+Otherwise the Palace reports that no one has sailed there recently.
+
+A nation's **Profit** is the sum of its regions' economic power. The pirates'
+Profit is the average of the six nations'. It's worked out at the start of each
+month, so Country Info shows the same figure all month
+({% link page="buildings/guild" anchor="country-info" %}Guild{% /link %}),
+while the Palace's report is up to date
+({% link page="buildings/palace" anchor="sphere-of-influence" %}Palace{% /link %}).
+
+For example, Portugal starts with Lisbon and Ceuta in Europe (Economy 865,
+power 216), but its two New World ports have only 290 Industry together, so
+the New World adds nothing yet.
+
+## What Profit does {% #profit %}
+
+- **Royal aid**: the gold and ships your ruler sets aside each month grow with
+  your title and your nation's Profit
+  ({% link page="buildings/palace" anchor="gold" %}Palace{% /link %}).
+- **Targets**: a nation is likelier to be targeted the stronger its economy
+  ({% link page="nations/relations" anchor="targets" %}Relations{% /link %}).
+- **Fleets**: a nation's Profit pays for refitting its fleets.
+- **Relations**: comparing two nations' Profits decides whether their Relations
+  warm each month.
+
+## The most a nation can have {% #maximum %}
+
+With every port in a region allied and at Economy 1,000, a region is worth at
+most:
+
+| Region         | Maximum |
+| -------------- | ------: |
+| Europe         | about 9,200 |
+| New World      |   5,000 |
+| West Africa    |   3,000 |
+| East Africa    |   3,000 |
+| Middle East    |   3,000 |
+| India          |   3,000 |
+| Southeast Asia |   8,000 |
+| Far East       |   6,000 |
+
+Europe's figure depends on your nation, since the other five capitals can't be
+won and your own capital's Economy can't be raised.

@@ -1,0 +1,106 @@
+---
+title: Duels
+aliases: [Duel, Sword fight, Swordplay]
+summary: How a duel starts, how its moves and damage work, and the story duels.
+order: 1
+---
+
+A duel is a sword fight between two captains. It starts with a balance at
+the middle; each hit pushes it toward one side, and the duel ends when it
+reaches either end.
+
+## Starting a duel {% #starting %}
+
+- **In a naval battle**, when your flagship attacks the enemy flagship, the
+  game asks, "Will you challenge the enemy commodore to a duel?" The challenge
+  goes through when your flagship's crew plus a roll of up to your Luck is at
+  least the enemy flagship's crew; otherwise "The enemy's crew has blocked
+  your attempt." With as much crew as the enemy, it always works. An enemy
+  commodore boarding your flagship can challenge you too, more likely the
+  better their Swordsmanship compared with yours and the higher their Luck.
+- **In a Pub or Lodge**, choose **Duel** on a sailor you meet there.
+- **In a story**, at a few fixed points (below).
+
+## How a duel works {% #moves %}
+
+The two captains take turns. The attacker chooses **Thrust**, **Slash**, or
+**Strike**, the defender **Parry**, **Block**, or **Dodge**. The game's own
+advice:
+
+| Against   | Defend with | Attack with  |
+| --------- | ----------- | ------------ |
+| Thrust    | Parry       |              |
+| Slash     | Block       |              |
+| Strike    | Dodge       |              |
+| Parry     |             | Strike       |
+| Block     |             | Thrust       |
+| Dodge     |             | Slash        |
+
+The match-up is not a simple multiplier, though. What decides the damage:
+
+- **Your Swordsmanship and Battle Level**, which set the strength of your
+  attacks.
+- **Your weapon.** Any equipped weapon makes every attack stronger, and its
+  rating adds to the blow. Each kind of sword adds its rating again to one
+  attack: fencing swords to Thrust, curved swords to Slash, heavy swords to
+  Strike. Straight swords favor none. Strike is the strongest attack and
+  Thrust the weakest.
+- **The defender's armor and Battle Level**, which take off part of each hit.
+  Parry protects best, Dodge least.
+- **The moves before.** Your previous move weakens your next attack, and the
+  defender's previous attack changes how likely your hit is to be turned
+  aside entirely.
+
+No hit does more than 50, plus a little at random from the attacker's Battle
+Level.
+
+| Weapons | Favored attack | From weakest to strongest |
+| --- | --- | --- |
+| Straight swords | none | Dagger, Short Sword, Long Sword, Basterd Sword, Rune Blade |
+| Fencing swords | Thrust | Epee, Rapier, Estock, Flamberge, Crusader Sword |
+| Curved swords | Slash | Short Saber, Saber, Scimitar, Japanese Sword, Siva's Sword, Magic Muramasa |
+| Heavy swords | Strike | Cutlass, Broad Sword, Claymore, Golden Dragon, Blue Crescent |
+
+Armor, from weakest to strongest: Leather Armor, Chain Mail, Half Plate,
+Plate Mail, Errol's Plate, Crusader Armor. Only what you have equipped counts
+({% link page="items" %}Items{% /link %}).
+
+### Your opponent {% #opponents %}
+
+A computer captain's sword and armor come from their levels: armor from
+Chain Mail to Plate Mail as their Navigation Level rises, and a Saber,
+Scimitar, or Basterd Sword as their Battle Level rises, up to a Flamberge,
+Claymore, or Blue Crescent from Battle Level 24. They Block 60% of the time,
+and attack most often with their sword's favored attack.
+
+## What a duel decides {% #outcome %}
+
+In a naval battle, winning the duel wins the battle, and losing it ends the
+game. Against the commodore of a fleet that joined the enemy, the duel only
+leaves that ship without crew, whoever wins, and the battle goes on.
+
+A duel in a naval battle also earns Battle experience: ten times the
+opponent's Battle Level for a win, three times for a loss. If it raised your
+Battle Level, or the opponent's Swordsmanship was at least yours, your
+Swordsmanship and Courage each rise by up to 2
+({% link page="progression/levels" %}Levels{% /link %}). Duels in a Pub or
+Lodge, and story duels, give no experience and raise nothing.
+
+## Story duels {% #story-duels %}
+
+Five duels belong to the main characters' stories, three in João's, one in
+Catalina's, and one in Otto's; Ernst, Pietro, and Ali never duel in theirs.
+
+{% spoiler label="Show the story duels" %}
+| Story    | When                                                   | Opponent                           |
+| -------- | ------------------------------------------------------ | ---------------------------------- |
+| João     | At a Shipyard, while looking for Domingo               | Antonio Khan                       |
+| João     | At the Franco home, before Duke Franco's trial         | Khan's pirate men (fought as Khan) |
+| João     | Rescuing Lucia in a South American Pub                 | Pirate Rudolph                     |
+| Catalina | Back at that South American Pub, looking for Lucia     | Pirate Rudolph                     |
+| Otto     | Meeting Matthew in the London Pub, early in his story  | Matthew Loy                        |
+
+Pirate Rudolph and Khan's men fight with Antonio Khan's own abilities, and
+Khan's levels keep pace with yours month by month, so these duels don't get
+easier as you grow.
+{% /spoiler %}
