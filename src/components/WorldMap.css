@@ -1,0 +1,75 @@
+/* The world map (WorldMap.tsx). */
+.world-map {
+  position: relative;
+  /* Half as tall as wide, like the map, but never too short to use or
+     taller than most of the screen. */
+  height: clamp(320px, 50vw, 70vh);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0041d3;
+}
+.world-map canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.world-map canvas:active {
+  cursor: grabbing;
+}
+.world-map canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.world-map-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 600;
+  pointer-events: none;
+}
+/* The port under the pointer. */
+.world-map-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.world-map-tip .muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+.world-map-controls {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.world-map-controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.world-map-controls button:hover {
+  color: var(--accent);
+}
