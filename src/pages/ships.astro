@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ShipTable, { type ShipRow } from "../components/ShipTable";
-import { INTO_THE_WIND, isOared, shipModels } from "../lib/data";
+import { INTO_THE_WIND, isOared, shipImageUrl, shipModels } from "../lib/data";
 import shipyards from "../data/portToShipyard.json";
 import shipyardShips from "../data/shipyardToShips.json";
 import { pageUrl } from "../lib/site";
@@ -36,6 +36,7 @@ const yards = shipyardShips as Record<
 >;
 const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
   name: ship.name,
+  image: shipImageUrl(ship),
   description: ship.description,
   price: ship.basePrice,
   durability: ship.durability,

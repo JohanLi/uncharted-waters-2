@@ -8,6 +8,8 @@ import "./ShipTable.css";
 
 export interface ShipRow {
   name: string;
+  /** The model's picture, 128 × 96. */
+  image: string;
   description: string;
   price: number;
   durability: number;
@@ -119,6 +121,14 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
                         <span class="caret" aria-hidden="true">
                           {expanded ? "▾" : "▸"}
                         </span>
+                        <img
+                          class="pixel thumb"
+                          src={row.image}
+                          alt=""
+                          width={128}
+                          height={96}
+                          loading="lazy"
+                        />
                         {row.name}
                       </button>
                       {row.oars && <span class="tag">oars</span>}

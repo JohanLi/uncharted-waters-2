@@ -1,5 +1,6 @@
 ---
 import discoveriesJson from "../../data/discoveries.json";
+import { discoveryImageUrl } from "../../lib/data";
 
 // The catalogue of all 98 possible discoveries, in the game's own order
 // (the order the collectors' Rumor works through). Only 50 exist in any one
@@ -45,15 +46,27 @@ const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
       {discoveries.map((discovery) => (
         <tr>
           <th scope="row">
-            <span class="name">
-              {discovery.name}
-              {discovery.starred && (
-                <span class="star" title="Star-ranked">
-                  ★
+            <span class="with-picture">
+              <img
+                class="pixel"
+                src={discoveryImageUrl(discovery)}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <span>
+                <span class="name">
+                  {discovery.name}
+                  {discovery.starred && (
+                    <span class="star" title="Star-ranked">
+                      ★
+                    </span>
+                  )}
                 </span>
-              )}
+                <span class="description">{discovery.description}</span>
+              </span>
             </span>
-            <span class="description">{discovery.description}</span>
           </th>
           <td>{discovery.type}</td>
           <td class="where">
@@ -77,8 +90,19 @@ const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
   }
   .discoveries th[scope="row"] {
     font-weight: 400;
-    min-width: 16rem;
-    max-width: 28rem;
+    min-width: 19rem;
+    max-width: 32rem;
+  }
+  /* The discovery's picture beside its name and description. */
+  .with-picture {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .with-picture img {
+    flex: none;
+    max-width: none;
+    border-radius: 4px;
   }
   .name {
     display: block;

@@ -13,6 +13,7 @@ import {
   characterPortraitUrl,
   allyOf,
   itemById,
+  itemImageUrl,
   namedCharacters,
   portMarkets,
   ports,
@@ -139,8 +140,19 @@ const later = yardShips.filter((ship) => ship.industry > port.industry!);
 const shop = (
   port as Port & { itemShop?: { regular?: string[]; secret?: string } }
 ).itemShop;
-// Items by their ID (the IDs have gaps, so not by position).
-const itemName = (itemId: string) => itemById[itemId]!.name;
+// Items by their ID (the IDs have gaps, so not by position), as cards with
+// their picture, each linking to its row on the Items page.
+const shopItem = (itemId: string) => {
+  const item = itemById[itemId]!;
+  return {
+    name: item.name,
+    price: item.price,
+    image: itemImageUrl(item),
+    href: pageUrl("items", slug(item.name)),
+  };
+};
+const shopItems = (shop?.regular ?? []).map(shopItem);
+const secretItem = shop?.secret ? shopItem(shop.secret) : undefined;
 
 // People in the port when a game starts.
 const waitress = waitresses.find(
@@ -184,9 +196,6 @@ const buildableLine = `New ships built here at the start: ${
 const laterLine = `With more Industry: ${later
   .map((ship) => `${ship.name} (${gold(ship.industry)})`)
   .join(", ")}.`;
-const shopLine = shop
-  ? `Sells ${(shop.regular ?? []).map(itemName).join(", ")}.`
-  : "";
 ---
 
 <Base
@@ -286,16 +295,35 @@ const shopLine = shop
       <h2 id="item-shop" class="linked">
         <a href={pageUrl("buildings/item-shop")}>Item Shop</a>
       </h2>
-      <p>
-        {shopLine}
-        {shop.secret && (
-          <>
-            {" "}
-            Between 2:00 and 3:00 AM it sells only{" "}
-            <b>{itemName(shop.secret)}</b>.
-          </>
+      <ul class="cards">
+        {shopItems.map((item) => (
+          <li>
+            <img class="pixel" src={item.image} alt="" width="48" height="48" />
+            <span>
+              <a href={item.href}>{item.name}</a>
+              <span class="role">{item.price.toLocaleString("en")} gold</span>
+            </span>
+          </li>
+        ))}
+        {secretItem && (
+          <li>
+            <img
+              class="pixel"
+              src={secretItem.image}
+              alt=""
+              width="48"
+              height="48"
+            />
+            <span>
+              <a href={secretItem.href}>{secretItem.name}</a>
+              <span class="role">
+                {secretItem.price.toLocaleString("en")} gold, only from 2:00 to
+                3:00 AM
+              </span>
+            </span>
+          </li>
         )}
-      </p>
+      </ul>
     </>
   )}
 
@@ -497,14 +525,17 @@ const shopLine = shop
     font-size: 0.72rem;
     font-weight: 600;
   }
-  .people {
+  /* People and the Item Shop's items: a card each. */
+  .people,
+  .cards {
     list-style: none;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     gap: 12px;
   }
-  .people li {
+  .people li,
+  .cards li {
     display: flex;
     gap: 12px;
     align-items: center;
@@ -513,7 +544,8 @@ const shopLine = shop
     border-radius: var(--radius);
     background: var(--surface);
   }
-  .people img {
+  .people img,
+  .cards img {
     flex: none;
     max-width: none;
     border-radius: 4px;

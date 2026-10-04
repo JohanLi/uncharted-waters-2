@@ -4,6 +4,7 @@ import {
   ITEM_CATEGORIES,
   REGULAR_PORTS,
   itemById,
+  itemImageUrl,
   ports,
   slug,
 } from "../lib/data";
@@ -238,8 +239,20 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
           </thead>
           <tbody>
             {group.rows.map((item) => (
-              <tr>
-                <th scope="row">{item.name}</th>
+              <tr id={slug(item.name)}>
+                <th scope="row">
+                  <span class="item-name">
+                    <img
+                      class="pixel"
+                      src={itemImageUrl(item)}
+                      alt=""
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                    />
+                    {item.name}
+                  </span>
+                </th>
                 <td class="num">{gold(item.price)}</td>
                 <td class="muted">{item.category}</td>
                 <td class="effect">
@@ -306,6 +319,17 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
+  }
+  /* The item's picture beside its name. */
+  .item-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .item-name img {
+    flex: none;
+    max-width: none;
+    border-radius: 4px;
   }
   .items {
     width: 100%;

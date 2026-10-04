@@ -6,7 +6,7 @@
 }
 .ship-table .expand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
   padding: 0;
   border: 0;
@@ -19,6 +19,12 @@
 }
 .ship-table .expand:hover {
   color: var(--accent);
+}
+/* The model's picture, at the game's size, beside its name. */
+.ship-table .thumb {
+  flex: none;
+  max-width: none;
+  border-radius: 4px;
 }
 .ship-table .caret {
   color: var(--muted);

@@ -368,6 +368,18 @@ export const sailorPortraitUrl = (sailor: { name: string }): string =>
 export const townMapUrl = (port: { name: string }, id: number): string =>
   `/images/towns/${id >= REGULAR_PORTS ? "supply-port" : slug(port.name)}.png`;
 
+/** A ship model's picture, 128 × 96, by its name. */
+export const shipImageUrl = (ship: { name: string }): string =>
+  `/images/ships/${slug(ship.name)}.png`;
+
+/** A discovery's picture, 48 × 48, by its name. */
+export const discoveryImageUrl = (discovery: { name: string }): string =>
+  `/images/discoveries/${slug(discovery.name)}.png`;
+
+/** An item's picture, by its name (the two Telescopes share one). */
+export const itemImageUrl = (item: { name: string }): string =>
+  `/images/items/${slug(item.name)}.png`;
+
 /** A waitress's portrait (their names are unique). */
 export const waitressPortraitUrl = (waitress: { name: string }): string =>
   `/images/waitresses/${slug(waitress.name)}.png`;
