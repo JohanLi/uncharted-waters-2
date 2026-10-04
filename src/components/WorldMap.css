@@ -9,6 +9,23 @@
   border-radius: var(--radius);
   background: #0041d3;
 }
+/* A locator on a page. */
+.world-map.compact {
+  height: 320px;
+}
+/* Full screen, or covering the window where full screen isn't available. */
+.world-map:fullscreen,
+.world-map.covering {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.world-map.covering {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: auto;
+}
 .world-map canvas {
   display: block;
   width: 100%;
@@ -70,6 +87,30 @@
   line-height: 1;
   cursor: pointer;
 }
+.world-map-controls button svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .world-map-controls button:hover {
   color: var(--accent);
+}
+/* The latitude and longitude under the pointer, as the game writes them. */
+.world-map-position {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 0.8rem var(--font-data);
+  pointer-events: none;
 }

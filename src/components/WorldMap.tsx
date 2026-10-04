@@ -29,10 +29,25 @@ const CHUNK = 40;
 const MAX_SCALE = 32;
 /** Chunk pixels kept for reuse before the least recently used go. */
 const CACHE_PIXELS = 24_000_000;
+/** A focused port's zoom: its region in view, its icon just visible. */
+const FOCUS_SCALE = 3;
 /** Chunks rendered per frame, so panning stays smooth while they fill in. */
 const CHUNKS_PER_FRAME = 6;
 
 const mod = (value: number, by: number) => ((value % by) + by) % by;
+
+/** A tile's latitude and longitude, worked out as the game does (see the
+ * cartographer's Locate in the research's buildings.md): 57 rows make 8°
+ * of latitude, with the equator at row 640 of the game's own coordinates,
+ * and 6 columns make 1° of longitude. Our column 0 is the game's 1440. */
+export function latLong(column: number, row: number): string {
+  let longitude = mod(Math.floor(column) + 1261, COLUMNS);
+  const west = longitude > 1080;
+  if (west) longitude = COLUMNS - longitude;
+  const fromEquator = 640 - Math.floor(row);
+  const latitude = Math.trunc((Math.abs(fromEquator) * 8) / 57);
+  return `${latitude}°${fromEquator >= 0 ? "N" : "S"} ${Math.trunc(longitude / 6)}°${west ? "W" : "E"}`;
+}
 
 async function fetchBytes(url: string): Promise<Uint8Array> {
   const response = await fetch(url);
@@ -56,15 +71,52 @@ const makeCanvas = (width: number, height: number) => {
 export default function WorldMap({
   ports,
   palette,
+  focus,
+  compact = false,
 }: {
   ports: MapPort[];
   /** The 16 colours, as [red, green, blue]. */
   palette: number[][];
+  /** A port to start on, zoomed in and ringed, instead of the whole world. */
+  focus?: MapPort;
+  /** A smaller map, as a locator on a page. */
+  compact?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
   );
+  const frameRef = useRef<HTMLDivElement>(null);
+  // Full screen through the Fullscreen API where there is one; otherwise
+  // (iPhone Safari) the map covers the window instead.
+  const [fullScreen, setFullScreen] = useState(false);
+  const [covering, setCovering] = useState(false);
+  useEffect(() => {
+    const onChange = () =>
+      setFullScreen(document.fullscreenElement === frameRef.current);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCovering(false);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+  // While covering the window, the page behind it doesn't scroll.
+  useEffect(() => {
+    document.documentElement.style.overflow = covering ? "hidden" : "";
+  }, [covering]);
+  const toggleFullScreen = () => {
+    const frame = frameRef.current!;
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else if (covering) setCovering(false);
+    else if (frame.requestFullscreen) void frame.requestFullscreen();
+    else setCovering(true);
+  };
+  const expanded = fullScreen || covering;
+  const [position, setPosition] = useState<string | null>(null);
   const [hover, setHover] = useState<{
     port: MapPort;
     left: number;
@@ -105,11 +157,19 @@ export default function WorldMap({
       );
       view.x = mod(view.x, COLUMNS);
     };
-    // The whole world, centred on the Atlantic.
+    // The whole world, centred on the Atlantic, or the focused port and
+    // its surroundings.
     const reset = () => {
-      view.scale = minScale();
-      view.x = 1080 - width / view.scale / 2;
-      view.y = (ROWS - height / view.scale) / 2;
+      if (focus) {
+        view.scale = FOCUS_SCALE;
+        clampView();
+        view.x = focus.x + 1 - width / view.scale / 2;
+        view.y = focus.y + 1 - height / view.scale / 2;
+      } else {
+        view.scale = minScale();
+        view.x = 1080 - width / view.scale / 2;
+        view.y = (ROWS - height / view.scale) / 2;
+      }
       clampView();
       redraw();
     };
@@ -335,6 +395,20 @@ export default function WorldMap({
         }
       }
 
+      // The focused port: a ring around its icon.
+      if (focus)
+        for (const { port, left, top } of spots) {
+          if (port.name !== focus.name) continue;
+          context.beginPath();
+          context.arc(left, top, Math.max(9, view.scale * 1.6), 0, Math.PI * 2);
+          context.lineWidth = 3;
+          context.strokeStyle = "#ffffff";
+          context.stroke();
+          context.lineWidth = 1.5;
+          context.strokeStyle = "#d34100";
+          context.stroke();
+        }
+
       if (pending) redraw();
     };
     const redraw = () => {
@@ -383,9 +457,18 @@ export default function WorldMap({
       pointers.set(event.pointerId, local(event));
       if (pointers.size === 1) moved = 0;
     };
+    // The latitude and longitude of a point on the map, if it's on it.
+    const positionAt = (x: number, y: number) => {
+      const row = view.y + y / view.scale;
+      return row < 0 || row >= ROWS
+        ? null
+        : latLong(view.x + x / view.scale, row);
+    };
     const onPointerMove = (event: PointerEvent) => {
       const point = local(event);
       const previous = pointers.get(event.pointerId);
+      if (event.pointerType === "mouse")
+        setPosition(positionAt(point.x, point.y));
       if (!previous) {
         const spot =
           event.pointerType === "mouse" ? portAt(point.x, point.y) : null;
@@ -431,11 +514,14 @@ export default function WorldMap({
       pointers.delete(event.pointerId);
       if (!wasOnly || moved > 5) return;
       const spot = portAt(point.x, point.y);
+      if (event.pointerType !== "mouse")
+        setPosition(positionAt(point.x, point.y));
       if (spot?.port.href) window.location.href = spot.port.href;
       else if (spot) setHover(spot);
     };
-    const onPointerLeave = () => {
+    const onPointerLeave = (event: PointerEvent) => {
       if (!pointers.size) setHover(null);
+      if (event.pointerType === "mouse") setPosition(null);
     };
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
@@ -537,7 +623,12 @@ export default function WorldMap({
   }, []);
 
   return (
-    <div class="world-map">
+    <div
+      ref={frameRef}
+      class={["world-map", compact && "compact", covering && "covering"]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <canvas
         ref={canvasRef}
         tabIndex={0}
@@ -560,6 +651,11 @@ export default function WorldMap({
           {!hover.port.href && <span class="muted"> · supply port</span>}
         </span>
       )}
+      {position && (
+        <span class="world-map-position" aria-hidden="true">
+          {position}
+        </span>
+      )}
       <div class="world-map-controls">
         <button
           type="button"
@@ -577,10 +673,29 @@ export default function WorldMap({
         </button>
         <button
           type="button"
-          aria-label="Show the whole world"
+          aria-label={focus ? `Back to ${focus.name}` : "Show the whole world"}
+          title={focus ? `Back to ${focus.name}` : "Show the whole world"}
           onClick={() => controls.current?.reset()}
         >
-          ⤢
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" />
+            <path d="M2 8h12M8 2c-2.2 2.2-2.2 9.8 0 12M8 2c2.2 2.2 2.2 9.8 0 12" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label={expanded ? "Exit full screen" : "Full screen"}
+          title={expanded ? "Exit full screen" : "Full screen"}
+          aria-pressed={expanded}
+          onClick={toggleFullScreen}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            {expanded ? (
+              <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
+            ) : (
+              <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
+            )}
+          </svg>
         </button>
       </div>
     </div>
