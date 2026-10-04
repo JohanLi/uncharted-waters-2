@@ -264,6 +264,7 @@ export default function SailorTable({
                       <tr>
                         <td class="portrait-col">
                           <img
+                            class="pixel"
                             src={row.portrait}
                             alt=""
                             width={64}
