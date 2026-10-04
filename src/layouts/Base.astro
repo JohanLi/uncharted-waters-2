@@ -12,10 +12,20 @@ const fullTitle = title
   ? `${title} · ${SITE_NAME}`
   : `${SITE_NAME} (${SITE_SUBTITLE})`;
 
+// The sections, in the site map's order, in a row of their own.
 const links = [
   { href: "/characters", label: "Characters" },
   { href: "/ports", label: "Ports" },
   { href: "/buildings", label: "Buildings" },
+  { href: "/at-sea", label: "At sea" },
+  { href: "/battle", label: "Battle" },
+  { href: "/fleet", label: "Fleet" },
+  { href: "/trade", label: "Trade" },
+  { href: "/nations", label: "Nations" },
+  { href: "/progression", label: "Progression" },
+  { href: "/ships", label: "Ships" },
+  { href: "/items", label: "Items" },
+  { href: "/exploration", label: "Exploration" },
 ];
 // Pages build as .html files, so a page's own path can end in ".html".
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
@@ -44,6 +54,19 @@ const isSearch = path === "/search";
         <a class="site-name" href="/">
           {SITE_NAME}
         </a>
+        {!isSearch && (
+          <form class="search" action="/search" role="search">
+            <input
+              type="search"
+              name="q"
+              placeholder="Search the guide…"
+              aria-label="Search the guide"
+            />
+            <kbd>⌘K</kbd>
+          </form>
+        )}
+      </div>
+      <div class="sections">
         <nav aria-label="Main">
           {links.map((link) => (
             <a
@@ -61,17 +84,6 @@ const isSearch = path === "/search";
             </a>
           ))}
         </nav>
-        {!isSearch && (
-          <form class="search" action="/search" role="search">
-            <input
-              type="search"
-              name="q"
-              placeholder="Search the guide…"
-              aria-label="Search the guide"
-            />
-            <kbd>⌘K</kbd>
-          </form>
-        )}
       </div>
     </header>
     <main data-pagefind-body>
@@ -119,11 +131,19 @@ const isSearch = path === "/search";
     color: var(--text);
     text-decoration: none;
   }
+  /* The section links: one row, scrolling sideways where it doesn't fit. */
+  .sections {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 16px 8px;
+    overflow-x: auto;
+  }
   nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    gap: 2px;
     font-size: 0.9rem;
+    white-space: nowrap;
+    margin-left: -10px;
   }
   nav a {
     padding: 5px 10px;
