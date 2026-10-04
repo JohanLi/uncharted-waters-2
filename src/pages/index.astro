@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import MainCharacterGrid from "../components/MainCharacterGrid.astro";
+import WorldMap from "../components/WorldMap";
+import { dayPalette, mapPorts } from "../lib/world-map";
+import { pageUrl } from "../lib/site";
 import { SITE_SUBTITLE } from "../lib/site";
 ---
 
@@ -35,9 +38,29 @@ import { SITE_SUBTITLE } from "../lib/site";
 
   <h2>Choose your main character</h2>
   <MainCharacterGrid />
+
+  <h2 class="world-heading">
+    <a href={pageUrl("ports")}>The world</a>
+  </h2>
+  <p>
+    The game's own map, with every port as a new game starts. Click a port for
+    its Market, Shipyard, and the people there, or see them all on
+    <a href={pageUrl("ports")}>Ports</a>.
+  </p>
+  <WorldMap client:only="preact" ports={mapPorts} palette={dayPalette} />
 </Base>
 
 <style>
+  .world-heading {
+    margin-top: 2.5rem;
+  }
+  .world-heading a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .world-heading a:hover {
+    color: var(--accent);
+  }
   .hero {
     display: grid;
     grid-template-columns: 1.1fr 1fr;

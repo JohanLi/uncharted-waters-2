@@ -4,6 +4,8 @@ import Base from "../../layouts/Base.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import MarketTable, { type MarketRow } from "../../components/MarketTable";
+import WorldMap from "../../components/WorldMap";
+import { dayPalette, mapPorts } from "../../lib/world-map";
 import {
   NATIONS,
   REGULAR_PORTS,
@@ -194,40 +196,53 @@ const shopLine = shop
   <span class="kicker">Port · {region}</span>
   <h1>{port.name}</h1>
 
-  <dl class="facts">
+  <div class="overview">
     <div>
-      <dt>Economy</dt>
-      <dd class="num">{port.economy}</dd>
-    </div>
-    <div>
-      <dt>Industry</dt>
-      <dd class="num">{port.industry}</dd>
-    </div>
-  </dl>
+      <dl class="facts">
+        <div>
+          <dt>Economy</dt>
+          <dd class="num">{port.economy}</dd>
+        </div>
+        <div>
+          <dt>Industry</dt>
+          <dd class="num">{port.industry}</dd>
+        </div>
+      </dl>
 
-  <table class="support">
-    <thead>
-      <tr>
-        <th scope="col">Nation</th>
-        <th scope="col" class="num">
-          Support
-        </th>
-        <th scope="col">
-          <span class="visually-hidden">Ally</span>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {support.map((entry) => (
-        <tr class:list={{ ally: entry.nation === ally }}>
-          <td>{entry.nation}</td>
-          <td class="num">{entry.value}%</td>
-          <td>{entry.nation === ally && <span class="tag">Ally</span>}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <p class="aside">{allyNote}</p>
+      <table class="support">
+        <thead>
+          <tr>
+            <th scope="col">Nation</th>
+            <th scope="col" class="num">
+              Support
+            </th>
+            <th scope="col">
+              <span class="visually-hidden">Ally</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {support.map((entry) => (
+            <tr class:list={{ ally: entry.nation === ally }}>
+              <td>{entry.nation}</td>
+              <td class="num">{entry.value}%</td>
+              <td>{entry.nation === ally && <span class="tag">Ally</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="aside">{allyNote}</p>
+    </div>
+    <div class="locator">
+      <WorldMap
+        client:only="preact"
+        ports={mapPorts}
+        palette={dayPalette}
+        focus={mapPorts[id]}
+        compact
+      />
+    </div>
+  </div>
 
   <h2 id="town">Town</h2>
   <figure class="town">
@@ -351,6 +366,21 @@ const shopLine = shop
 </Base>
 
 <style>
+  /* The facts and support beside a locator map, or above it on a narrow
+     screen. */
+  .overview {
+    display: grid;
+    gap: 16px 32px;
+    align-items: start;
+  }
+  @media (min-width: 52rem) {
+    .overview {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+  .locator {
+    min-width: 0;
+  }
   .facts {
     display: flex;
     flex-wrap: wrap;

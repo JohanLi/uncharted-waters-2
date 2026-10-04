@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PortTable, { type PortRow } from "../../components/PortTable";
-import WorldMap, { type MapPort } from "../../components/WorldMap";
-import seaPalettes from "../../data/sea-palettes.json";
+import WorldMap from "../../components/WorldMap";
+import { dayPalette, mapPorts } from "../../lib/world-map";
 import {
   NATIONS,
   REGIONS,
@@ -48,12 +48,6 @@ const groups = regions.map((region) => ({
   rows: rows.filter((row) => row.region === region),
 }));
 const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => port.name);
-const mapPorts: MapPort[] = ports.map((port, id) => ({
-  name: port.name,
-  x: port.position.x,
-  y: port.position.y,
-  ...(id < REGULAR_PORTS ? { href: pageUrl(`ports/${slug(port.name)}`) } : {}),
-}));
 
 const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 ---
@@ -87,7 +81,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   </div>
 
   <div class="map">
-    <WorldMap client:only="preact" ports={mapPorts} palette={seaPalettes.day} />
+    <WorldMap client:only="preact" ports={mapPorts} palette={dayPalette} />
   </div>
 
   <PortTable
