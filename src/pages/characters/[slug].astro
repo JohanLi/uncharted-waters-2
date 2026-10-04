@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import {
@@ -113,6 +114,7 @@ const SKILLS = [
 
   <span class="kicker">Main character</span>
   <h1>{data.title}</h1>
+  <SectionTabs />
 
   {/* Draws on the game's selection and sailor-info screens. */}
   <section class="glance card" aria-label="At a glance">

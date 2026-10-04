@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
 import {
   BUILDING_HOURS,
   EVERY_PORT_BUILDINGS,
@@ -81,6 +82,7 @@ const HOURS_NAMES = [
   description="Every building in the game's ports: what you can do there, when it's open, and which ports have it."
 >
   <h1>Buildings</h1>
+  <SectionTabs />
   <p>
     What you can do in each of the game's buildings, when it's open, and which
     ports have it. Six are in every port; the others only in some.

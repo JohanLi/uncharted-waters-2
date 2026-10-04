@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
 import SailorTable, {
   type SailorGroup,
   type SailorRow,
@@ -104,6 +105,7 @@ const filters = [
   <div class="intro">
     <span class="kicker">Characters</span>
     <h1>Fleet captains</h1>
+    <SectionTabs />
     <p>
       Each nation sends out nine fleets of its own, and the pirates nine more.
       These are their captains when a game starts, with each fleet's ships at

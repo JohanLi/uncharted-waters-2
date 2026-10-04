@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
 import SailorTable, {
   type SailorGroup,
   type SailorRow,
@@ -88,6 +89,7 @@ const filters = [
   <div class="intro">
     <span class="kicker">Characters</span>
     <h1>Vagabonds</h1>
+    <SectionTabs />
     <p>
       Vagabonds are sailors without a ship. They wait in the Pub or Lodge of a
       port, and you can hire them as <a href={pageUrl("fleet/mates")}>mates</a>.

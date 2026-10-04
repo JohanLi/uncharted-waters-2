@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
 import {
   HOUSE_OF_FORTUNE,
   REGIONS,
@@ -53,6 +54,7 @@ const gold = (n: number) => n.toLocaleString("en");
 >
   <span class="kicker">Characters</span>
   <h1>Waitresses</h1>
+  <SectionTabs />
   <p>
     Twenty-nine Pubs have a waitress. Choose <b>Waitress</b> at the Pub and tip
     her 10 gold to tell her a story, give her a gift, ask her to investigate a

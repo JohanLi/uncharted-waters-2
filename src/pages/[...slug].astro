@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import SectionTabs from "../components/SectionTabs.astro";
 import Spoilers from "../components/Spoilers.astro";
 import { pageUrl } from "../lib/site";
 
@@ -45,6 +46,7 @@ const children = entries
     <span class="kicker">Guide</span>
   )}
   <h1>{data.title}</h1>
+  <SectionTabs />
 
   <Content />
 

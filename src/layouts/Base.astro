@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { SITE_NAME, SITE_SUBTITLE } from "../lib/site";
+import { groupOf, navigation } from "../lib/navigation";
 
 interface Props {
   title?: string;
@@ -12,24 +13,18 @@ const fullTitle = title
   ? `${title} · ${SITE_NAME}`
   : `${SITE_NAME} (${SITE_SUBTITLE})`;
 
-// The sections, in the site map's order, in a row of their own.
-const links = [
-  { href: "/characters", label: "Characters" },
-  { href: "/ports", label: "Ports" },
-  { href: "/buildings", label: "Buildings" },
-  { href: "/at-sea", label: "At sea" },
-  { href: "/battle", label: "Battle" },
-  { href: "/fleet", label: "Fleet" },
-  { href: "/trade", label: "Trade" },
-  { href: "/nations", label: "Nations" },
-  { href: "/progression", label: "Progression" },
-  { href: "/ships", label: "Ships" },
-  { href: "/items", label: "Items" },
-  { href: "/exploration", label: "Exploration" },
-];
 // Pages build as .html files, so a page's own path can end in ".html".
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
-const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+// The header's group menus; the current page's group is marked.
+const groups = await navigation();
+const currentGroup = groupOf(groups, path);
+// In a menu, sections with pages get a column each; the others (Ports,
+// Ships, Trade, ...) share the first column as plain links.
+const columns = (group: (typeof groups)[number]) => {
+  const single = group.sections.filter((section) => !section.pages.length);
+  const listed = group.sections.filter((section) => section.pages.length);
+  return [...(single.length ? [single] : []), ...listed.map((s) => [s])];
+};
 const isSearch = path === "/search";
 ---
 
@@ -54,6 +49,40 @@ const isSearch = path === "/search";
         <a class="site-name" href="/">
           {SITE_NAME}
         </a>
+        <nav class="groups" aria-label="Main">
+          {groups.map((group) => (
+            <details class="group">
+              <summary
+                class:list={{ active: group === currentGroup }}
+                aria-current={group === currentGroup ? "true" : undefined}
+              >
+                {group.title}
+              </summary>
+              <div class="menu">
+                {columns(group).map((column) => (
+                  <div class="menu-column">
+                    {column.map((section) => (
+                      <div class="menu-section">
+                        <a class="menu-head" href={section.href}>
+                          {section.title}
+                        </a>
+                        {section.pages.length > 0 && (
+                          <ul>
+                            {section.pages.map((page) => (
+                              <li>
+                                <a href={page.href}>{page.title}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </nav>
         {!isSearch && (
           <form class="search" action="/search" role="search">
             <input
@@ -66,25 +95,6 @@ const isSearch = path === "/search";
           </form>
         )}
       </div>
-      <div class="sections">
-        <nav aria-label="Main">
-          {links.map((link) => (
-            <a
-              href={link.href}
-              class:list={{ active: isActive(link.href) }}
-              aria-current={
-                path === link.href
-                  ? "page"
-                  : isActive(link.href)
-                    ? "true"
-                    : undefined
-              }
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
     </header>
     <main data-pagefind-body>
       <slot />
@@ -93,6 +103,29 @@ const isSearch = path === "/search";
       A guide to how {SITE_SUBTITLE} really works.
     </footer>
     <script>
+      // The group menus: opening one closes the others, and a click outside
+      // or Escape closes them all.
+      const menus = [
+        ...document.querySelectorAll<HTMLDetailsElement>(".group"),
+      ];
+      for (const menu of menus)
+        menu.addEventListener("toggle", () => {
+          if (menu.open)
+            for (const other of menus) if (other !== menu) other.open = false;
+        });
+      document.addEventListener("click", (event) => {
+        if (!(event.target as Element).closest(".group"))
+          for (const menu of menus) menu.open = false;
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape")
+          for (const menu of menus)
+            if (menu.open) {
+              menu.open = false;
+              menu.querySelector("summary")?.focus();
+            }
+      });
+
       // ⌘K / Ctrl+K focuses the search field.
       document.addEventListener("keydown", (event) => {
         if (
@@ -131,33 +164,85 @@ const isSearch = path === "/search";
     color: var(--text);
     text-decoration: none;
   }
-  /* The section links: one row, scrolling sideways where it doesn't fit. */
-  .sections {
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: 0 16px 8px;
-    overflow-x: auto;
-  }
-  nav {
+  /* The four group menus, in the bar beside the site's name. Each opens a
+     panel of its sections and their pages. */
+  .groups {
     display: flex;
+    flex-wrap: wrap;
     gap: 2px;
     font-size: 0.9rem;
-    white-space: nowrap;
-    margin-left: -10px;
   }
-  nav a {
+  .group {
+    position: relative;
+  }
+  .group summary {
     padding: 5px 10px;
     border-radius: 6px;
     color: var(--text);
-    text-decoration: none;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    white-space: nowrap;
   }
-  nav a:hover {
+  .group summary::-webkit-details-marker {
+    display: none;
+  }
+  .group summary::after {
+    content: " ▾";
+    color: var(--muted);
+    font-size: 0.8em;
+  }
+  .group summary:hover {
     color: var(--accent);
   }
-  nav a.active {
+  .group summary.active,
+  .group[open] summary {
     background: var(--accent-soft);
     color: var(--accent);
+  }
+  .menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    width: max-content;
+    max-width: min(46rem, calc(100vw - 32px));
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+  }
+  .menu-column {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 9rem;
+  }
+  .menu-head {
+    display: block;
+    margin-bottom: 4px;
     font-weight: 700;
+  }
+  .menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+  }
+  .menu li {
+    padding: 2px 0;
+  }
+  .menu a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
   .search {
     margin-left: auto;
@@ -214,6 +299,29 @@ const isSearch = path === "/search";
     .search {
       margin-left: 0;
       flex-basis: 100%;
+    }
+    /* All four groups on one line, and a menu spanning the bar, whichever
+       group opened it. */
+    .groups {
+      flex-wrap: nowrap;
+      gap: 0;
+      margin-left: -7px;
+      font-size: 0.875rem;
+    }
+    .group summary {
+      padding: 5px 7px;
+    }
+    .bar {
+      position: relative;
+    }
+    .group {
+      position: static;
+    }
+    .menu {
+      left: 16px;
+      right: 16px;
+      width: auto;
+      max-width: none;
     }
   }
 </style>
