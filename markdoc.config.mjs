@@ -28,6 +28,11 @@ export default defineMarkdocConfig({
         anchor: { type: String },
       },
     },
+    // Story details, hidden while spoilers are hidden.
+    spoiler: {
+      render: component("./src/components/markdoc/Spoiler.astro"),
+      attributes: { label: { type: String, required: true } },
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
     },

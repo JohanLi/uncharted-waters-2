@@ -1,0 +1,20 @@
+---
+import SpoilerPlaceholder from "../SpoilerPlaceholder.astro";
+
+// Content that gives a story away: hidden behind a placeholder while
+// spoilers are hidden, with a button that shows this part alone. The page
+// needs the Spoilers component in its head.
+interface Props {
+  /** The placeholder button's label, e.g. "Show who lives there". */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="spoiler-scope">
+  <div class="spoiler">
+    <slot />
+  </div>
+  <SpoilerPlaceholder label={label} />
+</div>
