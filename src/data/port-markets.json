@@ -26,60 +26,80 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 28,
+        "category": 2,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 36,
+        "category": 2,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 70,
+        "category": 4,
         "price": 79,
         "priceWithPermit": 66
       },
       {
         "good": 24,
         "name": "Velvet",
+        "basePrice": 80,
+        "category": 4,
         "price": 91,
         "priceWithPermit": 76
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 56,
         "priceWithPermit": 47
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 120,
+        "category": 9,
         "price": 145,
         "priceWithPermit": 121
       },
       {
         "good": 44,
         "name": "Arms",
+        "basePrice": 120,
+        "category": 9,
         "price": 145,
         "priceWithPermit": 121
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 38,
+        "category": 2,
         "price": 45,
         "priceWithPermit": 38
       }
@@ -298,60 +318,80 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 28,
+        "category": 2,
         "price": 32,
         "priceWithPermit": 27
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 36,
+        "category": 2,
         "price": 42,
         "priceWithPermit": 35
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 70,
+        "category": 4,
         "price": 85,
         "priceWithPermit": 71
       },
       {
         "good": 24,
         "name": "Velvet",
+        "basePrice": 80,
+        "category": 4,
         "price": 97,
         "priceWithPermit": 81
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 120,
+        "category": 9,
         "price": 136,
         "priceWithPermit": 114
       },
       {
         "good": 44,
         "name": "Arms",
+        "basePrice": 120,
+        "category": 9,
         "price": 136,
         "priceWithPermit": 114
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 100,
+        "category": 9,
         "price": 114,
         "priceWithPermit": 95
       }
@@ -570,54 +610,72 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 55,
+        "category": 2,
         "price": 66,
         "priceWithPermit": 55
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 65,
+        "category": 3,
         "price": 74,
         "priceWithPermit": 62
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 60,
+        "category": 3,
         "price": 68,
         "priceWithPermit": 57
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 100,
+        "category": 7,
         "price": 124,
         "priceWithPermit": 104
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 115,
+        "category": 9,
         "price": 132,
         "priceWithPermit": 110
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 70,
+        "category": 9,
         "price": 80,
         "priceWithPermit": 67
       },
       {
         "good": 37,
         "name": "Carpet",
+        "basePrice": 210,
+        "category": 8,
         "price": 243,
         "priceWithPermit": 203
       }
@@ -836,48 +894,64 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 28,
+        "category": 2,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 36,
+        "category": 2,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 70,
+        "category": 4,
         "price": 84,
         "priceWithPermit": 70
       },
       {
         "good": 24,
         "name": "Velvet",
+        "basePrice": 80,
+        "category": 4,
         "price": 96,
         "priceWithPermit": 80
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 60,
         "priceWithPermit": 50
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 45,
+        "category": 2,
         "price": 54,
         "priceWithPermit": 45
       }
@@ -1091,18 +1165,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 35,
+        "category": 2,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -1321,18 +1401,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 35,
+        "category": 2,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -1551,42 +1637,56 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 28,
+        "category": 2,
         "price": 32,
         "priceWithPermit": 27
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 36,
+        "category": 2,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 70,
+        "category": 4,
         "price": 85,
         "priceWithPermit": 71
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 56,
+        "category": 4,
         "price": 68,
         "priceWithPermit": 57
       }
@@ -1805,42 +1905,56 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 49,
         "priceWithPermit": 41
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 58,
         "priceWithPermit": 49
       },
       {
         "good": 39,
         "name": "Perfume",
+        "basePrice": 105,
+        "category": 8,
         "price": 120,
         "priceWithPermit": 100
       }
@@ -2059,54 +2173,72 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 46,
         "priceWithPermit": 39
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 65,
+        "category": 3,
         "price": 75,
         "priceWithPermit": 63
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 32,
         "name": "Silver",
+        "basePrice": 190,
+        "category": 6,
         "price": 225,
         "priceWithPermit": 188
       }
@@ -2325,54 +2457,72 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 48,
         "priceWithPermit": 40
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 65,
+        "category": 3,
         "price": 78,
         "priceWithPermit": 65
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 22,
         "name": "Silk Cloth",
+        "basePrice": 170,
+        "category": 4,
         "price": 210,
         "priceWithPermit": 175
       }
@@ -2591,54 +2741,72 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 65,
+        "category": 3,
         "price": 75,
         "priceWithPermit": 63
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 57,
         "priceWithPermit": 48
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 68,
+        "category": 4,
         "price": 78,
         "priceWithPermit": 65
       }
@@ -2852,30 +3020,40 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 58,
         "priceWithPermit": 49
       }
@@ -3089,30 +3267,40 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 57,
         "priceWithPermit": 48
       }
@@ -3331,54 +3519,72 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 46,
         "priceWithPermit": 39
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 44,
         "priceWithPermit": 37
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 65,
+        "category": 3,
         "price": 76,
         "priceWithPermit": 64
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 62,
         "priceWithPermit": 52
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 43,
         "name": "Glassware",
+        "basePrice": 180,
+        "category": 9,
         "price": 224,
         "priceWithPermit": 187
       }
@@ -3597,30 +3803,40 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 46,
         "priceWithPermit": 39
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 62,
         "priceWithPermit": 52
       }
@@ -3834,30 +4050,40 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 57,
         "priceWithPermit": 48
       }
@@ -4076,54 +4302,72 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 37,
         "priceWithPermit": 31
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 40,
+        "category": 2,
         "price": 49,
         "priceWithPermit": 41
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 65,
+        "category": 3,
         "price": 78,
         "priceWithPermit": 65
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 310,
+        "category": 8,
         "price": 363,
         "priceWithPermit": 303
       }
@@ -4337,12 +4581,16 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       }
@@ -4561,54 +4809,72 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 55,
+        "category": 2,
         "price": 67,
         "priceWithPermit": 56
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 65,
+        "category": 3,
         "price": 79,
         "priceWithPermit": 66
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 60,
+        "category": 3,
         "price": 73,
         "priceWithPermit": 61
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 100,
+        "category": 7,
         "price": 123,
         "priceWithPermit": 103
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 115,
+        "category": 9,
         "price": 135,
         "priceWithPermit": 113
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 70,
+        "category": 9,
         "price": 82,
         "priceWithPermit": 69
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 30,
         "priceWithPermit": 25
       }
@@ -4822,12 +5088,16 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 15,
         "priceWithPermit": 13
       }
@@ -5046,18 +5316,24 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 15,
         "priceWithPermit": 13
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 65,
+        "category": 3,
         "price": 79,
         "priceWithPermit": 66
       }
@@ -5276,30 +5552,40 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 18,
+        "category": 2,
         "price": 21,
         "priceWithPermit": 18
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 38,
+        "category": 3,
         "price": 45,
         "priceWithPermit": 38
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 58,
         "priceWithPermit": 49
       }
@@ -5513,36 +5799,48 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 35,
+        "category": 2,
         "price": 42,
         "priceWithPermit": 35
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 60,
+        "category": 2,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 70,
+        "category": 3,
         "price": 82,
         "priceWithPermit": 69
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 50,
+        "category": 4,
         "price": 58,
         "priceWithPermit": 49
       }
@@ -5761,30 +6059,40 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 15,
         "priceWithPermit": 13
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 55,
+        "category": 2,
         "price": 63,
         "priceWithPermit": 53
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 65,
+        "category": 3,
         "price": 80,
         "priceWithPermit": 67
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 70,
+        "category": 9,
         "price": 80,
         "priceWithPermit": 67
       }
@@ -5998,12 +6306,16 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       }
@@ -6222,36 +6534,48 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 30,
+        "category": 2,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 14,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 55,
+        "category": 2,
         "price": 66,
         "priceWithPermit": 55
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 65,
+        "category": 3,
         "price": 76,
         "priceWithPermit": 64
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 70,
+        "category": 9,
         "price": 86,
         "priceWithPermit": 72
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 58,
+        "category": 4,
         "price": 70,
         "priceWithPermit": 59
       }
@@ -6465,18 +6789,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 35,
+        "category": 2,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -6695,36 +7025,48 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 54,
         "priceWithPermit": 45
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 74,
         "priceWithPermit": 62
       },
       {
         "good": 15,
         "name": "Wine",
+        "basePrice": 32,
+        "category": 2,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -6938,30 +7280,40 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 54,
         "priceWithPermit": 45
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 73,
         "priceWithPermit": 61
       }
@@ -7180,42 +7532,56 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 27,
         "priceWithPermit": 23
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 70,
         "priceWithPermit": 59
       },
       {
         "good": 35,
         "name": "Iron Ore",
+        "basePrice": 110,
+        "category": 7,
         "price": 129,
         "priceWithPermit": 108
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       }
@@ -7434,24 +7800,32 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 54,
         "priceWithPermit": 45
       }
@@ -7665,24 +8039,32 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 55,
         "priceWithPermit": 46
       }
@@ -7901,36 +8283,48 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 54,
         "priceWithPermit": 45
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 73,
         "priceWithPermit": 61
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 52,
+        "category": 4,
         "price": 63,
         "priceWithPermit": 53
       }
@@ -8149,42 +8543,56 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 55,
         "priceWithPermit": 46
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 69,
         "priceWithPermit": 58
       },
       {
         "good": 35,
         "name": "Iron Ore",
+        "basePrice": 110,
+        "category": 7,
         "price": 134,
         "priceWithPermit": 112
       },
       {
         "good": 40,
         "name": "Glass Beads",
+        "basePrice": 3,
+        "category": 9,
         "price": 3,
         "priceWithPermit": 3
       }
@@ -8403,36 +8811,48 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 27,
         "priceWithPermit": 23
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 43,
         "name": "Glassware",
+        "basePrice": 190,
+        "category": 9,
         "price": 231,
         "priceWithPermit": 193
       }
@@ -8651,36 +9071,48 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 73,
         "priceWithPermit": 61
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 85,
+        "category": 9,
         "price": 96,
         "priceWithPermit": 80
       }
@@ -8899,30 +9331,40 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 82,
+        "category": 9,
         "price": 94,
         "priceWithPermit": 79
       }
@@ -9141,30 +9583,40 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 54,
         "priceWithPermit": 45
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 60,
+        "category": 4,
         "price": 68,
         "priceWithPermit": 57
       }
@@ -9383,24 +9835,32 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 50,
         "priceWithPermit": 42
       }
@@ -9614,24 +10074,32 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 55,
         "priceWithPermit": 46
       }
@@ -9850,30 +10318,40 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 50,
         "priceWithPermit": 42
       },
       {
         "good": 45,
         "name": "Wood",
+        "basePrice": 80,
+        "category": 9,
         "price": 91,
         "priceWithPermit": 76
       }
@@ -10087,24 +10565,32 @@
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 45,
+        "category": 3,
         "price": 51,
         "priceWithPermit": 43
       }
@@ -10323,24 +10809,32 @@
       {
         "good": 4,
         "name": "Pimento",
+        "basePrice": 20,
+        "category": 0,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 30,
         "name": "Tortoise Shell",
+        "basePrice": 55,
+        "category": 5,
         "price": 62,
         "priceWithPermit": 52
       },
       {
         "good": 6,
         "name": "Tobacco",
+        "basePrice": 40,
+        "category": 1,
         "price": 46,
         "priceWithPermit": 39
       }
@@ -10554,18 +11048,24 @@
       {
         "good": 4,
         "name": "Pimento",
+        "basePrice": 20,
+        "category": 0,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 27,
         "priceWithPermit": 23
       },
       {
         "good": 30,
         "name": "Tortoise Shell",
+        "basePrice": 55,
+        "category": 5,
         "price": 66,
         "priceWithPermit": 55
       }
@@ -10784,30 +11284,40 @@
       {
         "good": 4,
         "name": "Pimento",
+        "basePrice": 20,
+        "category": 0,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 140,
         "priceWithPermit": 117
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 35,
+        "category": 9,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 6,
         "name": "Tobacco",
+        "basePrice": 35,
+        "category": 1,
         "price": 42,
         "priceWithPermit": 35
       }
@@ -11021,6 +11531,8 @@
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       }
@@ -11234,12 +11746,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 145,
         "priceWithPermit": 121
       }
@@ -11453,6 +11969,8 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -11671,12 +12189,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 140,
         "priceWithPermit": 117
       }
@@ -11895,6 +12417,8 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -12113,6 +12637,8 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -12331,6 +12857,8 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -12549,18 +13077,24 @@
       {
         "good": 4,
         "name": "Pimento",
+        "basePrice": 20,
+        "category": 0,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 30,
         "name": "Tortoise Shell",
+        "basePrice": 55,
+        "category": 5,
         "price": 66,
         "priceWithPermit": 55
       }
@@ -12779,6 +13313,8 @@
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       }
@@ -12992,6 +13528,8 @@
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 27,
         "priceWithPermit": 23
       }
@@ -13205,6 +13743,8 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -13423,6 +13963,8 @@
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       }
@@ -13641,18 +14183,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 27,
         "priceWithPermit": 23
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 10,
         "name": "Sugar",
+        "basePrice": 12,
+        "category": 2,
         "price": 13,
         "priceWithPermit": 11
       }
@@ -13866,12 +14414,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 40,
         "priceWithPermit": 34
       }
@@ -14090,18 +14642,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       },
       {
         "good": 28,
         "name": "Ivory",
+        "basePrice": 100,
+        "category": 5,
         "price": 114,
         "priceWithPermit": 95
       }
@@ -14315,12 +14873,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 42,
         "priceWithPermit": 35
       }
@@ -14539,12 +15101,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -14758,12 +15324,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 39,
         "priceWithPermit": 33
       }
@@ -14977,12 +15547,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 40,
         "priceWithPermit": 34
       }
@@ -15201,42 +15775,56 @@
       {
         "good": 9,
         "name": "Cacao",
+        "basePrice": 50,
+        "category": 1,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 42,
         "priceWithPermit": 35
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 45,
+        "category": 4,
         "price": 50,
         "priceWithPermit": 42
       },
       {
         "good": 27,
         "name": "Amber",
+        "basePrice": 220,
+        "category": 5,
         "price": 273,
         "priceWithPermit": 228
       },
       {
         "good": 31,
         "name": "Gold",
+        "basePrice": 700,
+        "category": 6,
         "price": 840,
         "priceWithPermit": 700
       },
       {
         "good": 28,
         "name": "Ivory",
+        "basePrice": 60,
+        "category": 5,
         "price": 74,
         "priceWithPermit": 62
       }
@@ -15455,12 +16043,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 25,
+        "category": 2,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 35,
+        "category": 3,
         "price": 42,
         "priceWithPermit": 35
       }
@@ -15679,48 +16271,64 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 30,
+        "category": 3,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 139,
         "priceWithPermit": 116
       },
       {
         "good": 31,
         "name": "Gold",
+        "basePrice": 550,
+        "category": 6,
         "price": 686,
         "priceWithPermit": 572
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 80,
+        "category": 7,
         "price": 98,
         "priceWithPermit": 82
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 40,
+        "category": 9,
         "price": 48,
         "priceWithPermit": 40
       },
       {
         "good": 28,
         "name": "Ivory",
+        "basePrice": 90,
+        "category": 5,
         "price": 104,
         "priceWithPermit": 87
       }
@@ -15939,48 +16547,64 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 30,
+        "category": 3,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 144,
         "priceWithPermit": 120
       },
       {
         "good": 31,
         "name": "Gold",
+        "basePrice": 550,
+        "category": 6,
         "price": 646,
         "priceWithPermit": 539
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 80,
+        "category": 7,
         "price": 93,
         "priceWithPermit": 78
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 40,
+        "category": 9,
         "price": 48,
         "priceWithPermit": 40
       },
       {
         "good": 38,
         "name": "Musk",
+        "basePrice": 70,
+        "category": 8,
         "price": 82,
         "priceWithPermit": 69
       }
@@ -16199,12 +16823,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 144,
         "priceWithPermit": 120
       }
@@ -16418,42 +17046,56 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 18,
+        "category": 2,
         "price": 20,
         "priceWithPermit": 17
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 30,
+        "category": 3,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 139,
         "priceWithPermit": 116
       },
       {
         "good": 31,
         "name": "Gold",
+        "basePrice": 550,
+        "category": 6,
         "price": 686,
         "priceWithPermit": 572
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 80,
+        "category": 7,
         "price": 99,
         "priceWithPermit": 83
       },
       {
         "good": 41,
         "name": "Dye",
+        "basePrice": 40,
+        "category": 9,
         "price": 48,
         "priceWithPermit": 40
       }
@@ -16667,18 +17309,24 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 147,
         "priceWithPermit": 123
       }
@@ -16897,12 +17545,16 @@
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 120,
+        "category": 5,
         "price": 145,
         "priceWithPermit": 121
       }
@@ -17121,36 +17773,48 @@
       {
         "good": 8,
         "name": "Coffee",
+        "basePrice": 35,
+        "category": 1,
         "price": 39,
         "priceWithPermit": 33
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 10,
         "priceWithPermit": 9
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 32,
+        "category": 4,
         "price": 37,
         "priceWithPermit": 31
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 45,
+        "category": 4,
         "price": 52,
         "priceWithPermit": 44
       }
@@ -17369,18 +18033,24 @@
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 34,
         "priceWithPermit": 29
       }
@@ -17599,18 +18269,24 @@
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 34,
         "priceWithPermit": 29
       }
@@ -17829,60 +18505,80 @@
       {
         "good": 8,
         "name": "Coffee",
+        "basePrice": 35,
+        "category": 1,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 32,
+        "category": 4,
         "price": 38,
         "priceWithPermit": 32
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 45,
+        "category": 4,
         "price": 54,
         "priceWithPermit": 45
       },
       {
         "good": 37,
         "name": "Carpet",
+        "basePrice": 75,
+        "category": 8,
         "price": 90,
         "priceWithPermit": 75
       },
       {
         "good": 39,
         "name": "Perfume",
+        "basePrice": 50,
+        "category": 8,
         "price": 60,
         "priceWithPermit": 50
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 190,
+        "category": 8,
         "price": 229,
         "priceWithPermit": 191
       }
@@ -18101,60 +18797,80 @@
       {
         "good": 8,
         "name": "Coffee",
+        "basePrice": 35,
+        "category": 1,
         "price": 43,
         "priceWithPermit": 36
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 20,
+        "category": 2,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 32,
+        "category": 4,
         "price": 37,
         "priceWithPermit": 31
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 45,
+        "category": 4,
         "price": 52,
         "priceWithPermit": 44
       },
       {
         "good": 37,
         "name": "Carpet",
+        "basePrice": 75,
+        "category": 8,
         "price": 92,
         "priceWithPermit": 77
       },
       {
         "good": 39,
         "name": "Perfume",
+        "basePrice": 50,
+        "category": 8,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 11,
         "name": "Cheese",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       }
@@ -18373,60 +19089,80 @@
       {
         "good": 8,
         "name": "Coffee",
+        "basePrice": 35,
+        "category": 1,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 10,
         "priceWithPermit": 9
       },
       {
         "good": 16,
         "name": "Rock Salt",
+        "basePrice": 20,
+        "category": 2,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 21,
         "name": "Cotton Cloth",
+        "basePrice": 32,
+        "category": 4,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 23,
         "name": "Wool Cloth",
+        "basePrice": 45,
+        "category": 4,
         "price": 51,
         "priceWithPermit": 43
       },
       {
         "good": 37,
         "name": "Carpet",
+        "basePrice": 75,
+        "category": 8,
         "price": 92,
         "priceWithPermit": 77
       },
       {
         "good": 39,
         "name": "Perfume",
+        "basePrice": 50,
+        "category": 8,
         "price": 61,
         "priceWithPermit": 51
       },
       {
         "good": 38,
         "name": "Musk",
+        "basePrice": 50,
+        "category": 8,
         "price": 61,
         "priceWithPermit": 51
       }
@@ -18645,18 +19381,24 @@
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 10,
         "priceWithPermit": 9
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       }
@@ -18870,18 +19612,24 @@
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 34,
         "priceWithPermit": 29
       }
@@ -19095,24 +19843,32 @@
       {
         "good": 8,
         "name": "Coffee",
+        "basePrice": 35,
+        "category": 1,
         "price": 40,
         "priceWithPermit": 34
       },
       {
         "good": 14,
         "name": "Olive Oil",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 15,
+        "category": 3,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 19,
         "name": "Wool",
+        "basePrice": 30,
+        "category": 3,
         "price": 36,
         "priceWithPermit": 30
       }
@@ -19326,24 +20082,32 @@
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 12,
+        "category": 2,
         "price": 14,
         "priceWithPermit": 12
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 25,
+        "category": 3,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 8,
+        "category": 3,
         "price": 8,
         "priceWithPermit": 7
       }
@@ -19557,30 +20321,40 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 15,
+        "category": 0,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 12,
+        "category": 2,
         "price": 13,
         "priceWithPermit": 11
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 25,
+        "category": 3,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 8,
+        "category": 3,
         "price": 9,
         "priceWithPermit": 8
       }
@@ -19799,42 +20573,56 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 15,
+        "category": 0,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 12,
+        "category": 2,
         "price": 14,
         "priceWithPermit": 12
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 25,
+        "category": 3,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 8,
+        "category": 3,
         "price": 8,
         "priceWithPermit": 7
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 30,
+        "category": 4,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 1,
         "name": "Cinnamon",
+        "basePrice": 4,
+        "category": 0,
         "price": 4,
         "priceWithPermit": 4
       }
@@ -20053,18 +20841,24 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -20283,54 +21077,72 @@
       {
         "good": 0,
         "name": "Clove",
+        "basePrice": 25,
+        "category": 0,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 15,
+        "category": 0,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 12,
+        "category": 2,
         "price": 14,
         "priceWithPermit": 12
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 25,
+        "category": 3,
         "price": 27,
         "priceWithPermit": 23
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 8,
+        "category": 3,
         "price": 8,
         "priceWithPermit": 7
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 30,
+        "category": 4,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 60,
+        "category": 7,
         "price": 70,
         "priceWithPermit": 59
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 10,
+        "category": 0,
         "price": 12,
         "priceWithPermit": 10
       }
@@ -20549,24 +21361,32 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 1,
         "name": "Cinnamon",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       }
@@ -20785,24 +21605,32 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       },
       {
         "good": 0,
         "name": "Clove",
+        "basePrice": 4,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       }
@@ -21021,24 +21849,32 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 3,
         "name": "Nutmeg",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       }
@@ -21257,18 +22093,24 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 2,
         "priceWithPermit": 2
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -21482,18 +22324,24 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -21707,18 +22555,24 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -21937,54 +22791,72 @@
       {
         "good": 0,
         "name": "Clove",
+        "basePrice": 25,
+        "category": 0,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 15,
+        "category": 0,
         "price": 16,
         "priceWithPermit": 14
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 13,
         "name": "Grain",
+        "basePrice": 12,
+        "category": 2,
         "price": 13,
         "priceWithPermit": 11
       },
       {
         "good": 18,
         "name": "Cotton",
+        "basePrice": 25,
+        "category": 3,
         "price": 31,
         "priceWithPermit": 26
       },
       {
         "good": 20,
         "name": "Flax",
+        "basePrice": 8,
+        "category": 3,
         "price": 9,
         "priceWithPermit": 8
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 30,
+        "category": 4,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 33,
         "name": "Copper Ore",
+        "basePrice": 60,
+        "category": 7,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 3,
         "name": "Nutmeg",
+        "basePrice": 15,
+        "category": 0,
         "price": 16,
         "priceWithPermit": 14
       }
@@ -22198,18 +23070,24 @@
       {
         "good": 2,
         "name": "Pepper",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 3,
+        "category": 0,
         "price": 3,
         "priceWithPermit": 3
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 15,
+        "category": 2,
         "price": 16,
         "priceWithPermit": 14
       }
@@ -22428,48 +23306,64 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 73,
         "priceWithPermit": 61
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 120,
+        "category": 8,
         "price": 140,
         "priceWithPermit": 117
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 30,
+        "category": 9,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 17,
         "name": "Silk",
+        "basePrice": 25,
+        "category": 3,
         "price": 30,
         "priceWithPermit": 25
       }
@@ -22683,42 +23577,56 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 10,
         "priceWithPermit": 9
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 74,
         "priceWithPermit": 62
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 120,
+        "category": 8,
         "price": 139,
         "priceWithPermit": 116
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 30,
+        "category": 9,
         "price": 33,
         "priceWithPermit": 28
       }
@@ -22937,42 +23845,56 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 30,
+        "category": 9,
         "price": 36,
         "priceWithPermit": 30
       },
       {
         "good": 26,
         "name": "Coral",
+        "basePrice": 70,
+        "category": 5,
         "price": 84,
         "priceWithPermit": 70
       }
@@ -23191,48 +24113,64 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 69,
         "priceWithPermit": 58
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 120,
+        "category": 8,
         "price": 147,
         "priceWithPermit": 123
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 30,
+        "category": 9,
         "price": 34,
         "priceWithPermit": 29
       },
       {
         "good": 22,
         "name": "Silk Cloth",
+        "basePrice": 20,
+        "category": 4,
         "price": 24,
         "priceWithPermit": 20
       }
@@ -23451,48 +24389,64 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 30,
         "priceWithPermit": 25
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 36,
         "name": "Art",
+        "basePrice": 120,
+        "category": 8,
         "price": 148,
         "priceWithPermit": 124
       },
       {
         "good": 42,
         "name": "Porcelain",
+        "basePrice": 30,
+        "category": 9,
         "price": 33,
         "priceWithPermit": 28
       },
       {
         "good": 22,
         "name": "Silk Cloth",
+        "basePrice": 15,
+        "category": 4,
         "price": 18,
         "priceWithPermit": 15
       }
@@ -23711,36 +24665,48 @@
       {
         "good": 5,
         "name": "Ginger",
+        "basePrice": 20,
+        "category": 0,
         "price": 22,
         "priceWithPermit": 19
       },
       {
         "good": 7,
         "name": "Tea",
+        "basePrice": 20,
+        "category": 1,
         "price": 24,
         "priceWithPermit": 20
       },
       {
         "good": 12,
         "name": "Fish",
+        "basePrice": 10,
+        "category": 2,
         "price": 12,
         "priceWithPermit": 10
       },
       {
         "good": 25,
         "name": "Linen Cloth",
+        "basePrice": 25,
+        "category": 4,
         "price": 28,
         "priceWithPermit": 24
       },
       {
         "good": 29,
         "name": "Pearl",
+        "basePrice": 60,
+        "category": 5,
         "price": 72,
         "priceWithPermit": 60
       },
       {
         "good": 32,
         "name": "Silver",
+        "basePrice": 35,
+        "category": 6,
         "price": 42,
         "priceWithPermit": 35
       }
