@@ -1,0 +1,88 @@
+---
+title: Harbor
+aliases: [Port, Docks]
+ids: [3]
+order: 4
+summary: Set sail, take on food, water, lumber, and shot, and keep spare ships in a capital.
+greetings: ["Ahoy there, matey, will ye be shoving off?"]
+menu:
+  - command: Sail
+    does: Leave port, once every ship has crew to sail it and food and water.
+    anchor: sail
+  - command: Supply
+    does: Load or dump water, food, lumber, and shot.
+    anchor: supply
+  - command: Moor
+    does: Keep spare ships at the dock. Only in the six national capitals.
+    anchor: moor
+---
+
+<!-- The layout renders the vendor, hours, and menu. -->
+
+## Sail {% #sail %}
+
+Before you leave, your crew checks the fleet. Every ship needs some
+crew assigned to navigation, or you won't get anywhere. Then your food and
+water are counted against your crew: one tenth of a barrel of each per sailor
+per day, whatever your rations. With none to spare you can't leave; otherwise
+you're told how many days they'll last, or that they'll last more than six
+months, and asked to confirm.
+
+{% main page="at-sea" title="At sea" /%}
+
+## Supply {% #supply %}
+
+Supply shows every ship with its water, food, lumber, and shot. Load what you
+need, as far as each ship's free cargo space and your gold allow, or switch to
+dumping to throw some overboard.
+
+Water is free. The rest is priced per barrel or unit by the port's price
+indexes, which trading moves
+({% link page="buildings/market" anchor="buying" %}Market{% /link %}):
+
+| Supply | Price at a 100% index | Follows the index of |
+| ------ | --------------------: | -------------------- |
+| Water  |                  free |                      |
+| Food   |                    20 | food                 |
+| Lumber |                    90 | lumber               |
+| Shot   |                   120 | food                 |
+
+## Moor {% #moor %}
+
+Moor is open only in the six national capitals, any of them, whatever your
+nation; elsewhere it's greyed out. It keeps ships at the dock while you sail
+with the rest:
+
+- **Store** leaves a ship here, though never your flagship. Its crew is
+  dismissed and its captain goes back to being a mate; its cargo and supplies
+  stay aboard.
+- **Commission** brings a stored ship back into the fleet, with its cargo and
+  supplies but no crew. Your first free mate takes command, so you need a mate
+  without a ship.
+- **Exchange** swaps a ship in your fleet for one stored here. The captain and
+  crew move across, and if the crew is too large for the new ship, the extra
+  sailors are dismissed.
+
+A capital's dock holds up to five ships, and you can have up to 30 stored ships
+in all, wherever they are.
+
+## Mates who want to stay {% #mates-who-leave %}
+
+Sometimes an unhappy mate stops you on the way into the Harbor: “Commodore,
+I'm not very happy working for you. I think I'll stay in this town.” It can
+happen only at night (6:00 PM to 6:00 AM), in a port whose ally is
+blockading your nation, and to a mate whose Loyalty is below 30 and whose
+wage is below 190 gold. If you talk them round and agree to a raise of 10 gold
+a month, their Loyalty becomes 30 and they stay; otherwise they leave the
+fleet and remain in the port.
+
+## Supply ports {% #supply-ports %}
+
+The 30 supply ports have nothing but a Harbor, with **Sail**, **Supply**, and
+**Rename Port**, which lets you rename the port, up to eight letters and to a
+name no other port has.
+
+A supply port has no prices of its own. It charges for food, lumber, and shot
+what the last regular port you were in charged, as long as the game has been
+running since. Load a saved game and sail straight to a supply port, and it
+charges Food 31, Lumber 147, and Shot 186.

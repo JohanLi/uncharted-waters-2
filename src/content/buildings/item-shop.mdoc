@@ -1,0 +1,60 @@
+---
+title: Item Shop
+aliases: [Shop, Items]
+ids: [9]
+order: 9
+summary: Buy instruments, weapons, armour, and other items, and sell what you carry.
+greetings: ["May I help you?"]
+menu:
+  - command: Buy
+    does: Buy one of the shop's items, or its secret item late at night.
+    anchor: buying
+  - command: Sell
+    does: Sell an item you carry, and haggle for more.
+    anchor: selling
+---
+
+<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+     from the frontmatter. The body explains each command. -->
+
+## Buying {% #buying %}
+
+During the day, each Item Shop sells up to three items of its own, always the
+same ones; each port's page lists them. Prices are fixed: there's no
+haggling over a purchase.
+
+You carry at most 20 items, and you can't buy a second copy of a weapon or a
+suit of armour you already have.
+
+## The secret item {% #secret-item %}
+
+Every Item Shop also opens from 2:00 to 3:00 AM. At that hour the shopkeeper
+greets you with "For a limited time only, we are selling some really special
+items that you don't usually see," and the shop sells only its **secret
+item**, if it has one, instead of its usual three. With 20-minute steps, you
+can get in at 2:00, 2:20, or 2:40 AM.
+
+Some secret items are worth the trip: six shops sell a nation's Tax Free
+Permit, with no title needed, though it still disappears at the end of March
+and September
+({% link page="buildings/palace" anchor="tax-free-permit" %}Palace{% /link %}).
+
+| Shop     | Permit         |
+| -------- | -------------- |
+| Salonika | Portugal's     |
+| Azov     | Spain's        |
+| Tripoli  | Turkey's       |
+| Danzig   | England's      |
+| Syracuse | Italy's        |
+| Antwerp  | Holland's      |
+
+## Selling {% #selling %}
+
+The shopkeeper first offers half the item's price, rounded down to the
+hundred. If you turn that down, your **Luck** decides whether they give in:
+the chance is your Luck plus 1, in percent, so certain at 99 or more. If they
+do, they raise the offer by half your Charm, in percent: by half again at
+Charm 100. If they don't, you're back at the list, and can try again.
+
+You can't sell an item you're using, and shops won't buy some items at all,
+such as Letters of Marque and Tax Free Permits.

@@ -1,0 +1,261 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Spoilers from "../../components/Spoilers.astro";
+import {
+  BUILDING_HOURS,
+  EVERY_PORT_BUILDINGS,
+  REGIONS,
+  ports,
+  portsWith,
+  regionOf,
+  slug,
+  vendorUrl,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// One page per building: the vendor and greeting, opening hours, which ports
+// have it, the menu (from the frontmatter), the Markdoc body, and, for a
+// building only some ports have, the list of those ports by region.
+export async function getStaticPaths() {
+  const entries = await getCollection("buildings");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const id = data.ids[0]!;
+
+// Vendor portraits by building ID; the religious building has two.
+const VENDORS = [
+  "market",
+  "pub",
+  "shipyard",
+  "harbor",
+  "lodge",
+  "palace",
+  "guild",
+  "residence",
+  "bank",
+  "item-shop",
+  "church",
+  "house-of-fortune",
+];
+const vendors =
+  id === 10
+    ? [
+        { image: "church", label: "Church" },
+        { image: "mosque", label: "Mosque" },
+      ]
+    : [{ image: VENDORS[id]!, label: data.title }];
+
+const everyPort = EVERY_PORT_BUILDINGS.includes(id);
+const portIds = portsWith(id);
+// A Middle Eastern town's religious building is a Mosque.
+const isMosque = (port: number) => ports[port]!.tileset === 2;
+const portGroups = (ids: number[]) =>
+  REGIONS.map((region) => ({
+    region,
+    ports: ids
+      .filter((port) => regionOf(port) === region)
+      .map((port) => ({
+        name: ports[port]!.name,
+        href: pageUrl(`ports/${slug(ports[port]!.name)}`),
+      })),
+  })).filter((group) => group.ports.length > 0);
+const portLists =
+  id === 10
+    ? [
+        {
+          title: "Churches",
+          groups: portGroups(portIds.filter((port) => !isMosque(port))),
+        },
+        {
+          title: "Mosques",
+          groups: portGroups(portIds.filter(isMosque)),
+        },
+      ]
+    : [{ title: "", groups: portGroups(portIds) }];
+const foundIn = everyPort
+  ? "Every port"
+  : id === 10
+    ? `${portIds.filter((port) => !isMosque(port)).length} ports with a Church, ${portIds.filter(isMosque).length} with a Mosque`
+    : `${portIds.length} of the 100 ports`;
+---
+
+<Base title={data.title} description={data.summary}>
+  <Spoilers slot="head" />
+  <span class="kicker">Building</span>
+  <h1>{data.title}</h1>
+
+  <div class="intro">
+    {vendors.map((vendor, index) => (
+      <figure class="vendor">
+        <img
+          class="pixel"
+          src={vendorUrl(vendor.image)}
+          alt={`The ${vendor.label}'s vendor`}
+          width="136"
+          height="112"
+        />
+        {data.greetings[index] && (
+          <figcaption>“{data.greetings[index]}”</figcaption>
+        )}
+      </figure>
+    ))}
+    <dl class="facts">
+      <div>
+        <dt>Open</dt>
+        <dd>{BUILDING_HOURS[id]}</dd>
+      </div>
+      <div>
+        <dt>Found in</dt>
+        <dd>{everyPort ? foundIn : <a href="#ports">{foundIn}</a>}</dd>
+      </div>
+    </dl>
+  </div>
+
+  {data.menu.length > 0 && (
+    <>
+      <h2 id="menu">Menu</h2>
+      <table class="menu">
+        <tbody>
+          {data.menu.map((item) => (
+            <tr>
+              <th scope="row">
+                {item.page || item.anchor ? (
+                  <a
+                    href={
+                      item.page
+                        ? pageUrl(item.page, item.anchor)
+                        : `#${item.anchor}`
+                    }
+                  >
+                    {item.command}
+                  </a>
+                ) : (
+                  item.command
+                )}
+              </th>
+              <td>{item.does}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <Content />
+
+  {!everyPort && (
+    <section aria-labelledby="ports">
+      <h2 id="ports">Ports</h2>
+      {portLists.map((list) => (
+        <>
+          {list.title && <h3>{list.title}</h3>}
+          <dl class="ports">
+            {list.groups.map((group) => (
+              <div>
+                <dt>{group.region}</dt>
+                <dd>
+                  <ul class="port-list">
+                    {group.ports.map((port) => (
+                      <li>
+                        <a href={port.href}>{port.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ))}
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 28px;
+    margin-bottom: 1rem;
+  }
+  .vendor {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 0;
+    max-width: 30rem;
+  }
+  .vendor img {
+    flex: none;
+    max-width: none;
+    border-radius: 6px;
+  }
+  .vendor figcaption {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .facts {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  .facts dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .menu {
+    max-width: var(--prose-width);
+  }
+  .menu th {
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  .menu th,
+  .menu td {
+    font-weight: 400;
+  }
+  .menu th {
+    font-weight: 600;
+  }
+  .ports {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+  }
+  .ports dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .ports dd {
+    margin: 0;
+  }
+  /* A comma-separated line of ports. */
+  .port-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The comma sits inside the link, before the whitespace the markup leaves,
+     and outside its underline. */
+  .port-list li:not(:last-child) a::after {
+    content: ",";
+    display: inline-block;
+    margin-right: 0.3em;
+    color: var(--text);
+  }
+</style>

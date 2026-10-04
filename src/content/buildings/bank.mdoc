@@ -1,0 +1,75 @@
+---
+title: Bank
+aliases: [Marco Polo Bank, Loan]
+ids: [8]
+order: 10
+summary: Save gold at interest, or borrow against your title.
+greetings: ["Welcome to our regional branch of the Marco Polo Bank."]
+menu:
+  - command: Deposit
+    does: Put gold into your account, which earns interest.
+    anchor: deposit
+  - command: Withdraw
+    does: Take gold out of your account.
+    anchor: withdraw
+  - command: Borrow
+    does: Take out a loan, up to a credit line set by your title.
+    anchor: borrow
+  - command: Repay
+    does: Pay back some or all of your loan.
+    anchor: repay
+---
+
+<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+     from the frontmatter. The body explains each command. -->
+
+Every Bank is a branch of the Marco Polo Bank, and you have one account, used
+at all of them. Amsterdam's is the central office ("Welcome to the central
+office of the Marco Polo Bank."). The account holds either savings or a debt,
+never both.
+
+## Deposit {% #deposit %}
+
+Savings earn 3% interest at the end of each month, on whatever is in the
+account then, rounded down, so even a deposit made on the last day earns the
+full month. The account holds up to 1,000,000 gold. The Bank won't take a
+deposit while you owe it money, or unless you carry more than 1,000 gold.
+
+## Withdraw {% #withdraw %}
+
+You can take out any part of your savings, as long as you can carry it.
+
+## Borrow {% #borrow %}
+
+You can borrow only with no savings in the account. Your credit line depends on your title: 10,000 gold
+times the square of your title's number in the order Page (1) to Duke (9),
+plus 1,000, less anything you already owe.
+
+| Title      | Credit line |
+| ---------- | ----------: |
+| No title   |       1,000 |
+| Page       |      11,000 |
+| Squire     |      41,000 |
+| Knight     |      91,000 |
+| Baronet    |     161,000 |
+| Baron      |     251,000 |
+| Viscount   |     361,000 |
+| Earl       |     491,000 |
+| Marquis    |     641,000 |
+| Duke       |     811,000 |
+
+A loan grows by 10% at the end of each month, on what you owe then, up to
+1,000,000. A loan borrowed and repaid within the same month therefore costs
+nothing, as a game tip says.
+
+## Repay {% #repay %}
+
+Pay back as much as you like, up to what you owe and the gold you carry. No
+one ever comes to collect: an unpaid loan just keeps growing, and you can't
+deposit until it's repaid.
+
+## Collect Debt {% #collect-debt %}
+
+The Guild's Collect Debt job sends you to the Venice Bank, which asks you to
+find a debtor and bring back the money
+({% link page="buildings/guild" %}Guild{% /link %}).

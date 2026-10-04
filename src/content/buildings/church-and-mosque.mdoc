@@ -1,0 +1,63 @@
+---
+title: Church and Mosque
+aliases: [Church, Mosque]
+ids: [10]
+order: 11
+summary: Pray and donate, which can raise your Luck.
+greetings: ["Welcome to our church.", "Welcome to our mosque."]
+menu:
+  - command: Pray
+    does: Say a prayer. The first one in a visit may raise your Luck by 1.
+    anchor: pray
+  - command: Donate
+    does: Give gold. A large enough gift raises your Luck by up to 10.
+    anchor: donate
+---
+
+<!-- The layout renders both vendors, both greetings, hours, ports (Churches
+     and Mosques separately), and the menu from the frontmatter. -->
+
+Churches and Mosques are the same building with the same menu. A town built
+in the Middle Eastern style, such as Istanbul or Cairo, has a Mosque; any
+other port with one has a Church.
+
+## Who may enter
+
+A captain serving Turkey may enter a Mosque but is turned away from Churches:
+“I respect you for your beliefs, but Muslims just aren't welcome here.” Every
+other captain, pirates included, may enter a Church but not a Mosque: “I respect your interest,
+but Christians are not allowed in the house of Allah.” What counts is the
+nation you serve now, so defecting to or from Turkey changes which you can
+use ({% link page="buildings/palace" anchor="defect" %}Defect{% /link %}).
+
+## Pray {% #pray %}
+
+The first prayer of each visit raises your **Luck** by 0 or 1, at random, up
+to 100. Praying again in the same visit does nothing more; leave and come
+back to pray again.
+
+## Donate {% #donate %}
+
+You can give any amount up to all the gold you carry. Only a large gift
+changes your Luck, and two things decide it:
+
+- **How much of your gold you give.** The gift must be more than an eleventh
+  of the gold you carry. The larger the share, the more Luck you gain: from 1
+  for just over an eleventh up to 10 for everything you have.
+- **A minimum amount.** Each time, the gift must also be at least 100, 200,
+  300, 400, or 500 gold, chosen at random. A gift of 500 gold or more always
+  passes.
+
+A gift that passes both raises your Luck by that amount, up to 100. Smaller
+gifts are thanked but change nothing. Unlike praying, every qualifying
+donation counts, even several in one visit.
+
+{% note %}
+The cheapest way to raise Luck by donating is to give everything while
+carrying little: donating all of 500 gold gives the full +10.
+{% /note %}
+
+Luck helps you at sea: it guards against weather anomalies, rats and scurvy,
+and losing a ship; it helps you find water ashore and flee a battle
+({% link page="progression/attributes" %}Attributes{% /link %}). The {% link page="buildings/house-of-fortune" %}House of Fortune{% /link %} can
+tell you how much you have.

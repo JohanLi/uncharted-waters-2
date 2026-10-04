@@ -1,0 +1,185 @@
+---
+title: Pub
+aliases: [Tavern, Bar]
+ids: [1]
+order: 3
+summary: Recruit sailors, meet navigators to hire as mates, talk to the waitress, and gamble.
+greetings: ["Hey sailor, you'll like our …!"]
+menu:
+  - command: Recruit Crew
+    does: Hire sailors to crew your ships.
+    anchor: recruit-crew
+  - command: Dismiss Crew
+    does: Move sailors between your ships, or let some go.
+    anchor: dismiss-crew
+  - command: Treat
+    does: Buy the house a round of the local drink, to draw more recruits.
+    anchor: treat
+  - command: Meet
+    does: Talk to the navigators drinking here, and hire one as a mate.
+    anchor: meet
+  - command: Waitress
+    does: Tip the waitress to tell stories, give gifts, and ask for information.
+    anchor: waitress
+  - command: Gamble
+    does: Play Black Jack or Dice for gold.
+    anchor: gamble
+---
+
+<!-- The greeting names the port's drink: "Hey sailor, you'll like our
+     sake!" in Sakai. The layout renders the vendor, hours, and menu. -->
+
+Every Pub serves its own drink, which the barkeep names when you come in:
+beer in Athens, sake in Sakai. The drink is what you pay for when you treat
+the house or a patron.
+
+## Recruit Crew {% #recruit-crew %}
+
+Sailors come forward depending on how keen the Pub is, which starts at a third
+of your **Charm** on every visit and rises when you [treat](#treat) the house.
+How many will sign on is the smaller of:
+
+- that keenness times the port's Economy, divided by 500, and
+- that keenness times one more than the number of titles you hold.
+
+Each sailor costs the port's Economy divided by 20, plus 5 gold, so crew is
+cheap in poor ports and dear in rich ones. You also need room for them in the
+fleet. New sailors join at health 60, averaged with the crew already aboard,
+and you then spread them over your ships.
+
+## Dismiss Crew {% #dismiss-crew %}
+
+Dismiss Crew opens the fleet's crew screen, ship by ship. Sailors you leave
+unassigned can then be discharged.
+
+## Treat {% #treat %}
+
+Treat buys bottles of the local drink for everyone, up to 50 bottles, at the
+drink's price:
+
+| Drink   | Price | Drink       | Price |
+| ------- | ----: | ----------- | ----: |
+| Rum     |     3 | Tequila     |     2 |
+| Wine    |     4 | Mango juice |     1 |
+| Whiskey |     5 | Palm wine   |     1 |
+| Brandy  |     6 | Mint tea    |     3 |
+| Gin     |     3 | Fenny       |     2 |
+| Beer    |     3 | Plum wine   |     3 |
+| Vodka   |     2 | Sake        |     2 |
+
+It raises the Pub's keenness for the rest of the visit, more with more
+bottles and more **Charm**, and less in a richer port: the bottles times 200,
+divided by the port's Economy, then times your Charm divided by 10, up to a
+keenness of 100. Treat before you [recruit](#recruit-crew).
+
+The patrons answer according to your highest Fame (Trade, Piracy, or
+Adventure, not added together): a plain thanks below 1,000; from 1,000 they
+recognise you as the famous Merchant, Pirate, or Adventurer, after your
+highest Fame; and from 5,000 they're delighted that you, of all people, are
+buying.
+
+Once your highest Fame reaches the next title's requirement, treating the
+house in any port's Pub brings word that your ruler is looking for you.
+There's no chance involved, and the word comes on every treat until you've
+seen your ruler at the Palace. It doesn't come to a pirate or a Duke, or
+while you're on a Guild job or royal mission
+({% link page="buildings/palace" anchor="royal-missions" %}Royal missions{% /link %}).
+
+## Meet {% #meet %}
+
+Meet lists the navigators drinking here: vagabonds looking for a ship, captains
+of fleets in port, and your own mates. Every sailor always looks for work in
+the same kind of building, so some are found here and the others at the {% link page="buildings/lodge" %}Lodge{% /link %}
+({% link page="characters/vagabonds" %}Vagabonds{% /link %}). Choosing one
+opens a menu of their own:
+
+- **Treat** buys them a drink and raises their Loyalty toward you by 6, and
+  more if they like a drink or share your temperament. A navigator who likes
+  you enough, and whose best ability is above 75, then tells you what they're
+  good at.
+- **Gossip** may name a capable navigator and the port where they are.
+- **Hire** asks them to join you as a mate.
+- **Duel** challenges them
+  ({% link page="battle/duels" %}Duels{% /link %}).
+
+### Hiring a mate
+
+A navigator joins only if you outclass them. Their score is their Navigation
+and Battle Levels added together, times their best ability (Leadership to
+Charm, not Luck). Yours is your own two levels times your score in that same
+ability, plus a tenth for each title you hold. If yours beats theirs by 20 or
+more, they always agree; if theirs is as high or higher, they never do; in
+between, the closer it is, the less likely. A higher level of your own is the surest way to
+hire a strong mate.
+
+Those who agree ask a monthly wage set by their score, in tens of gold, up to
+200. Accepting adds 10 to their Loyalty. In a Pub, a vagabond whose Loyalty
+toward you is 30 or below refuses outright; at the Lodge they don't. You can
+have up to 30 mates.
+
+{% main page="fleet/mates" title="Mates" /%}
+
+## Waitress {% #waitress %}
+
+A 10-gold tip gets the waitress's attention. You can then tell her about your
+discoveries, give her a gift, ask her to investigate a fleet, or ask for
+information. Her favor decides what she'll tell you. Pubs without a waitress
+grey out the command.
+
+{% main page="characters/waitresses" title="Waitresses" /%}
+
+## Gamble {% #gamble %}
+
+Gamble is always open, and offers **Black Jack** and **Dice** against
+strangers. Bets run from 10 to 500 gold, and you need at least 10 to play.
+Gambling changes only your gold: not your Fame, Luck, or the time, and your
+Luck doesn't help.
+
+### Black Jack
+
+Each round uses a freshly shuffled deck. **Your first card is dealt face up
+before you bet**, so you can bet high on a good card and low on a poor one.
+You then draw (HIT) or stop (STAND), up to seven cards. An Ace counts 11 unless
+that would bust you; J, Q, and K count 10. The dealer draws to 17 or more.
+
+You win only with a higher total than the dealer's; a tie goes to the dealer.
+A win returns, stake included:
+
+| Winning hand                                | Returned |
+| ------------------------------------------- | -------: |
+| Ace and the Jack of Spades                  |  6× bet  |
+| Ace and a J, Q, or K                        |  3× bet  |
+| Three 7s                                    |  4× bet  |
+| Three cards in sequence totalling 21        |  4× bet  |
+| Five or more cards without going over 21    |  4× bet  |
+| Any other win, including an Ace and a 10    |  2× bet  |
+
+The dealer winning with one of those hands costs you extra: five times your
+bet for the Ace and Jack of Spades, twice for an Ace and a face card, and three
+times for the others.
+
+### Dice
+
+Dice is poker dice against two players. Each rolls five dice up to three
+times, holding any dice they like between throws; you can also stop early.
+Ones count as sixes, the highest face. Hands rank from five of a kind, four of
+a kind, a full house, three of a kind, and two pairs down to one pair; there
+are no straights, and spare dice never break a tie.
+
+For bets under 200, the other players may first haggle the stake up.
+
+| Result                                        | Returned |
+| --------------------------------------------- | -------: |
+| You beat both players                         |  3× bet  |
+| You tie one and beat the other                |  1.5× bet |
+| All three tie                                 |  1× bet  |
+| Either player wins, or they tie each other    |  nothing |
+
+### Odds
+
+Dice is nearly even: over many games you lose about 0.3% of what you bet. Black
+Jack at a flat bet loses about 16%, but your first card changes everything:
+with an Ace showing you win about 41% of the bet on average, with a ten-value
+card you about break even, and with anything from 2 to 9 you lose 19% to 38%.
+Bet 500 when your first card is an Ace and 10 otherwise, then stand on 14 or
+more (19 or more when an Ace counts 11), and you win about 14 gold a round.

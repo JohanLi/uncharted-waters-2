@@ -1,0 +1,126 @@
+---
+title: Palace
+aliases: [Royal Palace, King, Ruler]
+ids: [5]
+order: 7
+summary: Meet your ruler for titles and royal missions, permits, letters of marque, and royal aid.
+greetings: ["Please proceed into the royal hall."]
+menu:
+  - command: Meet Ruler
+    does: Take up a royal mission, or ask about your nation's sphere of influence, a Letter of Marque, or a Tax Free Permit.
+    anchor: meet-ruler
+  - command: Defect
+    does: Change your allegiance to the nation whose capital this is.
+    anchor: defect
+  - command: Gold
+    does: Collect the gold your ruler has set aside for you.
+    anchor: gold
+  - command: Ship
+    does: Collect the ships your ruler has set aside for you.
+    anchor: ship
+---
+
+<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+     from the frontmatter. The body explains each command. -->
+
+Only the six national capitals have a Palace: Lisbon, Seville, Istanbul,
+London, Genoa, and Amsterdam, one for each nation, where you meet its ruler.
+
+## Who is let in {% #admission %}
+
+Anyone with a title is let in, at any Palace, and so is anyone who has turned
+to piracy. Without a title you're turned away ("Commoners are not permitted to
+enter the palace. Remove yourself from the premises."), except at your own
+nation's Palace once your ruler has asked to see you
+([royal missions](#royal-missions)).
+
+At the Palace of a nation that dislikes you, the guards may try to arrest
+you. The worse your standing with that nation, from −20 Friendship down, the
+likelier it is. Your Swordplay and Battle Level decide whether you get away;
+if you don't, the ruler takes four fifths of the gold you carry, your bank
+account shrinks to a fifth (a debt as much as savings), and your Friendship
+with that nation is set to 0
+({% link page="nations/friendship" %}Friendship{% /link %}).
+
+## Meet Ruler {% #meet-ruler %}
+
+Your ruler offers royal missions here, when there is one for you. Otherwise
+the ruler has three matters to discuss.
+
+### Royal missions {% #royal-missions %}
+
+A royal mission is how you earn a title. You become eligible once your
+highest Fame (Trade, Piracy, or Adventure, never added together) reaches
+the next title's requirement:
+
+| Next title | Highest Fame needed |
+| ---------- | ------------------: |
+| Page       |                 500 |
+| Squire     |               2,000 |
+| Knight     |               4,500 |
+| Baronet    |               8,000 |
+| Baron      |              12,500 |
+| Viscount   |              18,000 |
+| Earl       |              24,500 |
+| Marquis    |              32,000 |
+| Duke       |              40,500 |
+
+Word that your ruler is looking for you comes when you enter a Harbor of your
+own nation, or when you Treat at a Pub. Then go to your capital and choose
+Meet Ruler. Completing the mission earns the next title. Refusing it, or
+later giving up, halves all three of your Fame. Missions have no deadline,
+and someone who has turned to piracy is never offered one
+({% link page="nations/royal-missions" %}Royal missions{% /link %}).
+
+### Sphere of Influence {% #sphere-of-influence %}
+
+The ruler reports the ports allied to the nation, region by region: each
+port's support, Industry, and Economy, and the region's economic power
+({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}).
+
+### Letter of Marque {% #letter-of-marque %}
+
+A Letter of Marque is the nation's written leave to commit piracy in its
+name. The ruler grants one if you have at least 1,000 Piracy Fame, and no
+more of either Trade or Adventure Fame than of Piracy Fame.
+
+### Tax Free Permit {% #tax-free-permit %}
+
+With the nation's Tax Free Permit, you pay no 20% markup at the {% link page="buildings/market" anchor="buying" %}Market{% /link %} in ports
+allied to that nation. Permits last half a year: every permit you carry,
+including one bought at an Item Shop, disappears at the end of March and of
+September, and the ruler warns you when the period is nearly over.
+
+The price falls by 10,000 gold with each title. Your own ruler charges 70,000
+gold with no title, down to 20,000 as a Baron, and nothing from Viscount up.
+A foreign ruler charges 100,000 to a Page, down to 20,000 to a Duke, and never
+gives one away.
+
+## Defect {% #defect %}
+
+Defect is only open at a foreign Palace, and not while your ruler has invited
+you or you're on a royal mission. Defecting makes you a subject of this
+nation and this capital your home port. Your old nation's Friendship falls by
+30, and the new one's rises by 10
+({% link page="nations/friendship" %}Friendship{% /link %}).
+
+## Gold {% #gold %}
+
+Your ruler sets aside gold for you each month, as long as your Friendship
+with your nation is +30 or more; at −30 or less, everything set aside is
+lost. The amount grows with your title and with your nation's Profit, the
+figure the Guild shows, up to 100,000 gold. Without a title, nothing is set
+aside. Gold collects it all, at your own nation's Palace only.
+
+## Ship {% #ship %}
+
+Royal aid also includes ships, set aside each month on the same terms as the
+gold. The higher your title and your nation's Profit, the more ships, and the
+larger the latest month's model, from a Balsa up to a Brigantine. Ship gives
+you one at a time, at your own nation's Palace, if you have room in your
+fleet and a mate to captain it.
+
+## Secret Call {% #secret-call %}
+
+A fifth command, Secret Call, appears in the menu but isn't one you can
+choose. It belongs to a special event for a Duke.

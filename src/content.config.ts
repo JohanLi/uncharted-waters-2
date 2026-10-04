@@ -44,4 +44,35 @@ const mainCharacters = defineCollection({
   }),
 });
 
-export const collections = { mainCharacters };
+// Building pages: Markdoc prose about what you do there, plus the menu the
+// layout renders. Opening hours, the vendor, and which ports have the
+// building come from the data.
+const buildings = defineCollection({
+  loader: glob({ pattern: "*.mdoc", base: "./src/content/buildings" }),
+  schema: z.object({
+    title: z.string(),
+    aliases: z.array(z.string()).default([]),
+    /** Building IDs the page covers (Church and Mosque share 10). */
+    ids: z.array(z.number().int().min(0).max(11)).min(1),
+    /** Position on /buildings: every-port buildings first. */
+    order: z.number().int(),
+    /** One line for the card on /buildings. */
+    summary: z.string(),
+    /** What the vendor says on entering, in the game's words. */
+    greetings: z.array(z.string()).default([]),
+    /** The main menu in the game's order: what each command does, and where
+     * it's explained (an anchor on this page or another page's path). */
+    menu: z
+      .array(
+        z.object({
+          command: z.string(),
+          does: z.string(),
+          page: z.string().optional(),
+          anchor: z.string().optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { mainCharacters, buildings };

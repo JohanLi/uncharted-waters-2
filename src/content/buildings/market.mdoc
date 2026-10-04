@@ -1,0 +1,84 @@
+---
+title: Market
+ids: [0]
+order: 1
+summary: Buy and sell goods, invest in the port, and check prices.
+greetings: ["How may I help you?"]
+menu:
+  - command: Buy Goods
+    does: Buy goods from this Market's list, by the lot.
+    anchor: buying
+  - command: Sell Goods
+    does: Sell your cargo. Every Market buys every good.
+    anchor: selling
+  - command: Invest
+    does: Raise the port's Economy and your nation's support there.
+    anchor: investing
+  - command: Market Rate
+    does: See each kind of goods' price index, and what every good sells and buys for.
+    anchor: market-rate
+---
+
+<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+     from the frontmatter. The body explains each command. -->
+
+## Buying {% #buying %}
+
+The Buy list shows the goods this Market sells. Each port's list belongs to
+its region, and a good joins it once the port's **Economy** is high enough, so
+the list grows as the port is invested in. The port's **specialty** is on the
+list too, until its price climbs too far: at a price index of 140% or more,
+the Market is out of stock.
+
+Prices are per lot. Each good's price is its base price scaled by its price
+index: at 100% it costs the base price, at 120% a fifth more. On top of that
+comes a **20% markup**, unless you carry the Tax Free Permit of the nation the
+port is allied to. A port with no ally always charges the markup.
+
+You can accept the asking price or make an offer. When the seller refuses an
+offer, a captain with the **Negotiation** skill, or a Bookkeeper with
+**Accounting**, points out that the price still leaves a profit, and the
+seller comes down to their lowest price: 5% off, and another 5% for each of
+your titles in a port of your own nation.
+
+A ship carries at most five different goods. You need room for the goods and
+gold for at least one lot.
+
+### How trading moves prices
+
+Every good belongs to one of ten kinds, and each kind has its own price index
+in each port. Buying raises the index of the good's kind by up to 10 points,
+and every index in the port by up to 3; selling lowers them the same way. The
+larger the trade, compared with 1,000 gold and with the port's Economy plus
+500, the bigger the change. Trades worth less than both change nothing.
+
+Each month, every index moves 1 to 5 points back toward 100%.
+
+## Selling {% #selling %}
+
+Every Market buys every good, at its base price scaled by the price index,
+with no markup and no need for a permit. A port pays only half for its own
+specialty.
+
+Because a sale's price is fixed before it lowers the index, one large sale can
+bring down the prices of what you buy next at no cost to that sale.
+
+## Investing {% #investing %}
+
+Investing raises your nation's support in the port by the amount invested
+divided by the port's Economy, rounded down, up to 100%. The support comes
+evenly from the other nations that have some. Once your nation's support
+reaches 75%, the port becomes its ally
+({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}).
+A pirate's investment raises no one's support.
+
+At the end of the month, the port's Economy rises by a three-hundredth of
+everything invested in it that month, to at most 1,000. Economy never falls.
+
+A port takes at most 50,000 gold of investment a month, and the Markets of the
+six national capitals take none.
+
+## Market Rate {% #market-rate %}
+
+Market Rate shows the price index of each kind of goods in the port, as a
+percentage, and what the Market sells and buys every good for.

@@ -1,0 +1,49 @@
+---
+title: Lodge
+aliases: [Inn]
+ids: [4]
+order: 6
+summary: Rest until morning, meet the navigators staying here, and see who the port is allied to.
+greetings: ["Welcome. You must be tired. Please make yourself at home."]
+menu:
+  - command: Check In
+    does: Stay the night, free, and wake at 8:00 AM.
+    anchor: check-in
+  - command: Gossip
+    does: Talk to the navigators staying here, and hire one as a mate.
+    anchor: gossip
+  - command: Port Info
+    does: See each nation's support in the port, and its ally.
+    anchor: port-info
+---
+
+<!-- The layout renders the vendor, hours, and menu. -->
+
+## Check In {% #check-in %}
+
+A night at the Lodge is free, with nothing to confirm. You wake at 8:00 AM the
+next day.
+
+## Gossip {% #gossip %}
+
+Gossip lists the navigators staying at the Lodge: vagabonds looking for a ship,
+captains of fleets in port, and your own mates. Every sailor always looks for
+work in the same kind of building, so some are found here and the others at
+the {% link page="buildings/pub" anchor="meet" %}Pub{% /link %}
+({% link page="characters/vagabonds" %}Vagabonds{% /link %}). Choosing one lets
+you **Hire** or **Duel** them, as in the Pub.
+
+Hiring works as it does in the Pub, with one difference: the Lodge doesn't turn
+you away because a vagabond's Loyalty toward you is low. Alonzo Oreida, in
+Lisbon's Lodge from the start, has Loyalty 0 but can still be hired once you
+outclass him.
+
+{% main page="buildings/pub" anchor="hiring-a-mate" title="Hiring a mate" /%}
+
+## Port Info {% #port-info %}
+
+Port Info shows each of the six nations' support in the port, and marks the
+port's ally, the nation with 75% support or more; the mark moves at the
+midnight after support crosses 75%
+({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}).
+Each port's page shows the same support as a new game starts.

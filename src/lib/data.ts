@@ -139,8 +139,40 @@ export const BUILDINGS = [
   "House of Fortune",
 ];
 
+/** Opening hours by building ID, in the game's 20-minute steps; a closing
+ * time is the first step at which the building is closed. */
+export const BUILDING_HOURS = [
+  "4:00 AM to 8:00 PM",
+  "8:00 AM to 4:00 AM",
+  "4:00 AM to 8:00 PM",
+  "Always open",
+  "Always open",
+  "4:00 AM to 8:00 PM",
+  "4:00 AM to 8:00 PM",
+  "Always open",
+  "4:00 AM to 8:00 PM",
+  "8:00 AM to 8:00 PM, and 2:00 to 3:00 AM",
+  "4:00 AM to midnight",
+  "4:00 PM to midnight",
+];
+
+/** The building IDs every regular port has. */
+export const EVERY_PORT_BUILDINGS = [0, 1, 2, 3, 4, 6];
+
 /** The first 100 ports are regular ports; the rest are supply ports. */
 export const REGULAR_PORTS = 100;
+
+/** The IDs of the regular ports that have a building. */
+export const portsWith = (building: number): number[] =>
+  ports
+    .slice(0, REGULAR_PORTS)
+    .flatMap((port, id) =>
+      String(building) in (port.buildings ?? {}) ? [id] : [],
+    );
+
+/** A building's vendor portrait, by its image name (e.g. "market"). */
+export const vendorUrl = (name: string): string =>
+  `/images/buildings/${name}.png`;
 
 /** A port's building names; a Middle Eastern town has a Mosque. */
 export const buildingsOf = (port: Port): string[] =>
