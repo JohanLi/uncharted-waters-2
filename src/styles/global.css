@@ -243,6 +243,8 @@ kbd {
 }
 .spoiler-placeholder {
   display: none;
+  /* As wide as the text it stands for, so its button centres on it. */
+  max-width: var(--prose-width);
 }
 :root[data-spoilers="hidden"] .spoiler-scope:not(.shown) .spoiler-placeholder {
   display: block;

@@ -63,7 +63,9 @@ const spoiler = index > 0;
     font: inherit;
     cursor: pointer;
   }
+  /* A reading column, so event art floats beside the text, not far off. */
   .part {
+    max-width: var(--prose-width);
     margin-block: 1.75rem;
     /* Keeps floated event art inside its part. */
     display: flow-root;

@@ -5,11 +5,9 @@ import { SITE_NAME, SITE_SUBTITLE } from "../lib/site";
 interface Props {
   title?: string;
   description?: string;
-  /** Use the full page width instead of a reading column. */
-  wide?: boolean;
 }
 
-const { title, description, wide = false } = Astro.props;
+const { title, description } = Astro.props;
 const fullTitle = title
   ? `${title} · ${SITE_NAME}`
   : `${SITE_NAME} (${SITE_SUBTITLE})`;
@@ -75,7 +73,7 @@ const isSearch = path === "/search";
         )}
       </div>
     </header>
-    <main data-pagefind-body class:list={{ wide }}>
+    <main data-pagefind-body>
       <slot />
     </main>
     <footer class="site-footer">
@@ -172,13 +170,17 @@ const isSearch = path === "/search";
     color: var(--muted);
     font-size: 0.7rem;
   }
+  /* Every page has the same frame, so its edges never move between pages.
+     Text keeps to a reading width inside it; tables, maps, pictures, and
+     card grids can use the whole width. */
   main {
-    max-width: calc(var(--prose-width) + 32px);
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 24px 16px 48px;
   }
-  main.wide {
-    max-width: var(--page-width);
+  main
+    :global(:where(p, h1, h2, h3, h4, li, dt, dd, blockquote, details, aside)) {
+    max-width: var(--prose-width);
   }
   .site-footer {
     border-top: 1px solid var(--line);
