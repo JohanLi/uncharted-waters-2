@@ -1,0 +1,166 @@
+---
+import Base from "../layouts/Base.astro";
+import ShipTable, { type ShipRow } from "../components/ShipTable";
+import { INTO_THE_WIND, isOared, shipModels } from "../lib/data";
+import shipyards from "../data/portToShipyard.json";
+import shipyardShips from "../data/shipyardToShips.json";
+import { pageUrl } from "../lib/site";
+
+// The ship catalogue: every model's numbers, sortable, with where each is
+// built. Everything you do with a ship is on the Shipyard page.
+
+// The eleven shipyard groups, by the ports they serve (as on the Shipyard
+// page).
+const GROUPS: Record<string, string> = {
+  "0": "Lisbon, Seville, the rest of Iberia, and Ceuta",
+  "1": "London, Bristol, and Dublin",
+  "2": "Amsterdam, Antwerp, and Hamburg",
+  "3": "Marseille, Bordeaux, Nantes, and northern Europe",
+  "4": "Genoa, Venice, and the rest of Italy and Greece",
+  "5": "Istanbul, North Africa, the Levant, and the Black Sea",
+  "6": "The Middle East, India, Southeast Asia, and Hanoi",
+  "7": "Africa",
+  "8": "Zeiton, Macao, and Changan",
+  "9": "Sakai and Nagasaki",
+  "10": "The New World",
+};
+// Check the labels against the data: every group must serve some port.
+const served = new Set(Object.values(shipyards as Record<string, string>));
+for (const group of Object.keys(GROUPS))
+  if (!served.has(group))
+    throw new Error(`Shipyard group ${group} has no ports`);
+
+const yards = shipyardShips as Record<
+  string,
+  { shipId: string; industryRequirement: number }[]
+>;
+const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
+  name: ship.name,
+  description: ship.description,
+  price: ship.basePrice,
+  durability: ship.durability,
+  capacity: ship.capacity,
+  minimumCrew: ship.minimumCrew,
+  maximumCrew: ship.maximumCrew,
+  maximumGuns: ship.maximumGuns,
+  tacking: ship.tacking,
+  power: ship.power,
+  intoTheWind: INTO_THE_WIND[ship.sailType]!,
+  oars: isOared(Number(id)),
+  builtAt: Object.entries(yards).flatMap(([group, list]) =>
+    list
+      .filter((entry) => entry.shipId === id)
+      .map((entry) => ({
+        ports: GROUPS[group]!,
+        industry: entry.industryRequirement,
+      })),
+  ),
+}));
+---
+
+<Base
+  title="Ships"
+  description="All 25 ships: price, durability, capacity, crew, guns, tacking, power, and where each is built."
+>
+  <div class="intro">
+    <h1>Ships</h1>
+    <p>
+      Every ship you can own, with the numbers the game gives it. Prices are
+      list prices; the hull, the port's price index, and haggling change what
+      you pay. Click a ship for its description and the shipyards that build it.
+      The <a href={pageUrl("buildings/shipyard")}>Shipyard</a> page explains
+      buying, building, repairing, and refitting.
+    </p>
+  </div>
+
+  <ShipTable client:load rows={rows} />
+
+  <section class="prose">
+    <h2 id="stats">What the stats mean</h2>
+    <dl>
+      <dt>Durability</dt>
+      <dd>
+        How much damage the ship takes before it sinks. The hull you choose at
+        the Shipyard raises or lowers it, to at most 100.
+      </dd>
+      <dt>Capacity</dt>
+      <dd>
+        All the space aboard. Crew bunks and guns take their share, and the rest
+        carries cargo, food, and water. You divide it when you buy the ship and
+        can change it later with Remodel.
+      </dd>
+      <dt>Crew</dt>
+      <dd>
+        The fewest and the most sailors the ship can be fitted for. Below the
+        minimum it sails slower.
+      </dd>
+      <dt>Guns</dt>
+      <dd>The most guns it can carry.</dd>
+      <dt>Power</dt>
+      <dd>How much speed the ship gets from the wind.</dd>
+      <dt>Tacking</dt>
+      <dd>
+        How well it keeps that speed when sailing against the wind, from 135°
+        away from it to straight into it.
+      </dd>
+      <dt>Into wind</dt>
+      <dd>
+        The ship's sails: how fast it goes straight into the wind, as a share of
+        its speed straight downwind. Square-rigged ships like the Buss and
+        Galleon manage 40%, lateen-rigged ones like the Caravela Latina 80%.
+      </dd>
+      <dt>Oars</dt>
+      <dd>
+        Ships with oars never stop: in a calm they still row, and in light wind
+        they go as if it were blowing harder.
+      </dd>
+    </dl>
+    <p>
+      A fleet sails at the speed of its slowest ship. Wind, load, crew, and the
+      captain's Navigation Level and Seamanship all count as well;{" "}
+      <a href={pageUrl("at-sea")}>At sea</a> has the details.
+    </p>
+
+    <h2 id="other-ways">Other ways to get a ship</h2>
+    <ul>
+      <li>
+        <b>Used ships</b> at any Shipyard, ready to sail, including models the
+        port can't build.
+      </li>
+      <li>
+        <b>Captured ships</b>: after winning a naval battle you can keep enemy
+        ships that are still afloat, if you have a free place in your fleet and
+        a mate to captain each. A captured ship keeps its damage and guns, and
+        only a tenth of its crew.
+      </li>
+      <li>
+        <b>Royal aid</b>: your ruler sets aside ships for you each month once
+        you hold a title, collected with the Palace's Ship command.
+      </li>
+      <li>
+        <b>Your first ship</b>: each main character starts with a ship of their
+        own.
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro,
+  .prose {
+    max-width: var(--prose-width);
+  }
+  .intro {
+    margin-bottom: 1.5rem;
+  }
+  .prose {
+    margin-top: 2rem;
+  }
+  dt {
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+  }
+</style>

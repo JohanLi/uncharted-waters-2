@@ -1,0 +1,48 @@
+/* The ship catalogue (ShipTable.tsx); otherwise styled like the sailor
+   table. */
+.ship-table td,
+.ship-table th {
+  padding-block: 6px;
+}
+.ship-table .expand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ship-table .expand:hover {
+  color: var(--accent);
+}
+.ship-table .caret {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.ship-table .tag {
+  margin-left: 6px;
+}
+.ship-table tr.details td {
+  background: var(--bg);
+  white-space: normal;
+}
+.ship-table .details p,
+.ship-table .details ul {
+  margin: 0 0 0.4rem;
+  max-width: var(--prose-width);
+}
+.ship-table .description {
+  font-style: italic;
+  color: var(--muted);
+}
+.ship-table .built {
+  font-weight: 600;
+}
+.ship-table .details ul {
+  padding-left: 1.2rem;
+}

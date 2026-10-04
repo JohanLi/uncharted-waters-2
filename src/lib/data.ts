@@ -239,6 +239,60 @@ export const items = (
 ) as Item[];
 export const ships = shipsJson as unknown as Record<string, { name: string }>;
 
+/** A ship model as the Shipyard builds it, keyed by ship ID. */
+export interface ShipModel {
+  name: string;
+  description: string;
+  basePrice: number;
+  durability: number;
+  tacking: number;
+  power: number;
+  capacity: number;
+  minimumCrew: number;
+  maximumCrew: number;
+  maximumGuns: number;
+  /** The space a new ship gives crew and guns before you change it. */
+  usedCrew: number;
+  usedGuns: number;
+  /** The wind table's column (0–7): higher sails closer into the wind. */
+  sailType: number;
+  /** The Industry a port needs before its Shipyard builds it. */
+  industryRequirement: number;
+}
+export const shipModels = shipsJson as unknown as Record<string, ShipModel>;
+
+/** Ship IDs 18–24 have oars, so they keep moving in a calm. */
+export const isOared = (shipId: number): boolean => shipId >= 18;
+
+/** How fast each sail type goes straight into the wind, as a share of its
+ * downwind speed (the wind table's 180° row, by sail type). */
+export const INTO_THE_WIND = [40, 60, 60, 70, 70, 80, 90, 100];
+
+/** The game's item categories, by category ID. */
+export const ITEM_CATEGORIES = [
+  "Straight Sword",
+  "Fencing Sword",
+  "Curved Sword",
+  "Heavy Sword",
+  "Shield",
+  "Protector",
+  "Armor",
+  "Measuring Instrument",
+  "Voyager’s Aid",
+  "Emergency Item",
+  "Accessory",
+  "Treasure",
+  "Map",
+  "Hidden Treasure",
+];
+
+/** An item record with its description, keyed by item ID (IDs have gaps,
+ * so look items up by ID here rather than by position in `items`). */
+export interface ItemRecord extends Item {
+  description: string;
+}
+export const itemById = itemsJson as unknown as Record<string, ItemRecord>;
+
 /** The nations in the order the site lists them everywhere. */
 export const NATIONS = [
   "Portugal",
