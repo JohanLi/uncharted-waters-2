@@ -16,8 +16,10 @@ import {
 import { pageUrl } from "../../lib/site";
 
 // One short section per character group, ordered by how useful the group
-// is to a player: a sentence, a strip of portraits, and a link.
-const STRIP = 8;
+// is to a player: a sentence, a strip of portraits, and a link. A strip is
+// one row: 14 faces on a wide screen, 8 on a narrower one.
+const STRIP = 14;
+const NARROW_STRIP = 8;
 
 const mainCharacters = (await getCollection("mainCharacters"))
   .map((entry) => sailors[entry.data.sailor]!)
@@ -129,7 +131,10 @@ const groups = [
           />
         ))}
         {group.count > STRIP && (
-          <span class="more">+{group.count - STRIP}</span>
+          <span class="more wide-only">+{group.count - STRIP}</span>
+        )}
+        {group.count > NARROW_STRIP && (
+          <span class="more narrow-only">+{group.count - NARROW_STRIP}</span>
         )}
       </a>
     </section>
@@ -184,6 +189,19 @@ const groups = [
     background: var(--surface);
     color: var(--muted);
     font-weight: 600;
+  }
+  /* Fewer faces where 14 wouldn't fit on one row. */
+  .more.narrow-only {
+    display: none;
+  }
+  @media (max-width: 70rem) {
+    .strip img:nth-of-type(n + 9),
+    .more.wide-only {
+      display: none;
+    }
+    .more.narrow-only {
+      display: grid;
+    }
   }
   .aside {
     color: var(--muted);
