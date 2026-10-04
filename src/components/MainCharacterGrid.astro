@@ -12,7 +12,7 @@ const entries = (await getCollection("mainCharacters")).sort((a, b) =>
 <ul class="tiles">
   {entries.map(({ id, data }) => (
     <li>
-      <a href={`/characters/main-characters/${id}`}>
+      <a href={`/characters/${id}`}>
         <img
           class="pixel"
           src={sailorPortraitUrl(sailors[data.sailor]!)}

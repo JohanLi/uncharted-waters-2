@@ -20,9 +20,15 @@ import { pageUrl } from "../../lib/site";
 const STRIP = 14;
 const NARROW_STRIP = 8;
 
+// The main characters have pages of their own, so each face leads to its
+// character's page; the other groups' faces stand for the whole group.
 const mainCharacters = (await getCollection("mainCharacters"))
-  .map((entry) => sailors[entry.data.sailor]!)
-  .sort(byNationThenName);
+  .map((entry) => ({
+    title: entry.data.title,
+    href: pageUrl(`characters/${entry.id}`),
+    sailor: sailors[entry.data.sailor]!,
+  }))
+  .sort((a, b) => byNationThenName(a.sailor, b.sailor));
 const vagabonds = sailors
   .filter((sailor) => sailor.role === "vagabond")
   .sort(
@@ -46,16 +52,6 @@ const handDrawnFirst = <T extends { canVanish: boolean }>(list: T[]) => [
 ];
 
 const groups = [
-  {
-    title: "Main characters",
-    page: "characters/main-characters",
-    text: "The six playable characters, each with a story of their own.",
-    count: mainCharacters.length,
-    faces: mainCharacters.map((sailor) => ({
-      name: sailor.name,
-      src: sailorPortraitUrl(sailor),
-    })),
-  },
   {
     title: "Vagabonds",
     page: "characters/vagabonds",
@@ -105,6 +101,26 @@ const groups = [
 >
   <h1>Characters</h1>
   <p>Everyone you meet in the game, by what they mean to you.</p>
+
+  <section class="group" aria-labelledby="main-characters">
+    <h2 id="main-characters">Main characters</h2>
+    <p>The six playable characters, each with a story of their own.</p>
+    <ul class="strip">
+      {mainCharacters.map((character) => (
+        <li>
+          <a href={character.href} title={character.title}>
+            <img
+              class="pixel"
+              src={sailorPortraitUrl(character.sailor)}
+              alt={character.title}
+              width="64"
+              height="80"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   {groups.map((group) => (
     <section class="group" aria-labelledby={group.page}>
@@ -172,6 +188,16 @@ const groups = [
     align-items: center;
     gap: 6px;
     text-decoration: none;
+  }
+  ul.strip {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul.strip a:hover img,
+  ul.strip a:focus-visible img {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .strip img {
     display: block;

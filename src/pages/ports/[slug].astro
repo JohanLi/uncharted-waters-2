@@ -180,7 +180,7 @@ const storyVisits = stories
     const entry = entries.find((e) => e.data.sailor === story.mainCharacter)!;
     return {
       title: entry.data.title,
-      href: pageUrl(`characters/main-characters/${entry.id}`),
+      href: pageUrl(`characters/${entry.id}`),
     };
   });
 

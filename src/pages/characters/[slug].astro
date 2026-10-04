@@ -1,14 +1,14 @@
 ---
 import { getCollection, render } from "astro:content";
-import Base from "../../../layouts/Base.astro";
-import Spoilers from "../../../components/Spoilers.astro";
-import SpoilerPlaceholder from "../../../components/SpoilerPlaceholder.astro";
+import Base from "../../layouts/Base.astro";
+import Spoilers from "../../components/Spoilers.astro";
+import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import {
   portraitUrl,
   sailorPortraitUrl,
   sailors,
   storyOf,
-} from "../../../lib/data";
+} from "../../lib/data";
 
 export async function getStaticPaths() {
   const entries = await getCollection("mainCharacters");
