@@ -12,7 +12,7 @@ import {
   buildingsOf,
   characterPortraitUrl,
   allyOf,
-  items,
+  itemById,
   namedCharacters,
   portMarkets,
   ports,
@@ -139,7 +139,8 @@ const later = yardShips.filter((ship) => ship.industry > port.industry!);
 const shop = (
   port as Port & { itemShop?: { regular?: string[]; secret?: string } }
 ).itemShop;
-const itemName = (itemId: string) => items[Number(itemId)]!.name;
+// Items by their ID (the IDs have gaps, so not by position).
+const itemName = (itemId: string) => itemById[itemId]!.name;
 
 // People in the port when a game starts.
 const waitress = waitresses.find(
