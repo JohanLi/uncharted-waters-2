@@ -1,0 +1,123 @@
+---
+import Base from "../../layouts/Base.astro";
+import PortTable, { type PortRow } from "../../components/PortTable";
+import {
+  NATIONS,
+  REGIONS,
+  REGULAR_PORTS,
+  buildingsOf,
+  controllerOf,
+  portMarkets,
+  ports,
+  regionOf,
+  slug,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// Every regular port as a new game starts, then the supply ports apart:
+// they have only a Harbor, so a table row would be all blanks.
+const OPTIONAL = [
+  "Palace",
+  "Residence",
+  "Bank",
+  "Item Shop",
+  "Church",
+  "Mosque",
+  "House of Fortune",
+];
+
+const rows: PortRow[] = ports.slice(0, REGULAR_PORTS).map((port, id) => ({
+  name: port.name,
+  href: pageUrl(`ports/${slug(port.name)}`),
+  region: regionOf(id)!,
+  controller: controllerOf(port) ?? "None",
+  economy: port.economy!,
+  industry: port.industry!,
+  specialty: portMarkets[id]?.specialty?.name ?? "",
+  buildings: buildingsOf(port)
+    .filter((name) => OPTIONAL.includes(name))
+    .sort((a, b) => OPTIONAL.indexOf(a) - OPTIONAL.indexOf(b)),
+}));
+// A section per region in the game's order; within each, the game's own
+// port order (port IDs), as its own port lists use.
+const regions = [...REGIONS];
+const groups = regions.map((region) => ({
+  title: region,
+  rows: rows.filter((row) => row.region === region),
+}));
+const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => port.name);
+
+const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
+---
+
+<Base
+  title="Ports"
+  description="All 100 ports as a new game starts: region, controlling nation, Economy, Industry, Market specialty, and buildings."
+  wide
+>
+  <div class="intro">
+    <h1>Ports</h1>
+    <p>
+      Every port as a new game starts, by region, in the order the game lists
+      them.
+    </p>
+    <ul>
+      <li>
+        <b>Economy</b> decides what the Market sells, and <b>Industry</b>
+        which ships the Shipyard can build. Both change as nations invest.
+      </li>
+      <li>
+        A nation <b>controls</b> a port once its support there reaches 75%, as
+        <a href={pageUrl("nations/sphere-of-influence")}>Sphere of influence</a>
+        explains.
+      </li>
+      <li>
+        Every regular port has a Market, Pub, Shipyard, Harbor, Lodge, and
+        Guild; <b>Buildings</b> lists the rest.
+      </li>
+    </ul>
+  </div>
+
+  <PortTable
+    client:load
+    groups={groups}
+    regions={regions}
+    nations={nations}
+    buildings={OPTIONAL}
+  />
+
+  <section class="supply">
+    <h2 id="supply-ports">Supply ports</h2>
+    <p>
+      The {supplyPorts.length} supply ports have only a Harbor, for water and
+      food: no Market, no nation, and no investment.
+    </p>
+    <ul>
+      {supplyPorts.map((name) => (
+        <li>{name}</li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    max-width: var(--prose-width);
+    margin-bottom: 1.5rem;
+  }
+  .intro ul {
+    padding-left: 1.2rem;
+  }
+  .supply {
+    max-width: var(--prose-width);
+    margin-top: 2.5rem;
+  }
+  .supply ul {
+    columns: 10rem;
+    padding: 0;
+    list-style: none;
+  }
+  .intro li + li {
+    margin-top: 4px;
+  }
+</style>

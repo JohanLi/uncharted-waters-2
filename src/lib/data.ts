@@ -8,6 +8,7 @@ import namedJson from "../data/named-characters.json";
 import fleetsJson from "../data/fleets.json";
 import waitressesJson from "../data/waitresses.json";
 import itemsJson from "../data/items.json";
+import portMarketsJson from "../data/port-markets.json";
 
 export interface Sailor {
   id: number;
@@ -91,9 +92,18 @@ export const namedCharacters = namedJson as NamedCharacter[];
 export const stories = storiesJson as Story[];
 export interface Port {
   name: string;
+  position: { x: number; y: number };
   /** The region's index in REGIONS; supply ports have none. */
   regionId?: string;
-  /** The port's buildings, keyed by building ID (11: House of Fortune). */
+  /** Regular ports only: their values when a game starts. */
+  economy?: number;
+  industry?: number;
+  /** Each nation's support (%), Portugal to Holland. */
+  allegiances?: number[];
+  /** The town's look; 2 is Middle Eastern, whose religious building is a
+   * Mosque. */
+  tileset?: number;
+  /** The port's buildings, keyed by building ID (see BUILDINGS). */
   buildings?: Record<string, unknown>;
 }
 export const ports = portsJson as Port[];
@@ -111,6 +121,46 @@ export const REGIONS = [
 ];
 
 export const HOUSE_OF_FORTUNE = "11";
+
+/** Building names by building ID. */
+export const BUILDINGS = [
+  "Market",
+  "Pub",
+  "Shipyard",
+  "Harbor",
+  "Lodge",
+  "Palace",
+  "Guild",
+  "Residence",
+  "Bank",
+  "Item Shop",
+  "Church",
+  "House of Fortune",
+];
+
+/** The first 100 ports are regular ports; the rest are supply ports. */
+export const REGULAR_PORTS = 100;
+
+/** A port's building names; a Middle Eastern town has a Mosque. */
+export const buildingsOf = (port: Port): string[] =>
+  Object.keys(port.buildings ?? {}).map((id) =>
+    id === "10" && port.tileset === 2 ? "Mosque" : BUILDINGS[Number(id)]!,
+  );
+
+/** The nation that controls a port: 75% support or more. */
+export const controllerOf = (port: Port): string | undefined => {
+  const index = port.allegiances?.findIndex((support) => support >= 75);
+  return index === undefined || index < 0 ? undefined : NATIONS[index];
+};
+
+export interface PortMarket {
+  port: number;
+  name: string;
+  economy: number;
+  specialty: { good: number; name: string; basePrice: number } | null;
+  buy: { good: number; name: string; price: number; priceWithPermit: number }[];
+}
+export const portMarkets = portMarketsJson as unknown as PortMarket[];
 
 /** The region a port belongs to, or undefined for a supply port. */
 export const regionOf = (port: number | null): string | undefined => {

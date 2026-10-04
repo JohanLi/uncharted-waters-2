@@ -1,0 +1,347 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Spoilers from "../../components/Spoilers.astro";
+import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
+import {
+  NATIONS,
+  REGULAR_PORTS,
+  buildingsOf,
+  characterPortraitUrl,
+  controllerOf,
+  items,
+  namedCharacters,
+  portMarkets,
+  ports,
+  regionOf,
+  sailorPortraitUrl,
+  sailors,
+  ships,
+  slug,
+  stories,
+  waitressPortraitUrl,
+  waitresses,
+  type Port,
+} from "../../lib/data";
+import shipyards from "../../data/portToShipyard.json";
+import shipyardShips from "../../data/shipyardToShips.json";
+import { pageUrl } from "../../lib/site";
+
+// A page for each regular port, as it is when a game starts.
+export function getStaticPaths() {
+  return ports.slice(0, REGULAR_PORTS).map((port, id) => ({
+    params: { slug: slug(port.name) },
+    props: { id },
+  }));
+}
+
+const { id } = Astro.props as { id: number };
+const port: Port = ports[id]!;
+const region = regionOf(id);
+const controller = controllerOf(port);
+const market = portMarkets[id]!;
+const buildings = buildingsOf(port);
+
+// Each nation's support, highest first, leaving out nations with none.
+const support = (port.allegiances ?? [])
+  .map((value, index) => ({ nation: NATIONS[index]!, value }))
+  .filter((entry) => entry.value > 0)
+  .sort((a, b) => b.value - a.value);
+
+// Shipyard: the port's shipyard's new ships, those its Industry allows now
+// and those that need more.
+const yard = (
+  shipyardShips as Record<
+    string,
+    { shipId: string; industryRequirement: number }[]
+  >
+)[(shipyards as Record<string, string>)[String(id)]!]!;
+const yardShips = yard.map((entry) => ({
+  name: ships[entry.shipId]!.name,
+  industry: entry.industryRequirement,
+}));
+const buildable = yardShips.filter((ship) => ship.industry <= port.industry!);
+const later = yardShips.filter((ship) => ship.industry > port.industry!);
+
+// Item Shop: three regular items, and a secret one between 2:00 and 3:00 AM.
+const shop = (
+  port as Port & { itemShop?: { regular?: string[]; secret?: string } }
+).itemShop;
+const itemName = (itemId: string) => items[Number(itemId)]!.name;
+
+// People in the port when a game starts.
+const waitress = waitresses.find(
+  (candidate) => candidate.id > 0 && candidate.port === id,
+);
+const resident = namedCharacters.find(
+  (character) =>
+    ["collector", "cartographer", "skill teacher"].includes(character.role) &&
+    character.portName === port.name,
+);
+const RESIDENT_ROLES: Record<string, string> = {
+  collector: "Collector",
+  cartographer: "Cartographer",
+  "skill teacher": "Skill teacher",
+};
+const vagabondsHere = sailors.filter(
+  (sailor) => sailor.role === "vagabond" && sailor.port === id,
+);
+
+// Stories with scenes in this port (a spoiler in itself).
+const entries = await getCollection("mainCharacters");
+const storyVisits = stories
+  .filter((story) => story.ports.some((visit) => visit.port === id))
+  .map((story) => {
+    const entry = entries.find((e) => e.data.sailor === story.mainCharacter)!;
+    return {
+      title: entry.data.title,
+      href: pageUrl(`characters/main-characters/${entry.id}`),
+    };
+  });
+
+const gold = (n: number) => n.toLocaleString("en");
+
+// Sentences ending in a list, built whole so the full stop stays attached.
+const permitNote =
+  "Prices per lot at the start. The list grows as the port\u2019s Economy rises." +
+  (controller
+    ? " The lower price needs the Tax Free Permit of " +
+      controller +
+      ", which controls the port."
+    : "");
+const supportLine = `Support: ${support
+  .map((entry) => `${entry.nation} ${entry.value}%`)
+  .join(", ")}. A nation controls a port from 75%.`;
+const buildableLine = `New ships built here at the start: ${
+  buildable.map((ship) => ship.name).join(", ") || "none"
+}.`;
+const laterLine = `With more Industry: ${later
+  .map((ship) => `${ship.name} (${gold(ship.industry)})`)
+  .join(", ")}.`;
+const shopLine = shop
+  ? `Sells ${(shop.regular ?? []).map(itemName).join(", ")}.`
+  : "";
+---
+
+<Base
+  title={port.name}
+  description={`${port.name} as a new game starts: its Market, Shipyard, Item Shop, and the people you meet there.`}
+>
+  <Spoilers slot="head" />
+  <span class="kicker">Port · {region}</span>
+  <h1>{port.name}</h1>
+
+  <dl class="facts">
+    <div>
+      <dt>Controlled by</dt>
+      <dd>{controller ?? "No one"}</dd>
+    </div>
+    <div>
+      <dt>Economy</dt>
+      <dd class="num">{port.economy}</dd>
+    </div>
+    <div>
+      <dt>Industry</dt>
+      <dd class="num">{port.industry}</dd>
+    </div>
+  </dl>
+  {support.length > 0 && <p class="muted support">{supportLine}</p>}
+  <p class="muted">Buildings: {buildings.join(", ")}.</p>
+
+  <h2 id="market">Market</h2>
+  {market.specialty && (
+    <p>
+      The local specialty is <b>{market.specialty.name}</b>.
+    </p>
+  )}
+  <table class="market">
+    <thead>
+      <tr>
+        <th scope="col">Goods for sale</th>
+        <th scope="col" class="num">
+          Price
+        </th>
+        {controller && (
+          <th scope="col" class="num">
+            With a Tax Free Permit
+          </th>
+        )}
+      </tr>
+    </thead>
+    <tbody>
+      {market.buy.map((good) => (
+        <tr>
+          <td>
+            {good.name}
+            {market.specialty?.good === good.good && (
+              <span class="tag">specialty</span>
+            )}
+          </td>
+          <td class="num">{good.price}</td>
+          {controller && <td class="num">{good.priceWithPermit}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="aside">{permitNote}</p>
+
+  <h2 id="shipyard">Shipyard</h2>
+  <p>{buildableLine}</p>
+  {later.length > 0 && <p class="muted">{laterLine}</p>}
+
+  {shop && (
+    <>
+      <h2 id="item-shop">Item Shop</h2>
+      <p>
+        {shopLine}
+        {shop.secret && (
+          <>
+            {" "}
+            Between 2:00 and 3:00 AM it sells only{" "}
+            <b>{itemName(shop.secret)}</b>.
+          </>
+        )}
+      </p>
+    </>
+  )}
+
+  {(waitress || resident || vagabondsHere.length > 0) && (
+    <>
+      <h2 id="people">People</h2>
+      <ul class="people">
+        {waitress && (
+          <li>
+            <img
+              class="pixel"
+              src={waitressPortraitUrl(waitress)}
+              alt=""
+              width="64"
+              height="80"
+            />
+            <span>
+              <a href={pageUrl("characters/waitresses")}>{waitress.name}</a>
+              <span class="role">Waitress at the Pub</span>
+            </span>
+          </li>
+        )}
+        {resident && (
+          <li>
+            <img
+              class="pixel"
+              src={characterPortraitUrl(resident)}
+              alt=""
+              width="64"
+              height="80"
+            />
+            <span>
+              <a href={pageUrl("characters/scholars-and-collectors")}>
+                {resident.name}
+              </a>
+              <span class="role">{RESIDENT_ROLES[resident.role]}</span>
+            </span>
+          </li>
+        )}
+        {vagabondsHere.map((sailor) => (
+          <li>
+            <img
+              class="pixel"
+              src={sailorPortraitUrl(sailor)}
+              alt=""
+              width="64"
+              height="80"
+            />
+            <span>
+              <a href={pageUrl("characters/vagabonds")}>{sailor.name}</a>
+              <span class="role">Vagabond at the {sailor.foundIn}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {storyVisits.length > 0 && (
+    <section class="spoiler-scope">
+      <h2 id="stories">Stories</h2>
+      <div class="spoiler">
+        <p>Main characters whose stories have scenes here:</p>
+        <ul>
+          {storyVisits.map((visit) => (
+            <li>
+              <a href={visit.href}>{visit.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <SpoilerPlaceholder label="Show stories" />
+    </section>
+  )}
+</Base>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 0 0 0.5rem;
+  }
+  .facts dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .muted,
+  .aside {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .support {
+    margin-bottom: 0.25rem;
+  }
+  .market {
+    margin: 0.5rem 0;
+  }
+  .tag {
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .people {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 12px;
+  }
+  .people li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .people img {
+    flex: none;
+    max-width: none;
+    border-radius: 4px;
+  }
+  .role {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>

@@ -14,7 +14,10 @@ const fullTitle = title
   ? `${title} · ${SITE_NAME}`
   : `${SITE_NAME} (${SITE_SUBTITLE})`;
 
-const links = [{ href: "/characters", label: "Characters" }];
+const links = [
+  { href: "/characters", label: "Characters" },
+  { href: "/ports", label: "Ports" },
+];
 // Pages build as .html files, so a page's own path can end in ".html".
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);

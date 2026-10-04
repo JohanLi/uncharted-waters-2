@@ -1,0 +1,191 @@
+import { useState } from "preact/hooks";
+import "./SailorTable.css";
+import "./PortTable.css";
+
+// Every regular port in one table, in a section per region and in the game's own
+// port order within each: name, controlling nation, Economy and Industry
+// (the two that sort, within each section),
+// the Market's specialty, and the buildings not every port has. Filters for
+// region, nation, and building. Rendered on the server too, so the full
+// table is in the HTML without JavaScript.
+
+export interface PortRow {
+  name: string;
+  href: string;
+  region: string;
+  controller: string;
+  economy: number;
+  industry: number;
+  specialty: string;
+  /** The buildings not every port has. */
+  buildings: string[];
+}
+
+type SortKey = "economy" | "industry";
+interface Sort {
+  key: SortKey;
+  descending: boolean;
+}
+
+export default function PortTable({
+  groups,
+  regions,
+  nations,
+  buildings,
+}: {
+  groups: { title: string; rows: PortRow[] }[];
+  regions: string[];
+  nations: string[];
+  buildings: string[];
+}) {
+  const [region, setRegion] = useState("");
+  const [nation, setNation] = useState("");
+  const [building, setBuilding] = useState("");
+  const [sort, setSort] = useState<Sort | null>(null);
+
+  const shown = (row: PortRow) =>
+    (!region || row.region === region) &&
+    (!nation || row.controller === nation) &&
+    (!building || row.buildings.includes(building));
+  // Sorting applies within each section.
+  const ordered = (rows: PortRow[]) => {
+    const kept = rows.filter(shown);
+    if (!sort) return kept;
+    return [...kept].sort((a, b) =>
+      sort.descending ? b[sort.key] - a[sort.key] : a[sort.key] - b[sort.key],
+    );
+  };
+  const total = groups.reduce((n, group) => n + group.rows.length, 0);
+  const count = groups.reduce(
+    (n, group) => n + group.rows.filter(shown).length,
+    0,
+  );
+
+  // Each click on a header cycles: highest first, lowest first, then back to
+  // the game's port order.
+  const sortBy = (key: SortKey) =>
+    setSort((current) =>
+      current?.key !== key
+        ? { key, descending: true }
+        : current.descending
+          ? { key, descending: false }
+          : null,
+    );
+  const header = (key: SortKey, label: string) => (
+    <th
+      scope="col"
+      class="num"
+      aria-sort={
+        sort?.key === key
+          ? sort.descending
+            ? "descending"
+            : "ascending"
+          : "none"
+      }
+    >
+      <button type="button" onClick={() => sortBy(key)}>
+        {label}
+        <span
+          class={sort?.key === key ? "arrow active" : "arrow"}
+          aria-hidden="true"
+        >
+          {sort?.key === key ? (sort.descending ? "▼" : "▲") : "↕"}
+        </span>
+      </button>
+    </th>
+  );
+
+  const select = (
+    label: string,
+    value: string,
+    set: (value: string) => void,
+    options: string[],
+  ) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => set(e.currentTarget.value)}>
+        <option value="">All</option>
+        {options.map((option) => (
+          <option value={option}>{option}</option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <div class="sailor-table port-table">
+      <div class="filters">
+        {select("Region", region, setRegion, regions)}
+        {select("Controlled by", nation, setNation, nations)}
+        {select("Building", building, setBuilding, buildings)}
+        <span class="count" aria-live="polite">
+          {count === total ? `${total} ports` : `${count} of ${total} ports`}
+        </span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="text">
+                Port
+              </th>
+              <th scope="col" class="text">
+                Controlled by
+              </th>
+              {header("economy", "Economy")}
+              {header("industry", "Industry")}
+              <th scope="col" class="text">
+                Specialty
+              </th>
+              <th scope="col" class="text wrap">
+                Buildings
+              </th>
+            </tr>
+          </thead>
+          {groups.map((group) => {
+            const rows = ordered(group.rows);
+            if (rows.length === 0) return null;
+            return (
+              <tbody>
+                <tr class="group">
+                  <th scope="rowgroup" colSpan={6}>
+                    {group.title}
+                  </th>
+                </tr>
+                {rows.map((row) => (
+                  <tr>
+                    <th scope="row" class="text name">
+                      <span class="main">
+                        <a href={row.href}>{row.name}</a>
+                      </span>
+                    </th>
+                    <td class="text">{row.controller}</td>
+                    <td class="num">{row.economy}</td>
+                    <td class="num">{row.industry}</td>
+                    <td class="text">{row.specialty || "—"}</td>
+                    <td class="text wrap">
+                      <span class="chips">
+                        {row.buildings.map((name) => (
+                          <span class="chip">{name}</span>
+                        ))}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            );
+          })}
+          {count === 0 && (
+            <tbody>
+              <tr>
+                <td class="empty" colSpan={6}>
+                  None match these filters.
+                </td>
+              </tr>
+            </tbody>
+          )}
+        </table>
+      </div>
+    </div>
+  );
+}
