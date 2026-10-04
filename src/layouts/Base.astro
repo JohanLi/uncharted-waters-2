@@ -14,17 +14,9 @@ const fullTitle = title
   ? `${title} · ${SITE_NAME}`
   : `${SITE_NAME} (${SITE_SUBTITLE})`;
 
-const links = [
-  { href: "/characters/main-characters", label: "Main characters" },
-  { href: "/characters/vagabonds", label: "Vagabonds" },
-  {
-    href: "/characters/scholars-and-collectors",
-    label: "Scholars and collectors",
-  },
-  { href: "/characters/fleet-captains", label: "Fleet captains" },
-  { href: "/characters/waitresses", label: "Waitresses" },
-];
-const path = Astro.url.pathname.replace(/\/$/, "");
+const links = [{ href: "/characters", label: "Characters" }];
+// Pages build as .html files, so a page's own path can end in ".html".
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 const isSearch = path === "/search";
 ---
@@ -55,7 +47,13 @@ const isSearch = path === "/search";
             <a
               href={link.href}
               class:list={{ active: isActive(link.href) }}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={
+                path === link.href
+                  ? "page"
+                  : isActive(link.href)
+                    ? "true"
+                    : undefined
+              }
             >
               {link.label}
             </a>

@@ -1,0 +1,192 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import {
+  byNation,
+  byNationThenName,
+  characterPortraitUrl,
+  fleets,
+  namedCharacters,
+  portraitUrl,
+  sailorPortraitUrl,
+  sailors,
+  waitressPortraitUrl,
+  waitresses,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// One short section per character group, ordered by how useful the group
+// is to a player: a sentence, a strip of portraits, and a link.
+const STRIP = 8;
+
+const mainCharacters = (await getCollection("mainCharacters"))
+  .map((entry) => sailors[entry.data.sailor]!)
+  .sort(byNationThenName);
+const vagabonds = sailors
+  .filter((sailor) => sailor.role === "vagabond")
+  .sort(
+    (a, b) =>
+      byNation(a, b) ||
+      Number(a.canVanish) - Number(b.canVanish) ||
+      a.name.localeCompare(b.name),
+  );
+const captains = fleets
+  .filter((fleet) => fleet.class !== "main")
+  .map((fleet) => sailors[fleet.captain!]!);
+const scholars = namedCharacters.filter((character) =>
+  ["collector", "cartographer", "skill teacher"].includes(character.role),
+);
+const serving = waitresses.filter((waitress) => waitress.id > 0);
+
+// Strips show hand-drawn faces first, so they look like the group.
+const handDrawnFirst = <T extends { canVanish: boolean }>(list: T[]) => [
+  ...list.filter((sailor) => !sailor.canVanish),
+  ...list.filter((sailor) => sailor.canVanish),
+];
+
+const groups = [
+  {
+    title: "Main characters",
+    page: "characters/main-characters",
+    text: "The six playable characters, each with a story of their own.",
+    count: mainCharacters.length,
+    faces: mainCharacters.map((sailor) => ({
+      name: sailor.name,
+      src: portraitUrl(sailor.portrait.kao!),
+    })),
+  },
+  {
+    title: "Vagabonds",
+    page: "characters/vagabonds",
+    text: `The ${vagabonds.length} sailors waiting in Pubs and Lodges for a ship, and whom you can hire as mates.`,
+    count: vagabonds.length,
+    faces: handDrawnFirst(vagabonds).map((sailor) => ({
+      name: sailor.name,
+      src: sailorPortraitUrl(sailor),
+    })),
+  },
+  {
+    title: "Scholars and collectors",
+    page: "characters/scholars-and-collectors",
+    text: `The ${scholars.length} people in their residences who buy your discoveries and charts, teach skills, and read treasure maps.`,
+    count: scholars.length,
+    faces: scholars.map((character) => ({
+      name: character.name,
+      src: characterPortraitUrl(character),
+    })),
+  },
+  {
+    title: "Fleet captains",
+    page: "characters/fleet-captains",
+    text: `The ${captains.length} captains of the nations' and the pirates' fleets, with their ships.`,
+    count: captains.length,
+    faces: handDrawnFirst(captains).map((sailor) => ({
+      name: sailor.name,
+      src: sailorPortraitUrl(sailor),
+    })),
+  },
+  {
+    title: "Waitresses",
+    page: "characters/waitresses",
+    text: `The ${serving.length} waitresses in Pubs around the world, and how to win their favor.`,
+    count: serving.length,
+    faces: serving.map((waitress) => ({
+      name: waitress.name,
+      src: waitressPortraitUrl(waitress),
+    })),
+  },
+];
+---
+
+<Base
+  title="Characters"
+  description="Everyone you meet in the game: the six main characters, vagabonds to hire, scholars and collectors, fleet captains, and waitresses."
+>
+  <h1>Characters</h1>
+  <p>Everyone you meet in the game, by what they mean to you.</p>
+
+  {groups.map((group) => (
+    <section class="group" aria-labelledby={group.page}>
+      <h2 id={group.page}>
+        <a href={pageUrl(group.page)}>{group.title}</a>
+      </h2>
+      <p>{group.text}</p>
+      <a
+        class="strip"
+        href={pageUrl(group.page)}
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        {group.faces.slice(0, STRIP).map((face) => (
+          <img
+            class="pixel"
+            src={face.src}
+            alt=""
+            title={face.name}
+            width="64"
+            height="80"
+            loading="lazy"
+          />
+        ))}
+        {group.count > STRIP && (
+          <span class="more">+{group.count - STRIP}</span>
+        )}
+      </a>
+    </section>
+  ))}
+
+  <p class="aside">
+    <a href={pageUrl("characters/generated-sailors")}>Generated sailors</a>
+    explains the vagabonds and captains whose faces and names the game builds
+    from parts, with a generator to roll your own. The rulers you meet at the
+    Palace are on the <a href={pageUrl("buildings/palace")}>Palace</a> and
+    <a href={pageUrl("nations")}>Nations</a> pages.
+  </p>
+</Base>
+
+<style>
+  .group {
+    margin-block: 1.75rem;
+  }
+  .group h2 {
+    margin-bottom: 0.25rem;
+  }
+  .group h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .group h2 a:hover {
+    color: var(--accent);
+  }
+  .group p {
+    margin: 0 0 0.75rem;
+  }
+  /* A row of faces, with how many more there are. */
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .strip img {
+    display: block;
+    max-width: none;
+    border-radius: 4px;
+  }
+  .more {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 80px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .aside {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>
