@@ -1,3 +1,5 @@
 src/data/
 public/
 pnpm-lock.yaml
+# Kept on one line; see the file.
+src/components/markdoc/Link.astro

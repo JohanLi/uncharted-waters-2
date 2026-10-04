@@ -7,8 +7,8 @@ interface Props {
 }
 
 const { page, anchor } = Astro.props;
+// The link stays on one line (Prettier skips this file): whitespace inside
+// it would show as spaces around its text, as in "( Fame )".
 ---
 
-<a href={pageUrl(page, anchor)}>
-  <slot />
-</a>
+<a href={pageUrl(page, anchor)}><slot /></a>
