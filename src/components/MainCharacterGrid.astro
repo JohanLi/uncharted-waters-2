@@ -37,7 +37,11 @@ const entries = (await getCollection("mainCharacters")).sort((a, b) =>
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    /* At most three to a row, so the six make two even rows. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(15rem, calc((100% - 24px) / 3)), 1fr)
+    );
     gap: 12px;
   }
   a {
