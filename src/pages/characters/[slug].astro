@@ -176,7 +176,17 @@ const SKILLS = [
         ]}
       >
         <div class="scroll">
-          <table>
+          <table class="crew">
+            {/* Fixed widths, so the columns stay put when spoilers show or
+                hide a row. */}
+            <colgroup>
+              <col class="portrait-width" />
+              <col class="name-width" />
+              {STAT_HEADINGS.map(() => (
+                <col class="stat-width" />
+              ))}
+              <col />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col" class="portrait-col">
@@ -407,6 +417,27 @@ const SKILLS = [
     border-color: transparent;
     background: var(--accent-soft);
     color: var(--accent);
+  /* The crew table's columns don't depend on which rows are showing. On
+     narrow screens it keeps its width and scrolls. */
+  .crew {
+    table-layout: fixed;
+    min-width: 54rem;
+  }
+  .portrait-width {
+    width: 70px;
+  }
+  .name-width {
+    width: 12rem;
+  }
+  .stat-width {
+    width: 3.6rem;
+  }
+  .crew :global(.name) {
+    white-space: normal;
+  }
+  .sailor-table + :global(.spoiler-placeholder) {
+    margin-top: 12px;
+  }
     font-weight: 600;
     opacity: 1;
   }
