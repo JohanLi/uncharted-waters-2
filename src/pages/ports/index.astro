@@ -107,68 +107,53 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 
   <section class="supply" aria-labelledby="supply-ports">
     <h2 id="supply-ports">Supply ports</h2>
+    {/* The shared town floats right; the text and the table run beside it. */}
+    <figure class="supply-town">
+      <div class="town-map">
+        <a href={townMapUrl(supplyTown, REGULAR_PORTS)}>
+          <img
+            src={townMapUrl(supplyTown, REGULAR_PORTS)}
+            alt="Map of a supply port: a beach with palm trees and four huts, of which only the Harbor can be entered."
+            width="1536"
+            height="1536"
+            loading="lazy"
+          />
+        </a>
+        <span class="entrance" style={harborStyle} aria-hidden="true">
+          Harbor
+        </span>
+      </div>
+      <figcaption>
+        Every supply port is this same town; only the name changes.
+      </figcaption>
+    </figure>
     <p class="lead">
-      {supplyPorts.length} ports with nothing but a Harbor, to take on water and
-      food. They have no Market, no nation, and no investment.
+      The {supplyPorts.length} supply ports have only a
+      <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>, where
+      you take on water, food, lumber, and shot. They have no Market, no nation,
+      and no investment. They're the only ports you can rename: Rename Port at
+      the Harbor gives one a name of your own, up to eight letters.
     </p>
-    <div class="supply-body">
-      <figure class="supply-town">
-        <div class="town-map">
-          <a href={townMapUrl(supplyTown, REGULAR_PORTS)}>
-            <img
-              src={townMapUrl(supplyTown, REGULAR_PORTS)}
-              alt="Map of a supply port: a beach with palm trees and four huts, of which only the Harbor can be entered."
-              width="1536"
-              height="1536"
-              loading="lazy"
-            />
-          </a>
-          <span class="entrance" style={harborStyle} aria-hidden="true">
-            Harbor
-          </span>
-        </div>
-        <figcaption>
-          Every supply port is this same town; only the name changes.
-        </figcaption>
-      </figure>
-      <div class="supply-text">
-        <h3>
-          At the{" "}
-          <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>
-        </h3>
-        <dl class="commands">
-          <div>
-            <dt>Sail</dt>
-            <dd>Leave port, as from any Harbor.</dd>
-          </div>
-          <div>
-            <dt>Supply</dt>
-            <dd>
-              Water is free; food, lumber, and shot cost what the last regular
-              port you visited charged.
-            </dd>
-          </div>
-          <div>
-            <dt>Rename Port</dt>
-            <dd>
-              Give the port a name of your own, up to eight letters, not used by
-              any other port.
-            </dd>
-          </div>
-        </dl>
-        <h3>Where they are</h3>
-        <table class="supply-table">
+    <div class="sailor-table port-table supply-table">
+      <div class="scroll">
+        <table>
           <thead>
             <tr>
-              <th scope="col">Supply port</th>
-              <th scope="col">Where</th>
+              <th scope="col" class="text">
+                Port
+              </th>
+              <th scope="col" class="text">
+                Where
+              </th>
             </tr>
           </thead>
           <tbody>
             {supplyPorts.map((port) => (
               <tr>
-                <th scope="row">{port.name}</th>
-                <td>
+                <th scope="row" class="text name">
+                  {port.name}
+                </th>
+                <td class="text">
                   <a class="where" href={port.mapHref}>
                     {port.at}
                   </a>
@@ -196,21 +181,23 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   .lead {
     max-width: var(--prose-width);
   }
-  /* The town on the left, what you can do and where the ports are on the
-     right; one above the other on narrow screens. */
-  .supply-body {
-    display: grid;
-    gap: 24px 32px;
-    margin-top: 1rem;
-  }
-  @media (min-width: 52rem) {
-    .supply-body {
-      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-      align-items: start;
-    }
+  /* The town floated right on wide screens, above the text on narrow
+     ones. */
+  .supply {
+    display: flow-root;
   }
   .supply-town {
-    margin: 0;
+    margin: 0 0 1rem;
+  }
+  @media (min-width: 52rem) {
+    .supply-town {
+      float: right;
+      width: min(26rem, 45%);
+      margin: 0.25rem 0 1rem 32px;
+    }
+  }
+  .supply-table {
+    max-width: 28rem;
   }
   .town-map {
     position: relative;
@@ -240,35 +227,6 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     margin-top: 6px;
     color: var(--muted);
     font-size: 0.875rem;
-  }
-  .supply-text h3 {
-    margin: 0 0 0.5rem;
-  }
-  .supply-text h3 + * {
-    margin-top: 0;
-  }
-  .supply-text h3:not(:first-child) {
-    margin-top: 1.5rem;
-  }
-  .commands {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-  }
-  .commands div {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 12px;
-  }
-  .commands dt {
-    font-weight: 600;
-  }
-  .commands dd {
-    margin: 0;
-    color: var(--muted);
-  }
-  .supply-table th[scope="row"] {
-    font-weight: 400;
   }
   .where {
     color: var(--muted);
