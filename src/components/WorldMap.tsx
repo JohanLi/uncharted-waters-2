@@ -41,8 +41,6 @@ const CHUNK = 40;
 const MAX_SCALE = 32;
 /** Chunk pixels kept for reuse before the least recently used go. */
 const CACHE_PIXELS = 24_000_000;
-/** A focused port's zoom: its region in view, its icon just visible. */
-const FOCUS_SCALE = 3;
 /** A place a link points to: close enough to see it clearly. */
 const ADDRESS_SCALE = 8;
 /** Chunks rendered per frame, so panning stays smooth while they fill in. */
@@ -180,8 +178,6 @@ const makeCanvas = (width: number, height: number) => {
 export default function WorldMap({
   ports,
   palette,
-  focus,
-  compact = false,
   fromAddress = false,
   options = ALL,
   chart = [],
@@ -190,10 +186,6 @@ export default function WorldMap({
   ports: MapPort[];
   /** The 16 colours, as [red, green, blue]. */
   palette: number[][];
-  /** A port to start on, zoomed in and ringed, instead of the whole world. */
-  focus?: MapPort;
-  /** A smaller map, as a locator on a page. */
-  compact?: boolean;
   /** Start on the port or place the page's address names, if any. */
   fromAddress?: boolean;
   options?: MapOptions;
@@ -249,11 +241,7 @@ export default function WorldMap({
   } | null>(null);
   // Read once: the map is client-only, so the address is there.
   const [target] = useState<Target | undefined>(() =>
-    focus
-      ? { name: focus.name, x: focus.x + 1, y: focus.y + 1, scale: FOCUS_SCALE }
-      : fromAddress
-        ? targetFromAddress(ports, villages)
-        : undefined,
+    fromAddress ? targetFromAddress(ports, villages) : undefined,
   );
   // The drawing reads the options through a ref, and redraws when they
   // change.
@@ -855,9 +843,7 @@ export default function WorldMap({
   return (
     <div
       ref={frameRef}
-      class={["world-map", compact && "compact", covering && "covering"]
-        .filter(Boolean)
-        .join(" ")}
+      class={["world-map", covering && "covering"].filter(Boolean).join(" ")}
     >
       <canvas
         ref={canvasRef}

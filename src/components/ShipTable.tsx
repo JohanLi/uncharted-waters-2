@@ -42,6 +42,16 @@ interface Sort {
 
 const gold = (n: number) => n.toLocaleString("en");
 
+/** A ship's row anchor, so pages can link to it: "Flemish Galleon" →
+ * "flemish-galleon", as the site's slugs. */
+const anchorOf = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export default function ShipTable({ rows }: { rows: ShipRow[] }) {
   const [sort, setSort] = useState<Sort | null>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -110,7 +120,7 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
               const expanded = open === row.name;
               return (
                 <>
-                  <tr>
+                  <tr id={anchorOf(row.name)}>
                     <th scope="row" class="text name">
                       <button
                         type="button"

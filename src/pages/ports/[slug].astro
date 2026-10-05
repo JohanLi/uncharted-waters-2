@@ -4,8 +4,7 @@ import Base from "../../layouts/Base.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import MarketTable, { type MarketRow } from "../../components/MarketTable";
-import WorldMap from "../../components/WorldMap";
-import { dayPalette, mapPorts } from "../../lib/world-map";
+import { latLong } from "../../components/WorldMap";
 import {
   NATIONS,
   REGULAR_PORTS,
@@ -21,6 +20,7 @@ import {
   sailorPortraitUrl,
   sailors,
   ships,
+  shipImageUrl,
   slug,
   stories,
   townMapUrl,
@@ -43,6 +43,9 @@ export function getStaticPaths() {
 const { id } = Astro.props as { id: number };
 const port: Port = ports[id]!;
 const region = regionOf(id);
+// Where the port is, linking to it on the world map page.
+const where = latLong(port.position.x, port.position.y);
+const whereHref = `${pageUrl("world-map")}?port=${slug(port.name)}`;
 const ally = allyOf(port);
 const market = portMarkets[id]!;
 const marketRows: MarketRow[] = market.buy.map((good) => ({
@@ -129,10 +132,15 @@ const yard = (
     { shipId: string; industryRequirement: number }[]
   >
 )[(shipyards as Record<string, string>)[String(id)]!]!;
-const yardShips = yard.map((entry) => ({
-  name: ships[entry.shipId]!.name,
-  industry: entry.industryRequirement,
-}));
+const yardShips = yard.map((entry) => {
+  const ship = ships[entry.shipId]!;
+  return {
+    name: ship.name,
+    industry: entry.industryRequirement,
+    image: shipImageUrl(ship),
+    href: pageUrl("ships", slug(ship.name)),
+  };
+});
 const buildable = yardShips.filter((ship) => ship.industry <= port.industry!);
 const later = yardShips.filter((ship) => ship.industry > port.industry!);
 
@@ -157,6 +165,11 @@ const secretItem = shop?.secret ? shopItem(shop.secret) : undefined;
 // People in the port when a game starts.
 const waitress = waitresses.find(
   (candidate) => candidate.id > 0 && candidate.port === id,
+);
+// Record 0 of the waitresses' table is no waitress: Carlotta, who owns
+// Lisbon's Pub and greets you there.
+const pubOwner = waitresses.find(
+  (candidate) => candidate.id === 0 && candidate.port === id,
 );
 const resident = namedCharacters.find(
   (character) =>
@@ -190,12 +203,6 @@ const gold = (n: number) => n.toLocaleString("en");
 const allyNote =
   "A nation with 75% support or more is the port\u2019s ally" +
   (ally ? "." : "; none has that yet.");
-const buildableLine = `New ships built here at the start: ${
-  buildable.map((ship) => ship.name).join(", ") || "none"
-}.`;
-const laterLine = `With more Industry: ${later
-  .map((ship) => `${ship.name} (${gold(ship.industry)})`)
-  .join(", ")}.`;
 ---
 
 <Base
@@ -216,6 +223,14 @@ const laterLine = `With more Industry: ${later
         <div>
           <dt>Industry</dt>
           <dd class="num">{port.industry}</dd>
+        </div>
+        <div>
+          <dt>Where</dt>
+          <dd>
+            <a class="where" href={whereHref}>
+              {where}
+            </a>
+          </dd>
         </div>
       </dl>
 
@@ -243,41 +258,41 @@ const laterLine = `With more Industry: ${later
       </table>
       <p class="aside">{allyNote}</p>
     </div>
-    <div class="locator">
-      <WorldMap
-        client:only="preact"
-        ports={mapPorts}
-        palette={dayPalette}
-        focus={mapPorts[id]}
-        compact
-      />
-    </div>
-  </div>
 
-  <h2 id="town">Town</h2>
-  <figure class="town">
-    <div class="map">
-      <a href={townMapUrl(port, id)}>
-        <img
-          src={townMapUrl(port, id)}
-          alt={`Map of ${port.name}: ${buildings.join(", ")}.`}
-          width="1536"
-          height="1536"
-        />
-      </a>
-      {entrances.map((entrance, index) => (
-        <span class="entrance" style={entrance.style} aria-hidden="true">
-          <span class="label">{entrance.name}</span>
-          <span class="number">{index + 1}</span>
-        </span>
-      ))}
-    </div>
-    <ol class="key" aria-hidden="true">
-      {entrances.map((entrance) => (
-        <li>{entrance.name}</li>
-      ))}
-    </ol>
-  </figure>
+    {/* The town beside the figures; its heading is for the outline and
+        links, the caption names it on screen. */}
+    <section class="town-section" aria-labelledby="town">
+      <h2 id="town" class="visually-hidden">
+        Town
+      </h2>
+      <figure class="town">
+        <div class="map">
+          <a href={townMapUrl(port, id)}>
+            <img
+              src={townMapUrl(port, id)}
+              alt={`Map of ${port.name}: ${buildings.join(", ")}.`}
+              width="1536"
+              height="1536"
+            />
+          </a>
+          {entrances.map((entrance, index) => (
+            <span class="entrance" style={entrance.style} aria-hidden="true">
+              <span class="label">{entrance.name}</span>
+              <span class="number">{index + 1}</span>
+            </span>
+          ))}
+        </div>
+        <ol class="key" aria-hidden="true">
+          {entrances.map((entrance) => (
+            <li>{entrance.name}</li>
+          ))}
+        </ol>
+        <figcaption>
+          {port.name}'s town. Click the map for the full-size picture.
+        </figcaption>
+      </figure>
+    </section>
+  </div>
 
   <h2 id="market" class="linked">
     <a href={pageUrl("buildings/market")}>Market</a>
@@ -287,8 +302,55 @@ const laterLine = `With more Industry: ${later
   <h2 id="shipyard" class="linked">
     <a href={pageUrl("buildings/shipyard")}>Shipyard</a>
   </h2>
-  <p>{buildableLine}</p>
-  {later.length > 0 && <p class="muted">{laterLine}</p>}
+  {/* Each new ship as its picture and name, linking to its row on the
+      Ships page; those needing more Industry dimmed, with what they need. */}
+  <p>
+    {buildable.length > 0
+      ? "New ships built here at the start:"
+      : "No new ships are built here at the start."}
+  </p>
+  {buildable.length > 0 && (
+    <ul class="ships">
+      {buildable.map((ship) => (
+        <li>
+          <a href={ship.href}>
+            <img
+              class="pixel"
+              src={ship.image}
+              alt=""
+              width="128"
+              height="96"
+              loading="lazy"
+            />
+            <span class="ship-name">{ship.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  {later.length > 0 && (
+    <>
+      <p class="muted">With more Industry:</p>
+      <ul class="ships later">
+        {later.map((ship) => (
+          <li>
+            <a href={ship.href}>
+              <img
+                class="pixel"
+                src={ship.image}
+                alt=""
+                width="128"
+                height="96"
+                loading="lazy"
+              />
+              <span class="ship-name">{ship.name}</span>
+              <span class="role">Industry {gold(ship.industry)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 
   {shop && (
     <>
@@ -327,10 +389,25 @@ const laterLine = `With more Industry: ${later
     </>
   )}
 
-  {(waitress || resident || vagabondsHere.length > 0) && (
+  {(pubOwner || waitress || resident || vagabondsHere.length > 0) && (
     <>
       <h2 id="people">People</h2>
       <ul class="people">
+        {pubOwner && (
+          <li>
+            <img
+              class="pixel"
+              src={waitressPortraitUrl(pubOwner)}
+              alt=""
+              width="64"
+              height="80"
+            />
+            <span>
+              <a href={pageUrl("buildings/pub")}>{pubOwner.name}</a>
+              <span class="role">Owner of the Pub, who greets you</span>
+            </span>
+          </li>
+        )}
         {waitress && (
           <li>
             <img
@@ -401,20 +478,11 @@ const laterLine = `With more Industry: ${later
 </Base>
 
 <style>
-  /* The facts and support beside a locator map, or above it on a narrow
-     screen. */
-  .overview {
-    display: grid;
-    gap: 16px 32px;
-    align-items: start;
-  }
-  @media (min-width: 52rem) {
-    .overview {
-      grid-template-columns: auto minmax(0, 1fr);
-    }
-  }
-  .locator {
-    min-width: 0;
+  /* A position, linking to the port on the world map. */
+  .where {
+    font-family: var(--font-data);
+    font-size: 1rem;
+    white-space: nowrap;
   }
   /* A section heading that leads to its building's page. */
   .linked a {
@@ -455,9 +523,38 @@ const laterLine = `With more Industry: ${later
   .support tr.ally td:first-child {
     font-weight: 600;
   }
+  /* The figures and support on the left, the town on the right; the town
+     below them on narrower screens. */
+  .overview {
+    display: grid;
+    gap: 24px 32px;
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .overview {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .town-section {
+      justify-self: end;
+      width: 100%;
+    }
+    .town .map {
+      margin-left: auto;
+    }
+  }
   .town {
-    margin: 0.5rem 0 0;
+    margin: 0;
     container-type: inline-size;
+  }
+  .town figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  @media (min-width: 64rem) {
+    .town figcaption {
+      text-align: right;
+    }
   }
   /* The map is square: at most most of the screen's height, so it can be
      seen whole. */
@@ -549,6 +646,45 @@ const laterLine = `With more Industry: ${later
     flex: none;
     max-width: none;
     border-radius: 4px;
+  }
+  /* New ships: picture over name, in a row that wraps. */
+  .ships {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ships a {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+  }
+  .ships a:hover {
+    border-color: var(--accent);
+  }
+  .ships img {
+    max-width: none;
+    margin-bottom: 4px;
+  }
+  .ship-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  /* Not yet buildable: faded until hovered. */
+  .ships.later img {
+    opacity: 0.55;
+  }
+  .ships.later a:hover img {
+    opacity: 1;
   }
   .role {
     display: block;

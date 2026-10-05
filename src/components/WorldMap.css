@@ -9,10 +9,6 @@
   border-radius: var(--radius);
   background: #0041d3;
 }
-/* A locator on a page. */
-.world-map.compact {
-  height: 320px;
-}
 /* Full screen, or covering the window where full screen isn't available. */
 .world-map:fullscreen,
 .world-map.covering {
