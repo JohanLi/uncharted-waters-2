@@ -26,6 +26,9 @@ const mainCharacters = defineCollection({
           section: z.number().int(),
           gate: z.string().optional(),
           title: z.string(),
+          /** Who comes first among the part's newcomers, by name; anyone
+           * not named follows in the story file's order. */
+          cast: z.array(z.string()).optional(),
         }),
       )
       .min(1),

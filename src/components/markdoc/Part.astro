@@ -1,22 +1,52 @@
 ---
+import { getCollection } from "astro:content";
+import { eventArtUrl, portraitUrl, storyOf } from "../../lib/data";
 import { mainCharacterAt } from "../../lib/page-context";
+import { pageUrl } from "../../lib/site";
+import { castOf } from "../../lib/story-cast";
 import SpoilerPlaceholder from "../SpoilerPlaceholder.astro";
 
 // One story part: what happens, then how to play it (a `walkthrough` tag
-// inside). Every part after the first is a spoiler: while spoilers are
-// hidden, only its number and Fame threshold show, above a placeholder whose
-// button shows this part alone.
+// inside), with a column beside it of the part's event art and the people
+// who first appear in it. Every part after the first is a spoiler: while
+// spoilers are hidden, only its number and Fame threshold show, above a
+// placeholder whose button shows this part alone.
 interface Props {
   section: number;
+  /** The story's event art shown with the part, by image number. */
+  events?: number[];
 }
 
-const { section } = Astro.props;
+const { section, events = [] } = Astro.props;
 const { data } = await mainCharacterAt(Astro.url);
 const index = data.parts.findIndex((part) => part.section === section);
 if (index === -1)
   throw new Error(`${data.title}: no part for story section ${section}`);
 const part = data.parts[index]!;
 const spoiler = index > 0;
+const art = events.map((image) => {
+  const src = eventArtUrl(storyOf(data.sailor), image);
+  if (!src)
+    throw new Error(`${data.title}: the story has no event image ${image}`);
+  return src;
+});
+// The part's newcomers, those the page names first in its order.
+const order = part.cast ?? [];
+const cast = castOf(data).filter((character) => character.part === index);
+for (const name of order)
+  if (!cast.some((character) => character.name === name))
+    throw new Error(
+      `${data.title}: no "${name}" first appears in part ${index + 1}`,
+    );
+const rank = (name: string) =>
+  order.includes(name) ? order.indexOf(name) : order.length;
+cast.sort((a, b) => rank(a.name) - rank(b.name));
+// Another main character's face leads to their page, as on /characters.
+const pages = await getCollection("mainCharacters");
+const hrefOf = (sailor: number | undefined) => {
+  const page = pages.find((other) => other.data.sailor === sailor);
+  return page && pageUrl(`characters/${page.id}`);
+};
 ---
 
 {index === 0 && data.parts.length > 1 && (
@@ -41,8 +71,47 @@ const spoiler = index > 0;
     <span class:list={{ spoiler }}>{part.title}</span>
     {part.gate && <span class="gate">{part.gate}</span>}
   </h3>
-  <div class:list={{ spoiler }}>
-    <slot />
+  <div class:list={["body", { spoiler }]}>
+    <div class="text">
+      <slot />
+    </div>
+    {(art.length > 0 || cast.length > 0) && (
+      <aside class="rail">
+        {art.map((src) => (
+          <img
+            class="pixel event"
+            src={src}
+            alt=""
+            width="192"
+            height="144"
+            loading="lazy"
+          />
+        ))}
+        {cast.length > 0 && (
+          <ul class="cast" aria-label="First appearances">
+            {cast.map((character) => {
+              const href = hrefOf(character.mainCharacter);
+              const Face = href ? "a" : "div";
+              return (
+                <li>
+                  <Face class="face" href={href}>
+                    <img
+                      class="pixel"
+                      src={portraitUrl(character.kao)}
+                      alt=""
+                      width="64"
+                      height="80"
+                      loading="lazy"
+                    />
+                    <span>{character.name}</span>
+                  </Face>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </aside>
+    )}
   </div>
   {spoiler && <SpoilerPlaceholder label={`Show part ${index + 1}`} />}
 </section>
@@ -63,12 +132,46 @@ const spoiler = index > 0;
     font: inherit;
     cursor: pointer;
   }
-  /* A reading column, so event art floats beside the text, not far off. */
   .part {
-    max-width: var(--prose-width);
     margin-block: 1.75rem;
-    /* Keeps floated event art inside its part. */
-    display: flow-root;
+  }
+  /* The text in a reading column, and beside it, where the page is wide
+     enough, a column of the event art and then the newcomers three to a
+     row. On narrower screens the column's contents sit above the text
+     instead, the art side by side and the faces in a row. */
+  .body {
+    display: grid;
+    grid-template-areas: "rail" "text";
+    grid-template-columns: minmax(0, var(--prose-width));
+  }
+  .text {
+    grid-area: text;
+    min-width: 0;
+  }
+  .rail {
+    grid-area: rail;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0.5rem 0 1rem;
+  }
+  .event {
+    display: block;
+    max-width: 100%;
+    border-radius: 4px;
+  }
+  @media (min-width: 66rem) {
+    .body {
+      grid-template-areas: "text rail";
+      grid-template-columns: minmax(0, var(--prose-width)) 240px;
+      column-gap: 32px;
+    }
+    .rail {
+      display: grid;
+      justify-items: start;
+      margin: 1rem 0 0;
+    }
   }
   h3 {
     display: flex;
@@ -78,6 +181,65 @@ const spoiler = index > 0;
   }
   .number {
     color: var(--muted);
+  }
+  /* The part's newcomers, each face named underneath: a row that wraps,
+     or three to a row in the column. */
+  .cast {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 66rem) {
+    .cast {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      column-gap: 12px;
+    }
+    .cast li {
+      justify-self: center;
+    }
+  }
+  .cast li {
+    width: 80px;
+  }
+  @media (min-width: 66rem) {
+    .cast li {
+      width: 72px;
+    }
+  }
+  .face {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 4px;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  .cast img {
+    border-radius: 4px;
+  }
+  /* A link to another main character's page: outlined on hover, as on
+     /characters. */
+  a.face {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.face:hover img,
+  a.face:focus-visible img {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  a.face:hover span,
+  a.face:focus-visible span {
+    color: var(--accent);
+  }
+  a.face:focus-visible {
+    outline: none;
   }
   .gate {
     margin-left: auto;

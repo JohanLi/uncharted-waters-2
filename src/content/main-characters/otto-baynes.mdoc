@@ -23,21 +23,20 @@ names: {}
 identities: []
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 Otto's story is driven by **Piracy Fame**: each new part begins once he
 reaches the next threshold
 ({% link page="progression/fame" %}Fame{% /link %}).
 
-## Story
-
-{% part section=0 %}
-{% event image=4 /%}
+{% part section=0 events=[4] %}
 
 Otto arrives late at the Palace, to the scorn of Sir Gilbert, and Henry VIII
 sends him to sea to gain experience. Before he leaves London, the brawler
@@ -75,8 +74,7 @@ Seville.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=2 %}
-{% event image=1 /%}
+{% part section=2 events=[1] %}
 
 In a quiet port, a trader's sack is said to be haunted. Inside are two of
 Catalina Erantzo's men, and Catalina herself soon follows, with a story of
@@ -110,8 +108,7 @@ Spanish ship loaded with New World gold.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=4 %}
-{% event image=2 /%}
+{% part section=4 events=[2] %}
 
 Half of the Royal Navy has been lost, and Henry VIII orders Otto to destroy
 the Invincible Fleet under Commander Ezequiel. Otto chases it from Nantes
@@ -134,8 +131,7 @@ across the Atlantic, only for Catalina to ask him for mercy.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=5 %}
-{% event image=3 /%}
+{% part section=5 events=[3] %}
 
 A distinguished stranger in a Pub turns out to be Ezequiel himself, and he
 challenges Otto to settle things off Bordeaux.

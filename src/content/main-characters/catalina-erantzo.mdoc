@@ -24,19 +24,19 @@ names:
 identities: []
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 Catalina's story is driven by **Piracy Fame**: each new part begins once she
 reaches the next threshold
 ({% link page="progression/fame" %}Fame{% /link %}). The story itself awards
 none; she earns it in battle.
-
-## Story
 
 {% part section=0 %}
 In Seville, Commander Ezequiel tells Catalina that her brother Michael's
@@ -59,8 +59,7 @@ loyal Emilio, and sails as a pirate.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=1 %}
-{% event image=4 /%}
+{% part section=1 events=[4] %}
 
 Ezequiel has orders to arrest her, and the Spanish navy gives chase. A
 mocking stranger from the Seville Pub turns the battle.
@@ -91,8 +90,7 @@ Catalina starts asking for him in every Pub.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=3 %}
-{% event image=0 /%}
+{% part section=3 events=[0] %}
 
 Rumours of a missing prince lead Catalina through the ports of Europe until
 she finally comes face to face with João.
@@ -176,10 +174,7 @@ Michael's fleet.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=7 %}
-{% event image=1 /%}
-{% event image=2 /%}
-{% event image=5 /%}
+{% part section=7 events=[1, 2, 5] %}
 
 The Franco family names Michael's real killer, and Catalina crosses to the
 New World to rescue Lucia and face the fortress of Neo-Atlantis.

@@ -22,19 +22,19 @@ names: {}
 identities: []
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 Ali's story is driven by **Trade Fame**, but only its last part waits for a
 Fame threshold: the earlier parts move on as Ali repays his debts, earns
 gold, and spreads Ottoman control of ports
 ({% link page="progression/fame" %}Fame{% /link %}).
-
-## Story
 
 {% part section=0 %}
 Ali's friend Salim brings news: his father's ship has drifted into Istanbul
@@ -58,9 +58,7 @@ offers money. **Accept** gives 500 gold; **Refuse** gives a Cat instead.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=1 %}
-{% event image=1 /%}
-{% event image=3 /%}
+{% part section=1 events=[1, 3] %}
 
 Ali promised his backers ten times their money back. As he pays them, Pietro
 Conti asks him for a loan, and Radino tells him of Howell, head of the Marco
@@ -89,8 +87,7 @@ to spread the Empire's influence.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=2 %}
-{% event image=2 /%}
+{% part section=2 events=[2] %}
 
 Rich at last, Ali meets João Franco, a wounded Portuguese captain hiding
 from Catalina Erantzo, and offers to sail as his decoy. In return, João

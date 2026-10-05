@@ -4,12 +4,16 @@ import Base from "../../layouts/Base.astro";
 import SectionTabs from "../../components/SectionTabs.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
+import { partOf as partOfStory } from "../../lib/story-cast";
 import {
   portraitUrl,
   sailorPortraitUrl,
+  sailorSkills,
+  sailorStats,
   sailors,
   storyOf,
 } from "../../lib/data";
+import "../../components/SailorTable.css";
 
 export async function getStaticPaths() {
   const entries = await getCollection("mainCharacters");
@@ -25,11 +29,7 @@ const { Content } = await render(entry);
 
 const sailor = sailors[data.sailor]!;
 const story = storyOf(data.sailor);
-const partOf = (section: number) =>
-  Math.max(
-    0,
-    data.parts.findIndex((part) => part.section === section),
-  );
+const partOf = (section: number) => partOfStory(data, section);
 
 // A crew member whose true identity a later part reveals.
 const identityOf = (sailorId: number) =>
@@ -40,11 +40,15 @@ const nameAt = (kao: number) =>
   "Unknown";
 
 const crew = story.recruits.map((recruit) => {
-  const kao = sailors[recruit.sailor]!.portrait.kao;
+  const sailor = sailors[recruit.sailor]!;
+  const kao = sailor.portrait.kao;
   const identity = identityOf(recruit.sailor);
+  const skills = sailorSkills(sailor);
   return {
     name: recruit.name,
     kao,
+    stats: Object.values(sailorStats(sailor)),
+    skills: skills.length ? skills.join(", ") : "—",
     part: partOf(recruit.section),
     revealed: identity && {
       name: nameAt(identity.revealed.portrait),
@@ -54,34 +58,22 @@ const crew = story.recruits.map((recruit) => {
   };
 });
 
-// Portraits stand for characters; a revealed identity is not listed twice,
-// nor is the crew.
-const hiddenPortraits = new Set(
-  data.identities.map((identity) => identity.revealed.portrait),
-);
-const crewPortraits = new Set(crew.map((member) => member.kao));
-const characters = story.characters
-  .filter(
-    (character) =>
-      !hiddenPortraits.has(character.portrait) &&
-      !crewPortraits.has(character.portrait),
-  )
-  .map((character) => ({
-    name: data.names[character.portrait] ?? character.name ?? "Unknown",
-    kao: character.portrait,
-    part: partOf(character.firstSection),
-    mainCharacter:
-      character.kind === "sailor" &&
-      character.id !== undefined &&
-      character.id < 6,
-  }));
-
-// While spoilers are hidden, one card stands in for everyone who joins or
-// first appears after part 1.
+// While spoilers are hidden, one note stands in for everyone who joins after
+// part 1.
 const laterCrew = crew.filter((member) => member.part > 0).length;
-const laterCharacters = characters.filter(
-  (character) => character.part > 0,
-).length;
+// The crew's stats as on the vagabonds and fleet captains pages, with the
+// same abbreviated headings.
+const STAT_HEADINGS = [
+  ["Lead", "Leadership"],
+  ["Sea", "Seamanship"],
+  ["Know", "Knowledge"],
+  ["Intu", "Intuition"],
+  ["Cour", "Courage"],
+  ["Charm", "Charm"],
+  ["Sword", "Swordplay"],
+  ["Nav", "Navigation Level"],
+  ["Bat", "Battle Level"],
+];
 const later = (count: number, what: string) =>
   `${count} more ${count === 1 ? what : `${what}s`} later in the story`;
 
@@ -132,6 +124,9 @@ const SKILLS = [
       </p>
     </div>
     <div class="figures">
+      {/* The selection screen's description: who they are, in the game's
+          words, before the numbers. */}
+      <p class="description">{story.description}</p>
       {/* Each attribute with a bar out of 100, as on the sailor-info screen. */}
       <dl class="attributes">
         {attributes.map(([name, value]) => (
@@ -169,100 +164,109 @@ const SKILLS = [
     </div>
   </section>
 
-  {/* The game's own description opens the text. */}
-  <p>{story.description}</p>
-
-  <Content />
-
   <section aria-labelledby="crew">
     <h2 id="crew">Crew</h2>
-    <ul class="people spoiler-scope">
-      {crew.map((member) => (
-        <li class:list={{ spoiler: member.part > 0 }} data-part={member.part}>
-          {/* Someone revealed to be someone else shows as their cover
-              while spoilers are hidden, and as who they are once shown. */}
-          <div class:list={["person", { "spoiler-cover": member.revealed }]}>
-            {member.kao !== undefined && (
-              <img
-                class="pixel"
-                src={portraitUrl(member.kao)}
-                alt=""
-                width="64"
-                height="80"
-              />
-            )}
-            <span>{member.name}</span>
-          </div>
-          {member.revealed && (
-            <div class="person spoiler" data-part={member.revealed.part}>
-              <img
-                class="pixel"
-                src={portraitUrl(member.revealed.kao)}
-                alt=""
-                width="64"
-                height="80"
-              />
-              <span>
-                {member.revealed.name}{" "}
-                <span class="cover-name">joined as {member.name}</span>
-              </span>
-            </div>
-          )}
-        </li>
-      ))}
+    <div class="spoiler-scope">
+      {/* While spoilers are hidden, the table goes too if everyone in it
+          joins after part 1. */}
+      <div
+        class:list={[
+          "sailor-table",
+          { spoiler: crew.every((member) => member.part > 0) },
+        ]}
+      >
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="portrait-col">
+                  <span class="visually-hidden">Portrait</span>
+                </th>
+                <th scope="col" class="text">
+                  Name
+                </th>
+                {STAT_HEADINGS.map(([label, title]) => (
+                  <th scope="col" class="num" title={title}>
+                    {label}
+                  </th>
+                ))}
+                <th scope="col" class="text wrap muted">
+                  Skills
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {crew.map((member) => {
+                // Someone revealed to be someone else shows as their cover
+                // while spoilers are hidden, and as who they are once shown.
+                const people = member.revealed
+                  ? [
+                      { ...member, classes: "spoiler-cover" },
+                      {
+                        ...member.revealed,
+                        cover: member.name,
+                        classes: "spoiler",
+                        part: member.revealed.part,
+                      },
+                    ]
+                  : [{ ...member, classes: member.part > 0 ? "spoiler" : "" }];
+                return people.map((person) => (
+                  <tr
+                    class={person.classes || undefined}
+                    data-part={person.part}
+                  >
+                    <td class="portrait-col">
+                      {person.kao !== undefined && (
+                        <img
+                          class="pixel"
+                          src={portraitUrl(person.kao)}
+                          alt=""
+                          width="64"
+                          height="80"
+                        />
+                      )}
+                    </td>
+                    <th scope="row" class="text name">
+                      <span class="main">{person.name}</span>
+                      {"cover" in person && (
+                        <span class="sub">joined as {person.cover}</span>
+                      )}
+                    </th>
+                    {member.stats.map((value) => (
+                      <td class="num">{value}</td>
+                    ))}
+                    <td class="text wrap muted">{member.skills}</td>
+                  </tr>
+                ));
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
       {laterCrew > 0 && (
-        <SpoilerPlaceholder as="li" label="Show crew">
+        <SpoilerPlaceholder label="Show crew">
           {later(laterCrew, "crew member")}
         </SpoilerPlaceholder>
       )}
-    </ul>
+    </div>
   </section>
 
-  <section aria-labelledby="characters">
-    <h2 id="characters">Story characters</h2>
-    <ul class="people spoiler-scope">
-      {characters.map((character) => (
-        <li
-          class:list={{ spoiler: character.part > 0 }}
-          data-part={character.part}
-        >
-          <div class="person">
-            <img
-              class="pixel"
-              src={portraitUrl(character.kao)}
-              alt=""
-              width="64"
-              height="80"
-            />
-            <span>
-              {character.name}{" "}
-              {character.mainCharacter && (
-                <span class="tag">Main character</span>
-              )}
-            </span>
-          </div>
-        </li>
-      ))}
-      {laterCharacters > 0 && (
-        <SpoilerPlaceholder as="li" label="Show characters">
-          {later(laterCharacters, "character")}
-        </SpoilerPlaceholder>
-      )}
-    </ul>
-  </section>
+  <Content />
 </Base>
 
 <style>
-  /* Who on the left: the portrait, with nation and age under it. The game
-     figures on the right, each section in a form of its own: the attributes
-     as rows with bars, the levels as badges, the skills as tags. On narrow
-     screens the attributes, one to a row, stay beside the portrait and the
-     levels and skills go underneath. */
+  /* Who on the left: the portrait, with nation and age under it. On the
+     right the game's description, then its figures, each section in a form
+     of its own: the attributes as rows with bars, the levels as badges, the
+     skills as tags. On narrow screens the description spans the top, the
+     attributes, one to a row, stay beside the portrait, and the levels and
+     skills go underneath. */
   .glance {
     max-width: var(--prose-width);
     display: grid;
     grid-template-columns: 128px minmax(0, 1fr);
     grid-template-areas:
+      "description description"
       "who attributes"
       "levels levels"
       "skills skills";
@@ -285,6 +289,15 @@ const SKILLS = [
       grid-area: figures;
       display: block;
     }
+  }
+  /* The game's words rather than the guide's: a little larger, in
+     italics. */
+  .description {
+    grid-area: description;
+    margin: 0 0 14px;
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.5;
   }
   .portrait {
     display: block;
@@ -396,43 +409,5 @@ const SKILLS = [
     color: var(--accent);
     font-weight: 600;
     opacity: 1;
-  }
-  .people {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    gap: 12px;
-  }
-  .people > :global(li) {
-    padding: 8px 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .people :global(.spoiler-placeholder) {
-    align-content: center;
-    font-size: 0.875rem;
-  }
-  .people :global(.show-spoilers) {
-    margin-top: 6px;
-  }
-  .person {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-  .cover-name {
-    display: block;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-  .people img {
-    flex: none;
-    border-radius: 4px;
-  }
-  .people .tag {
-    display: table;
-    margin-top: 4px;
   }
 </style>

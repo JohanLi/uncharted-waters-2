@@ -12,7 +12,9 @@ start:
     Pub gives him 1,000 gold, and the Shipyard hands over the newly built
     Hermes II.
 parts:
-  - { section: 0, title: Leaving Lisbon }
+  - section: 0
+    title: Leaving Lisbon
+    cast: [Duke Leon, Duchess Christiana, Butler Marco, Carlotta, Lucia]
   - { section: 1, gate: "2,000 Adventure Fame", title: Alberto and Duke Franco }
   - { section: 2, gate: "8,000 Adventure Fame", title: "Catalina, Lucia, and Sapha" }
   - { section: 3, gate: "16,000 Adventure Fame", title: "Massawa and Poseidon's Staff" }
@@ -23,18 +25,18 @@ identities:
   - { cover: { sailor: 71 }, revealed: { portrait: 21 }, section: 1 }
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 João's story is driven by **Adventure Fame**: each new part begins once he
 reaches the next threshold
 ({% link page="progression/fame" %}Fame{% /link %}).
-
-## Story
 
 {% part section=0 %}
 João has dreamed of the sea all his life. His father finally lets him sail,
@@ -65,8 +67,7 @@ Optional: the **Item Shop** has a Rapier that Marco paid for in advance.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=1 %}
-{% event image=0 /%}
+{% part section=1 events=[0] %}
 
 News reaches João that Prince Alberto of Portugal has disappeared, and
 Domingo vanishes too. The search leads to a pirate, a duel, and an unexpected
@@ -109,8 +110,7 @@ find his sister, Sapha.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=3 %}
-{% event image=3 /%}
+{% part section=3 events=[3] %}
 
 A clue leads to Massawa, where Lord Taphali tells of Atlantean refugees and
 of Poseidon's Staff. With the Turkish navy closing in, João asks Pietro Conti
@@ -151,9 +151,7 @@ to see him off.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=5 %}
-{% event image=1 /%}
-{% event image=4 /%}
+{% part section=5 events=[1, 4] %}
 
 A letter from Enrico points to a man-made Atlantis on a great river in the
 New World. The trail leads to Lucia, to Marquis Martinez, and to the

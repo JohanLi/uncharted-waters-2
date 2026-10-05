@@ -21,18 +21,18 @@ names: {}
 identities: []
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 Ernst's story is driven by **Adventure Fame**: each new part begins once he
 reaches the next threshold
 ({% link page="progression/fame" %}Fame{% /link %}).
-
-## Story
 
 {% part section=0 %}
 Mercator dreams of a map of the entire world, but he is old and hates ships.
@@ -51,8 +51,7 @@ Ernst's father a debt and comes along to teach him the ropes.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=1 %}
-{% event image=0 /%}
+{% part section=1 events=[0] %}
 
 Mercator's maps are becoming popular, with Ernst listed beside him as a
 cartographer. Back in Amsterdam, a young girl named Paula begs to come
@@ -89,10 +88,7 @@ goes on, and Ernst asks Hans whether he has a dream of his own.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=4 %}
-{% event image=4 /%}
-{% event image=1 /%}
-{% event image=3 /%}
+{% part section=4 events=[4, 1, 3] %}
 
 Hans confesses his lifelong wish to see Zipangu, the golden country of
 Marco Polo, and the three sail east to find it. Zipangu is not what they

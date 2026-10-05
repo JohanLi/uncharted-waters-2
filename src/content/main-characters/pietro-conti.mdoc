@@ -20,23 +20,21 @@ names: {}
 identities: []
 ---
 
-<!-- The layout renders from data: At a glance under the title (portrait,
-     nation, age, attributes, levels, skills), then the game's description as the opening
-     paragraph, and after the body,
-     Crew (from the stories exporter) and Story characters (in order of first
-     appearance). Every part after the first is hidden behind a placeholder
-     until the reader shows it. -->
+<!-- The layout renders from data: At a glance under the title (the game's
+     description, portrait, nation, age, attributes, levels, skills), then
+     Crew (from the stories exporter). Beside each part go its event art
+     (`events`) and the people who first appear in it, in the story file's
+     order unless the part's `cast` names who comes first. Every part after
+     the first is hidden behind a placeholder until the reader shows it. -->
+
+## Story
 
 Pietro's story is driven by **Adventure Fame**: after a first treasure hunt
 that begins once he carries enough gold, each new part begins when he
 reaches the next threshold
 ({% link page="progression/fame" %}Fame{% /link %}).
 
-## Story
-
-{% part section=0 %}
-{% event image=0 /%}
-{% event image=2 /%}
+{% part section=0 events=[0, 2] %}
 
 Pietro can't set foot in Genoa without meeting a creditor. His old friend
 Camillo Stefano rescues him with a ship and good news: Duchess Christiana
@@ -57,8 +55,7 @@ return, she asks him to keep an eye on her son, João.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=1 %}
-{% event image=1 /%}
+{% part section=1 events=[1] %}
 
 Far from home, a stranger in a Pub sells Pietro a map to the Gold Medallion,
 a treasure said to come from El Dorado. When he digs it up, Pietro and
@@ -79,8 +76,7 @@ Camillo resolve to find the golden land itself.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=2 %}
-{% event image=4 /%}
+{% part section=2 events=[4] %}
 
 João Franco asks Pietro to find Poseidon's Staff and bring it to him in
 Massawa. A trail of legends leads from the Pubs of Arabia to a fortune
@@ -105,8 +101,7 @@ teller and her family, bound by an old oath to the Atlanteans.
 {% /walkthrough %}
 {% /part %}
 
-{% part section=3 %}
-{% event image=3 /%}
+{% part section=3 events=[3] %}
 
 Ali Vezas brings word from João of a golden country in the Far East, and
 Ernst von Bohr points Pietro across the world to South America. There, on a

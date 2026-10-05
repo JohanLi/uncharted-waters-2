@@ -6,19 +6,17 @@ import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
 export default defineMarkdocConfig({
   tags: {
     // One story part, the unit of spoilers: what happens, then a
-    // walkthrough tag with the steps.
+    // walkthrough tag with the steps. `events` picks the story's event art
+    // shown beside it, by image number.
     part: {
       render: component("./src/components/markdoc/Part.astro"),
-      attributes: { section: { type: Number, required: true } },
+      attributes: {
+        section: { type: Number, required: true },
+        events: { type: Array },
+      },
     },
     walkthrough: {
       render: component("./src/components/markdoc/Walkthrough.astro"),
-    },
-    // Event art from the current main character's story.
-    event: {
-      render: component("./src/components/markdoc/Event.astro"),
-      selfClosing: true,
-      attributes: { image: { type: Number, required: true } },
     },
     // An internal link by page path, e.g. page="progression/fame".
     link: {
