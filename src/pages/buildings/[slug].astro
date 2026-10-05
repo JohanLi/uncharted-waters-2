@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import {
   BUILDING_HOURS,
@@ -90,9 +89,7 @@ const foundIn = everyPort
 
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
-  <span class="kicker">Building</span>
   <h1>{data.title}</h1>
-  <SectionTabs />
 
   <div class="intro">
     {vendors.map((vendor, index) => (

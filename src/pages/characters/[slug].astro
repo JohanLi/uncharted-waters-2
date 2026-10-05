@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import { partOf as partOfStory } from "../../lib/story-cast";
@@ -104,9 +103,7 @@ const SKILLS = [
 <Base title={data.title} description={data.start.summary}>
   <Spoilers slot="head" />
 
-  <span class="kicker">Main character</span>
   <h1>{data.title}</h1>
-  <SectionTabs />
 
   {/* Draws on the game's selection and sailor-info screens. */}
   <section class="glance card" aria-label="At a glance">
@@ -417,6 +414,9 @@ const SKILLS = [
     border-color: transparent;
     background: var(--accent-soft);
     color: var(--accent);
+    font-weight: 600;
+    opacity: 1;
+  }
   /* The crew table's columns don't depend on which rows are showing. On
      narrow screens it keeps its width and scrolls. */
   .crew {
@@ -437,8 +437,5 @@ const SKILLS = [
   }
   .sailor-table + :global(.spoiler-placeholder) {
     margin-top: 12px;
-  }
-    font-weight: 600;
-    opacity: 1;
   }
 </style>

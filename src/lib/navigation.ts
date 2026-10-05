@@ -1,23 +1,28 @@
 import { getCollection } from "astro:content";
-import { byNationThenName, sailors } from "./data";
+import { EVERY_PORT_BUILDINGS, byNationThenName, sailors } from "./data";
 
 // The site's navigation: four groups of sections, each section with its
 // pages. The header's group menus list them all; a page's section pages are
-// the tabs under its title. URLs stay two levels deep (/buildings/market):
+// the header's second row, the section bar. URLs stay two levels deep (/buildings/market):
 // the groups exist only here.
 export interface NavPage {
   title: string;
   href: string;
 }
 export interface NavSection extends NavPage {
-  /** The first tab's label, for the section's own page; its title if unset. */
-  overview?: string;
   pages: NavPage[];
-  /** Whether a page shows its section's pages as tabs (not for 100 ports). */
+  /** The pages split into labelled lists side by side in the header menu,
+   * for a section too long for one. */
+  menuGroups?: { title: string; pages: NavPage[] }[];
+  /** Whether a page shows its section's pages in the section bar (not for
+   * 100 ports). */
   tabs: boolean;
 }
 export interface NavGroup {
   title: string;
+  /** A page for the whole group, listed first in its menu. Sections that
+   * share its page show their titles as plain labels, not links to it. */
+  overview?: NavPage;
   sections: NavSection[];
 }
 
@@ -48,6 +53,12 @@ export async function navigation(): Promise<NavGroup[]> {
         .map((page) => ({ title: page.data.title, href: `/${page.id}` })),
     };
   };
+  const buildingPage = (entry: (typeof buildings)[number]): NavPage => ({
+    title: entry.data.title,
+    href: `/buildings/${entry.id}`,
+  });
+  const inEveryPort = (entry: (typeof buildings)[number]) =>
+    EVERY_PORT_BUILDINGS.includes(entry.data.ids[0]!);
   const page = (title: string, href: string): NavSection => ({
     title,
     href,
@@ -58,11 +69,11 @@ export async function navigation(): Promise<NavGroup[]> {
   return [
     {
       title: "Characters",
+      overview: { title: "All characters", href: "/characters" },
       sections: [
         {
           title: "Main characters",
           href: "/characters",
-          overview: "Characters",
           tabs: true,
           pages: mains.map((entry) => ({
             title: entry.data.title,
@@ -72,7 +83,6 @@ export async function navigation(): Promise<NavGroup[]> {
         {
           title: "Everyone else",
           href: "/characters",
-          overview: "Characters",
           tabs: true,
           pages: [
             { title: "Vagabonds", href: "/characters/vagabonds" },
@@ -98,10 +108,20 @@ export async function navigation(): Promise<NavGroup[]> {
           title: "Buildings",
           href: "/buildings",
           tabs: true,
-          pages: buildings.map((entry) => ({
-            title: entry.data.title,
-            href: `/buildings/${entry.id}`,
-          })),
+          pages: buildings.map(buildingPage),
+          // Split as on the Buildings page.
+          menuGroups: [
+            {
+              title: "In every port",
+              pages: buildings.filter(inEveryPort).map(buildingPage),
+            },
+            {
+              title: "In some ports",
+              pages: buildings
+                .filter((entry) => !inEveryPort(entry))
+                .map(buildingPage),
+            },
+          ],
         },
         guide("nations"),
         guide("exploration"),
@@ -142,7 +162,7 @@ export const groupOf = (groups: NavGroup[], path: string) =>
     ),
   );
 
-/** The section whose tabs a page shows: the one listing it, or the one it
+/** The section whose pages a page's section bar shows: the one listing it, or the one it
  * heads; none for a section with no pages or too many. */
 export const sectionOf = (groups: NavGroup[], path: string) => {
   const sections = groups.flatMap((group) => group.sections);

@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
 import SailorGenerator from "../../components/SailorGenerator";
 import generatedNames from "../../data/generated-names.json";
 import { sailors } from "../../lib/data";
@@ -16,9 +15,7 @@ const count = (role: string) =>
   title="Generated sailors"
   description="Sailors whose faces and names the game builds from parts: what happens to them, what new ones are like, and a generator to roll your own."
 >
-  <span class="kicker">Characters</span>
   <h1>Generated sailors</h1>
-  <SectionTabs />
   <p>
     Most sailors are drawn by hand. Generated sailors aren't: the game builds
     each one's face from parts and picks the name from a list for their nation.

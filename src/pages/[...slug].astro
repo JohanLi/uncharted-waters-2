@@ -1,13 +1,12 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import SectionTabs from "../components/SectionTabs.astro";
 import Spoilers from "../components/Spoilers.astro";
 import { pageUrl } from "../lib/site";
 
 // Every guide page, at its path: "at-sea", "nations/friendship". A section
-// page ("nations") lists its pages after its own text; a page names its
-// section above the title.
+// page ("nations") lists its pages after its own text; the header's section
+// bar links a page to its section.
 export async function getStaticPaths() {
   const entries = await getCollection("guides");
   return entries.map((entry) => ({
@@ -20,10 +19,6 @@ const { entry, entries } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
-const parentId = entry.id.includes("/")
-  ? entry.id.slice(0, entry.id.lastIndexOf("/"))
-  : undefined;
-const parent = entries.find((other) => other.id === parentId);
 const children = entries
   .filter(
     (other) =>
@@ -38,15 +33,7 @@ const children = entries
 
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
-  {parent ? (
-    <a class="kicker" href={pageUrl(parent.id)}>
-      {parent.data.title}
-    </a>
-  ) : (
-    <span class="kicker">Guide</span>
-  )}
   <h1>{data.title}</h1>
-  <SectionTabs />
 
   <Content />
 
@@ -66,9 +53,6 @@ const children = entries
 </Base>
 
 <style>
-  a.kicker {
-    text-decoration: none;
-  }
   .children {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

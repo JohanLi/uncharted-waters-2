@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { SITE_NAME, SITE_SUBTITLE } from "../lib/site";
-import { groupOf, navigation } from "../lib/navigation";
+import { groupOf, navigation, sectionOf } from "../lib/navigation";
 
 interface Props {
   title?: string;
@@ -18,14 +18,35 @@ const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
 // The header's group menus; the current page's group is marked.
 const groups = await navigation();
 const currentGroup = groupOf(groups, path);
-// In a menu, sections with pages get a column each; the others (Ports,
-// Ships, Trade, ...) share the first column as plain links.
+// In a menu, sections without pages (Ports, Ships, Trade, ...) share the
+// first column as plain links. Sections with pages follow, short ones
+// stacked in one column up to six pages; a section split into labelled
+// lists (Buildings) takes a column of its own.
+const COLUMN_PAGES = 6;
 const columns = (group: (typeof groups)[number]) => {
   const single = group.sections.filter((section) => !section.pages.length);
-  const listed = group.sections.filter((section) => section.pages.length);
-  return [...(single.length ? [single] : []), ...listed.map((s) => [s])];
+  const listed: (typeof group.sections)[] = [];
+  let count = Infinity;
+  for (const section of group.sections) {
+    if (!section.pages.length) continue;
+    const size = section.menuGroups ? Infinity : section.pages.length;
+    if (count + size > COLUMN_PAGES) {
+      listed.push([section]);
+      count = size;
+    } else {
+      listed.at(-1)!.push(section);
+      count += size;
+    }
+  }
+  return [...(single.length ? [single] : []), ...listed];
 };
 const isSearch = path === "/search";
+// The section bar: the current section's own page, then its pages, the
+// current one marked. None outside a section with pages to list.
+const section = sectionOf(groups, path || "/");
+const sectionPages = section
+  ? [{ title: "Overview", href: section.href }, ...section.pages]
+  : [];
 ---
 
 <!doctype html>
@@ -59,26 +80,54 @@ const isSearch = path === "/search";
                 {group.title}
               </summary>
               <div class="menu">
-                {columns(group).map((column) => (
-                  <div class="menu-column">
-                    {column.map((section) => (
-                      <div class="menu-section">
-                        <a class="menu-head" href={section.href}>
-                          {section.title}
-                        </a>
-                        {section.pages.length > 0 && (
-                          <ul>
-                            {section.pages.map((page) => (
-                              <li>
-                                <a href={page.href}>{page.title}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ))}
+                {group.overview && (
+                  <a class="menu-overview" href={group.overview.href}>
+                    {group.overview.title}
+                  </a>
+                )}
+                <div class="menu-columns">
+                  {columns(group).map((column) => (
+                    <div class="menu-column">
+                      {column.map((section) => (
+                        <div class="menu-section">
+                          {section.href === group.overview?.href ? (
+                            <span class="menu-label">{section.title}</span>
+                          ) : (
+                            <a class="menu-head" href={section.href}>
+                              {section.title}
+                            </a>
+                          )}
+                          {section.menuGroups ? (
+                            <div class="menu-groups">
+                              {section.menuGroups.map((list) => (
+                                <div>
+                                  <span class="menu-label">{list.title}</span>
+                                  <ul>
+                                    {list.pages.map((page) => (
+                                      <li>
+                                        <a href={page.href}>{page.title}</a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            section.pages.length > 0 && (
+                              <ul>
+                                {section.pages.map((page) => (
+                                  <li>
+                                    <a href={page.href}>{page.title}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </details>
           ))}
@@ -95,6 +144,20 @@ const isSearch = path === "/search";
           </form>
         )}
       </div>
+      {section && (
+        <nav class="section-bar" aria-label={`${section.title} pages`}>
+          <div class="section-pages">
+            {sectionPages.map((page) => (
+              <a
+                href={page.href}
+                aria-current={page.href === path ? "page" : undefined}
+              >
+                {page.title}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
     <main data-pagefind-body>
       <slot />
@@ -125,6 +188,17 @@ const isSearch = path === "/search";
               menu.querySelector("summary")?.focus();
             }
       });
+
+      // On a narrow screen the section bar scrolls; bring the current page
+      // into view.
+      const bar = document.querySelector<HTMLElement>(".section-pages");
+      const current = bar?.querySelector<HTMLElement>("[aria-current]");
+      if (
+        bar &&
+        current &&
+        current.offsetLeft + current.offsetWidth > bar.clientWidth
+      )
+        bar.scrollLeft = current.offsetLeft - 16;
 
       // ⌘K / Ctrl+K focuses the search field.
       document.addEventListener("keydown", (event) => {
@@ -195,19 +269,52 @@ const isSearch = path === "/search";
   .group summary:hover {
     color: var(--accent);
   }
-  .group summary.active,
+  /* The current group is marked by colour alone, so the section bar's
+     underline is the one strong mark of where you are; an open menu gets a
+     background. */
+  .group summary.active {
+    color: var(--accent);
+  }
   .group[open] summary {
     background: var(--accent-soft);
     color: var(--accent);
+  }
+  /* The header's second row: the section's pages, the current one
+     underlined. On narrow screens it scrolls sideways rather than wrap. */
+  .section-bar {
+    border-top: 1px solid var(--line);
+  }
+  .section-pages {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 0.875rem;
+  }
+  .section-pages a {
+    flex: none;
+    padding: 9px 0 7px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .section-pages a:hover {
+    color: var(--text);
+  }
+  .section-pages a[aria-current="page"] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
   }
   .menu {
     position: absolute;
     z-index: 20;
     top: calc(100% + 6px);
     left: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
     width: max-content;
     max-width: min(46rem, calc(100vw - 32px));
     padding: 14px 18px;
@@ -215,6 +322,11 @@ const isSearch = path === "/search";
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+  }
+  .menu-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
   }
   .menu-column {
     display: grid;
@@ -226,6 +338,30 @@ const isSearch = path === "/search";
     display: block;
     margin-bottom: 4px;
     font-weight: 700;
+  }
+  /* A long section's lists side by side, each under its label. */
+  .menu-groups {
+    display: flex;
+    gap: 28px;
+  }
+  .menu-groups .menu-label {
+    margin-top: 4px;
+  }
+  /* The group's own page, on a row of its own above the columns. */
+  .menu-overview {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  /* A section without a page of its own: a small heading, not a link. */
+  .menu-label {
+    display: block;
+    margin: 2px 0 6px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .menu ul {
     margin: 0;
