@@ -59,6 +59,8 @@ const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => ({
   at: latLong(port.position.x, port.position.y),
   mapHref: onMap(port.name),
 }));
+// Lisbon's town beside the intro, as an example of a port's town.
+const lisbon = ports[0]!;
 const supplyTown = ports[REGULAR_PORTS]!;
 const harbor = supplyTown.buildings!["3"]!;
 // The Harbor's label just below its door, which spans x + 1 to x + 2.
@@ -74,6 +76,22 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 >
   <div class="intro">
     <h1>Ports</h1>
+    <figure class="town-figure">
+      <div class="town-map">
+        <a href={pageUrl(`ports/${slug(lisbon.name)}`, "town")}>
+          <img
+            src={townMapUrl(lisbon, 0)}
+            alt="Map of Lisbon: the town around its harbor, with its buildings."
+            width="1536"
+            height="1536"
+          />
+        </a>
+      </div>
+      <figcaption>
+        Lisbon. Every port has a town of its own, shown on its page with each
+        building marked.
+      </figcaption>
+    </figure>
     <p>
       Every port as a new game starts, by region, in the order the game lists
       them. Click a port's position to see it on the
@@ -108,7 +126,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   <section class="supply" aria-labelledby="supply-ports">
     <h2 id="supply-ports">Supply ports</h2>
     {/* The shared town floats right; the text and the table run beside it. */}
-    <figure class="supply-town">
+    <figure class="town-figure">
       <div class="town-map">
         <a href={townMapUrl(supplyTown, REGULAR_PORTS)}>
           <img
@@ -168,11 +186,13 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 </Base>
 
 <style>
+  /* The text keeps to the reading width; Lisbon's town floats beside it. */
   .intro {
-    max-width: var(--prose-width);
+    display: flow-root;
     margin-bottom: 1.5rem;
   }
   .intro ul {
+    max-width: var(--prose-width);
     padding-left: 1.2rem;
   }
   .supply {
@@ -186,11 +206,11 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   .supply {
     display: flow-root;
   }
-  .supply-town {
+  .town-figure {
     margin: 0 0 1rem;
   }
   @media (min-width: 52rem) {
-    .supply-town {
+    .town-figure {
       float: right;
       width: min(26rem, 45%);
       margin: 0.25rem 0 1rem 32px;
