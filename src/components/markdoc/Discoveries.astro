@@ -2,6 +2,7 @@
 import discoveriesJson from "../../data/discoveries.json";
 import { discoveryImageUrl, slug } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
+import "../SailorTable.css";
 
 // The catalogue of all 98 possible discoveries, in the game's own order
 // (the order the collectors' Rumor works through). Only 50 exist in any one
@@ -21,6 +22,12 @@ interface Discovery {
 const discoveries = discoveriesJson as Discovery[];
 
 const number = (n: number) => n.toLocaleString("en");
+// The columns that sort: highest first, lowest first, then the game's order.
+const SORTS = [
+  ["difficulty", "Difficulty"],
+  ["fame", "Adventure Fame"],
+  ["gold", "Gold"],
+] as const;
 // "51N" → "51°N"
 const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
 // The discovery's village on the world map page, ringed there.
@@ -28,78 +35,143 @@ const onMap = (discovery: Discovery) =>
   `${pageUrl("world-map")}?village=${slug(discovery.name)}`;
 ---
 
-<div class="scroll">
-  <table class="discoveries">
-    <thead>
-      <tr>
-        <th scope="col">Discovery</th>
-        <th scope="col">Type</th>
-        <th scope="col">Where</th>
-        <th scope="col" class="num">
-          Difficulty
-        </th>
-        <th scope="col" class="num">
-          Adventure Fame
-        </th>
-        <th scope="col" class="num">
-          Gold
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {discoveries.map((discovery) => (
+{/* In the sailor tables' style (SailorTable.css). */}
+<div class="sailor-table discoveries">
+  <div class="scroll">
+    <table>
+      <thead>
         <tr>
-          <th scope="row">
-            <span class="with-picture">
-              <img
-                class="pixel"
-                src={discoveryImageUrl(discovery)}
-                alt=""
-                width="48"
-                height="48"
-                loading="lazy"
-              />
-              <span>
-                <span class="name">
-                  {discovery.name}
-                  {discovery.starred && (
-                    <span class="star" title="Star-ranked">
-                      ★
-                    </span>
-                  )}
-                </span>
-                <span class="description">{discovery.description}</span>
-              </span>
-            </span>
+          <th scope="col" class="text">
+            Discovery
           </th>
-          <td>{discovery.type}</td>
-          <td class="where">
-            <a href={onMap(discovery)}>
-              {degrees(discovery.latitude)} {degrees(discovery.longitude)}
-            </a>
-          </td>
-          <td class="num">{discovery.difficulty}</td>
-          <td class="num">{number(discovery.adventureFame)}</td>
-          <td class="num">{number(discovery.gold)}</td>
+          <th scope="col" class="text">
+            Type
+          </th>
+          <th scope="col" class="text">
+            Where
+          </th>
+          {SORTS.map(([key, label]) => (
+            <th scope="col" class="num" aria-sort="none" data-sort={key}>
+              {/* As in the sailor tables: a faint ↕ at rest, ▼ or ▲ when
+                  sorted by it. */}
+              <button type="button">
+                {label}
+                <span class="arrow" aria-hidden="true">
+                  ↕
+                </span>
+              </button>
+            </th>
+          ))}
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {discoveries.map((discovery) => (
+          <tr
+            data-difficulty={discovery.difficulty}
+            data-fame={discovery.adventureFame}
+            data-gold={discovery.gold}
+          >
+            <th scope="row" class="text discovery">
+              <span class="with-picture">
+                <img
+                  class="pixel"
+                  src={discoveryImageUrl(discovery)}
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+                <span>
+                  <span class="name">
+                    {discovery.name}
+                    {discovery.starred && (
+                      <span class="star" title="Star-ranked">
+                        ★
+                      </span>
+                    )}
+                  </span>
+                  <span class="description">{discovery.description}</span>
+                </span>
+              </span>
+            </th>
+            <td class="text">
+              {discovery.type}
+              {/* Found and sold like the rest, but only after it attacks. */}
+              {discovery.type === "Monster" && (
+                <span class="sub">Attacks first</span>
+              )}
+            </td>
+            <td class="text">
+              <a class="where" href={onMap(discovery)}>
+                {degrees(discovery.latitude)} {degrees(discovery.longitude)}
+              </a>
+            </td>
+            <td class="num">{discovery.difficulty}</td>
+            <td class="num">{number(discovery.adventureFame)}</td>
+            <td class="num">{number(discovery.gold)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 </div>
 
-<style>
-  .scroll {
-    overflow-x: auto;
+<script>
+  // Sorting, as in the sailor tables: each click on a heading cycles highest
+  // first, lowest first, then the game's own order.
+  for (const table of document.querySelectorAll<HTMLTableElement>(
+    ".discoveries table",
+  )) {
+    const body = table.tBodies[0]!;
+    const original = [...body.rows];
+    const headers = [
+      ...table.querySelectorAll<HTMLTableCellElement>("th[data-sort]"),
+    ];
+    for (const header of headers)
+      header.querySelector("button")!.addEventListener("click", () => {
+        const key = header.dataset.sort!;
+        const current = header.getAttribute("aria-sort");
+        const next =
+          current === "descending"
+            ? "ascending"
+            : current === "ascending"
+              ? "none"
+              : "descending";
+        for (const other of headers) {
+          other.setAttribute("aria-sort", "none");
+          const arrow = other.querySelector(".arrow")!;
+          arrow.textContent = "↕";
+          arrow.classList.remove("active");
+        }
+        header.setAttribute("aria-sort", next);
+        const arrow = header.querySelector(".arrow")!;
+        if (next !== "none") {
+          arrow.textContent = next === "descending" ? "▼" : "▲";
+          arrow.classList.add("active");
+        }
+        const rows =
+          next === "none"
+            ? original
+            : [...original].sort((a, b) => {
+                const order = Number(a.dataset[key]) - Number(b.dataset[key]);
+                return next === "descending" ? -order : order;
+              });
+        body.append(...rows);
+      });
   }
+</script>
+
+<style>
   .discoveries {
     margin: 0.75rem 0 1rem;
   }
-  .discoveries th[scope="row"] {
-    font-weight: 400;
+  /* The discovery's picture beside its name and a description that wraps. */
+  .discovery {
     min-width: 19rem;
     max-width: 32rem;
+    font-weight: 400;
+    white-space: normal;
   }
-  /* The discovery's picture beside its name and description. */
   .with-picture {
     display: flex;
     gap: 12px;
@@ -123,16 +195,13 @@ const onMap = (discovery: Discovery) =>
     color: var(--muted);
     font-size: 0.8125rem;
   }
+  /* A position, linking to the village on the world map. */
   .where {
+    color: var(--muted);
+    font: 0.8rem var(--font-data);
     white-space: nowrap;
   }
-  .num {
-    text-align: right;
-    font-family: var(--font-data);
-    font-variant-numeric: tabular-nums;
-  }
-  td,
-  th {
-    vertical-align: top;
+  .where:hover {
+    color: var(--accent);
   }
 </style>
