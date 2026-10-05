@@ -1,8 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PortTable, { type PortRow } from "../../components/PortTable";
-import WorldMap from "../../components/WorldMap";
-import { dayPalette, mapPorts } from "../../lib/world-map";
+import { latLong } from "../../components/WorldMap";
 import {
   NATIONS,
   REGIONS,
@@ -13,6 +12,7 @@ import {
   ports,
   regionOf,
   slug,
+  townMapUrl,
 } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
 
@@ -28,9 +28,14 @@ const OPTIONAL = [
   "House of Fortune",
 ];
 
+// A port's place on the world map page, centred and ringed there.
+const onMap = (name: string) => `${pageUrl("world-map")}?port=${slug(name)}`;
+
 const rows: PortRow[] = ports.slice(0, REGULAR_PORTS).map((port, id) => ({
   name: port.name,
   href: pageUrl(`ports/${slug(port.name)}`),
+  where: latLong(port.position.x, port.position.y),
+  mapHref: onMap(port.name),
   region: regionOf(id)!,
   ally: allyOf(port) ?? "None",
   economy: port.economy!,
@@ -47,7 +52,18 @@ const groups = regions.map((region) => ({
   title: region,
   rows: rows.filter((row) => row.region === region),
 }));
-const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => port.name);
+// The supply ports, in the game's order, each with where it is. They all
+// share one town, whose only building is the Harbor.
+const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => ({
+  name: port.name,
+  at: latLong(port.position.x, port.position.y),
+  mapHref: onMap(port.name),
+}));
+const supplyTown = ports[REGULAR_PORTS]!;
+const harbor = supplyTown.buildings!["3"]!;
+// The Harbor's label just below its door, which spans x + 1 to x + 2.
+const TOWN_TILES = 96;
+const harborStyle = `left: ${((harbor.x + 1.5) / TOWN_TILES) * 100}%; top: ${((harbor.y + 2) / TOWN_TILES) * 100}%`;
 
 const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 ---
@@ -60,7 +76,8 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     <h1>Ports</h1>
     <p>
       Every port as a new game starts, by region, in the order the game lists
-      them.
+      them. Click a port's position to see it on the
+      <a href={pageUrl("world-map")}>World map</a>.
     </p>
     <ul>
       <li>
@@ -80,10 +97,6 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     </ul>
   </div>
 
-  <div class="map">
-    <WorldMap client:only="preact" ports={mapPorts} palette={dayPalette} />
-  </div>
-
   <PortTable
     client:load
     groups={groups}
@@ -92,17 +105,80 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     buildings={OPTIONAL}
   />
 
-  <section class="supply">
+  <section class="supply" aria-labelledby="supply-ports">
     <h2 id="supply-ports">Supply ports</h2>
-    <p>
-      The {supplyPorts.length} supply ports have only a Harbor, for water and
-      food: no Market, no nation, and no investment.
+    <p class="lead">
+      {supplyPorts.length} ports with nothing but a Harbor, to take on water and
+      food. They have no Market, no nation, and no investment.
     </p>
-    <ul>
-      {supplyPorts.map((name) => (
-        <li>{name}</li>
-      ))}
-    </ul>
+    <div class="supply-body">
+      <figure class="supply-town">
+        <div class="town-map">
+          <a href={townMapUrl(supplyTown, REGULAR_PORTS)}>
+            <img
+              src={townMapUrl(supplyTown, REGULAR_PORTS)}
+              alt="Map of a supply port: a beach with palm trees and four huts, of which only the Harbor can be entered."
+              width="1536"
+              height="1536"
+              loading="lazy"
+            />
+          </a>
+          <span class="entrance" style={harborStyle} aria-hidden="true">
+            Harbor
+          </span>
+        </div>
+        <figcaption>
+          Every supply port is this same town; only the name changes.
+        </figcaption>
+      </figure>
+      <div class="supply-text">
+        <h3>
+          At the{" "}
+          <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>
+        </h3>
+        <dl class="commands">
+          <div>
+            <dt>Sail</dt>
+            <dd>Leave port, as from any Harbor.</dd>
+          </div>
+          <div>
+            <dt>Supply</dt>
+            <dd>
+              Water is free; food, lumber, and shot cost what the last regular
+              port you visited charged.
+            </dd>
+          </div>
+          <div>
+            <dt>Rename Port</dt>
+            <dd>
+              Give the port a name of your own, up to eight letters, not used by
+              any other port.
+            </dd>
+          </div>
+        </dl>
+        <h3>Where they are</h3>
+        <table class="supply-table">
+          <thead>
+            <tr>
+              <th scope="col">Supply port</th>
+              <th scope="col">Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            {supplyPorts.map((port) => (
+              <tr>
+                <th scope="row">{port.name}</th>
+                <td>
+                  <a class="where" href={port.mapHref}>
+                    {port.at}
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 </Base>
 
@@ -114,17 +190,93 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   .intro ul {
     padding-left: 1.2rem;
   }
-  .map {
-    margin-bottom: 2rem;
-  }
   .supply {
-    max-width: var(--prose-width);
     margin-top: 2.5rem;
   }
-  .supply ul {
-    columns: 10rem;
-    padding: 0;
-    list-style: none;
+  .lead {
+    max-width: var(--prose-width);
+  }
+  /* The town on the left, what you can do and where the ports are on the
+     right; one above the other on narrow screens. */
+  .supply-body {
+    display: grid;
+    gap: 24px 32px;
+    margin-top: 1rem;
+  }
+  @media (min-width: 52rem) {
+    .supply-body {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .supply-town {
+    margin: 0;
+  }
+  .town-map {
+    position: relative;
+  }
+  /* Smoothed, as on the port pages: at this size the dithered tiles would
+     shimmer. The full-size picture is a click away. */
+  .town-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .entrance {
+    position: absolute;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .supply-text h3 {
+    margin: 0 0 0.5rem;
+  }
+  .supply-text h3 + * {
+    margin-top: 0;
+  }
+  .supply-text h3:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+  .commands {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  .commands div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 12px;
+  }
+  .commands dt {
+    font-weight: 600;
+  }
+  .commands dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .supply-table th[scope="row"] {
+    font-weight: 400;
+  }
+  .where {
+    color: var(--muted);
+    font: 0.8rem var(--font-data);
+    white-space: nowrap;
+  }
+  .where:hover {
+    color: var(--accent);
   }
   .intro li + li {
     margin-top: 4px;

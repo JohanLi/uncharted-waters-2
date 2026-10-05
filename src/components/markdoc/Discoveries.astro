@@ -1,6 +1,7 @@
 ---
 import discoveriesJson from "../../data/discoveries.json";
-import { discoveryImageUrl } from "../../lib/data";
+import { discoveryImageUrl, slug } from "../../lib/data";
+import { pageUrl } from "../../lib/site";
 
 // The catalogue of all 98 possible discoveries, in the game's own order
 // (the order the collectors' Rumor works through). Only 50 exist in any one
@@ -22,6 +23,9 @@ const discoveries = discoveriesJson as Discovery[];
 const number = (n: number) => n.toLocaleString("en");
 // "51N" → "51°N"
 const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
+// The discovery's village on the world map page, ringed there.
+const onMap = (discovery: Discovery) =>
+  `${pageUrl("world-map")}?village=${slug(discovery.name)}`;
 ---
 
 <div class="scroll">
@@ -70,7 +74,9 @@ const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
           </th>
           <td>{discovery.type}</td>
           <td class="where">
-            {degrees(discovery.latitude)} {degrees(discovery.longitude)}
+            <a href={onMap(discovery)}>
+              {degrees(discovery.latitude)} {degrees(discovery.longitude)}
+            </a>
           </td>
           <td class="num">{discovery.difficulty}</td>
           <td class="num">{number(discovery.adventureFame)}</td>

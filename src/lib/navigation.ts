@@ -103,6 +103,7 @@ export async function navigation(): Promise<NavGroup[]> {
     {
       title: "World",
       sections: [
+        page("World map", "/world-map"),
         page("Ports", "/ports"),
         {
           title: "Buildings",

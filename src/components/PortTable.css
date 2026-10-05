@@ -22,3 +22,13 @@
 .port-table .chip {
   white-space: nowrap;
 }
+
+/* A port's position, linking to it on the world map. */
+.port-table a.where {
+  color: var(--muted);
+  font: 0.8rem var(--font-data);
+  white-space: nowrap;
+}
+.port-table a.where:hover {
+  color: var(--accent);
+}

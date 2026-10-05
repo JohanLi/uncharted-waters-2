@@ -3,7 +3,7 @@ import "./SailorTable.css";
 import "./PortTable.css";
 
 // Every regular port in one table, in a section per region and in the game's own
-// port order within each: name, allied nation, Economy and Industry
+// port order within each: name, where it is (a link to the world map), allied nation, Economy and Industry
 // (the two that sort, within each section),
 // the Market's specialty, and the buildings not every port has. Filters for
 // region, nation, and building. Rendered on the server too, so the full
@@ -12,6 +12,9 @@ import "./PortTable.css";
 export interface PortRow {
   name: string;
   href: string;
+  /** Latitude and longitude, and the world map centred on the port. */
+  where: string;
+  mapHref: string;
   region: string;
   /** The port's ally, or "None". */
   ally: string;
@@ -131,6 +134,9 @@ export default function PortTable({
                 Port
               </th>
               <th scope="col" class="text">
+                Where
+              </th>
+              <th scope="col" class="text">
                 Ally
               </th>
               {header("economy", "Economy")}
@@ -149,7 +155,7 @@ export default function PortTable({
             return (
               <tbody>
                 <tr class="group">
-                  <th scope="rowgroup" colSpan={6}>
+                  <th scope="rowgroup" colSpan={7}>
                     {group.title}
                   </th>
                 </tr>
@@ -160,6 +166,11 @@ export default function PortTable({
                         <a href={row.href}>{row.name}</a>
                       </span>
                     </th>
+                    <td class="text">
+                      <a class="where" href={row.mapHref}>
+                        {row.where}
+                      </a>
+                    </td>
                     <td class="text">{row.ally}</td>
                     <td class="num">{row.economy}</td>
                     <td class="num">{row.industry}</td>
@@ -179,7 +190,7 @@ export default function PortTable({
           {count === 0 && (
             <tbody>
               <tr>
-                <td class="empty" colSpan={6}>
+                <td class="empty" colSpan={7}>
                   None match these filters.
                 </td>
               </tr>

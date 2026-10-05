@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import WorldMapExplorer from "../components/WorldMapExplorer";
+import {
+  dayPalette,
+  mapPorts,
+  mapVillages,
+  startChart,
+} from "../lib/world-map";
+import { pageUrl } from "../lib/site";
+
+// The game's world map on a page of its own, with switches for what it
+// shows. Port tables and the discoveries link here with ?port= or ?at=.
+---
+
+<Base
+  title="World map"
+  description="The game's world map, drawn from its own tiles, with every port and supply port."
+>
+  <h1>World map</h1>
+  <p class="intro">
+    The game's own map, drawn from its tiles. Drag to move, scroll or pinch to
+    zoom; click a port for its page, or see them all on
+    <a href={pageUrl("ports")}>Ports</a>.
+  </p>
+  <p class="intro">
+    A new game's Chart (in the Info menu) shows only a block of Europe and the
+    Mediterranean, and only the 19 ports you know of. Sailing charts the area
+    around your fleet, and you learn of a port by sighting it at sea or entering
+    it. The switches show the map as a new game starts. Each
+    <a href={pageUrl("exploration/discoveries")}>village</a> is named for the
+    discovery it holds; only 50 of the 98 are in any one game.
+  </p>
+  <WorldMapExplorer
+    client:only="preact"
+    ports={mapPorts}
+    palette={dayPalette}
+    chart={startChart}
+    villages={mapVillages}
+  />
+</Base>
+
+<style>
+  .intro {
+    max-width: var(--prose-width);
+  }
+  /* Taller than elsewhere: the map is the page. */
+  :global(.world-map-explorer .world-map:not(.covering)) {
+    height: clamp(360px, 75vh, 900px);
+  }
+  :global(.world-map-switches) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    font-size: 0.9rem;
+  }
+  :global(.world-map-switches label.off) {
+    color: var(--muted);
+    cursor: default;
+  }
+  :global(.world-map-switches label) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+</style>

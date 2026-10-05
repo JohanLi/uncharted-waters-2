@@ -17,6 +17,18 @@ export interface MapPort {
   y: number;
   /** A regular port's page; supply ports have none. */
   href?: string;
+  /** Whether a new game's Chart shows the port. */
+  knownAtStart?: boolean;
+  /** A village rather than a port, named for its discovery. */
+  village?: boolean;
+}
+
+/** An area of the map, in tiles. */
+export interface MapArea {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 const COLUMNS = 2160;
@@ -31,8 +43,13 @@ const MAX_SCALE = 32;
 const CACHE_PIXELS = 24_000_000;
 /** A focused port's zoom: its region in view, its icon just visible. */
 const FOCUS_SCALE = 3;
+/** A place a link points to: close enough to see it clearly. */
+const ADDRESS_SCALE = 8;
 /** Chunks rendered per frame, so panning stays smooth while they fill in. */
 const CHUNKS_PER_FRAME = 6;
+
+/** Plain desert, which spreads into the land beside it. */
+const DESERT = 0x59;
 
 const mod = (value: number, by: number) => ((value % by) + by) % by;
 
@@ -48,6 +65,98 @@ export function latLong(column: number, row: number): string {
   const latitude = Math.trunc((Math.abs(fromEquator) * 8) / 57);
   return `${latitude}°${fromEquator >= 0 ? "N" : "S"} ${Math.trunc(longitude / 6)}°${west ? "W" : "E"}`;
 }
+
+/** The middle of the tiles at a latitude and longitude as the game writes
+ * them ("51N", "3W"): latLong turned around. */
+export function tileAt(latitude: string, longitude: string) {
+  const lat = /^(\d+)°?([NS])$/.exec(latitude);
+  const long = /^(\d+)°?([EW])$/.exec(longitude);
+  if (!lat || !long) return undefined;
+  const fromEquator = ((Number(lat[1]) + 0.5) * 57) / 8;
+  const y = 640 + (lat[2] === "N" ? -fromEquator : fromEquator);
+  const east = Number(long[1]) * 6 + 3;
+  const x = mod((long[2] === "E" ? east : COLUMNS - east) - 1261, COLUMNS);
+  return { x, y };
+}
+
+/** A name as it appears in a page's address: "São Jorge" → "sao-jorge". */
+const slugOf = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** What the map starts on and rings: a port, or a place by its position. */
+interface Target {
+  name: string;
+  /** The middle of what's ringed, in tiles. */
+  x: number;
+  y: number;
+  /** How close to start, in screen pixels per tile. */
+  scale: number;
+}
+
+/** The target an address asks for: ?port=lisbon, ?village=stonehenge (by
+ * its discovery), or ?at=51N,3W. */
+function targetFromAddress(
+  ports: MapPort[],
+  villages: MapPort[],
+): Target | undefined {
+  const params = new URLSearchParams(window.location.search);
+  for (const [key, list] of [
+    ["port", ports],
+    ["village", villages],
+  ] as const) {
+    const wanted = params.get(key);
+    const place = wanted && list.find((other) => slugOf(other.name) === wanted);
+    if (place)
+      return {
+        name: place.name,
+        x: place.x + 1,
+        y: place.y + 1,
+        scale: ADDRESS_SCALE,
+      };
+  }
+  const at = params.get("at")?.split(",");
+  if (at?.length === 2) {
+    const tile = tileAt(at[0]!, at[1]!);
+    if (tile)
+      return {
+        name: latLongLabel(at[0]!, at[1]!),
+        x: tile.x,
+        y: tile.y,
+        scale: ADDRESS_SCALE,
+      };
+  }
+  return undefined;
+}
+const latLongLabel = (latitude: string, longitude: string) =>
+  `${latitude.replace(/°?([NS])$/, "°$1")} ${longitude.replace(/°?([EW])$/, "°$1")}`;
+
+/** Whether the page's address asks for a village, so villages show. */
+export const addressWantsVillage = () =>
+  new URLSearchParams(window.location.search).has("village");
+
+/** What the map shows; the world map page has switches for these. */
+export interface MapOptions {
+  /** The 30 supply ports. */
+  supplyPorts: boolean;
+  /** Ports a new game's Chart doesn't show yet. */
+  unknownPorts: boolean;
+  /** Only the area a new game's Chart shows, the rest greyed out. */
+  startChart: boolean;
+  /** The 98 villages, where discoveries are found. */
+  villages: boolean;
+}
+
+const ALL: MapOptions = {
+  supplyPorts: true,
+  unknownPorts: true,
+  startChart: false,
+  villages: false,
+};
 
 async function fetchBytes(url: string): Promise<Uint8Array> {
   const response = await fetch(url);
@@ -73,6 +182,10 @@ export default function WorldMap({
   palette,
   focus,
   compact = false,
+  fromAddress = false,
+  options = ALL,
+  chart = [],
+  villages = [],
 }: {
   ports: MapPort[];
   /** The 16 colours, as [red, green, blue]. */
@@ -81,6 +194,13 @@ export default function WorldMap({
   focus?: MapPort;
   /** A smaller map, as a locator on a page. */
   compact?: boolean;
+  /** Start on the port or place the page's address names, if any. */
+  fromAddress?: boolean;
+  options?: MapOptions;
+  /** The area a new game's Chart shows, for options.startChart. */
+  chart?: MapArea[];
+  /** The villages, for options.villages. */
+  villages?: MapPort[];
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
@@ -125,7 +245,29 @@ export default function WorldMap({
   const controls = useRef<{
     zoomBy: (factor: number) => void;
     reset: () => void;
+    redraw: () => void;
   } | null>(null);
+  // Read once: the map is client-only, so the address is there.
+  const [target] = useState<Target | undefined>(() =>
+    focus
+      ? { name: focus.name, x: focus.x + 1, y: focus.y + 1, scale: FOCUS_SCALE }
+      : fromAddress
+        ? targetFromAddress(ports, villages)
+        : undefined,
+  );
+  // The drawing reads the options through a ref, and redraws when they
+  // change.
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+  useEffect(
+    () => controls.current?.redraw(),
+    [
+      options.supplyPorts,
+      options.unknownPorts,
+      options.startChart,
+      options.villages,
+    ],
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -157,14 +299,14 @@ export default function WorldMap({
       );
       view.x = mod(view.x, COLUMNS);
     };
-    // The whole world, centred on the Atlantic, or the focused port and
-    // its surroundings.
+    // The whole world, centred on the Atlantic, or the target and its
+    // surroundings.
     const reset = () => {
-      if (focus) {
-        view.scale = FOCUS_SCALE;
+      if (target) {
+        view.scale = target.scale;
         clampView();
-        view.x = focus.x + 1 - width / view.scale / 2;
-        view.y = focus.y + 1 - height / view.scale / 2;
+        view.x = target.x - width / view.scale / 2;
+        view.y = target.y - height / view.scale / 2;
       } else {
         view.scale = minScale();
         view.x = 1080 - width / view.scale / 2;
@@ -188,6 +330,7 @@ export default function WorldMap({
     controls.current = {
       zoomBy: (factor) => zoomAt(width / 2, height / 2, factor),
       reset,
+      redraw: () => redraw(),
     };
 
     // A tile atlas: the 128 tiles side by side at `size` pixels per tile,
@@ -210,7 +353,8 @@ export default function WorldMap({
       row: number,
       create: boolean,
     ): HTMLCanvasElement | undefined => {
-      const key = `${size}:${column}:${row}`;
+      const asAtStart = optionsRef.current.startChart;
+      const key = `${size}:${column}:${row}:${asAtStart ? "start" : "all"}`;
       const existing = chunks.get(key);
       if (existing) {
         chunks.delete(key);
@@ -224,8 +368,8 @@ export default function WorldMap({
       const chunkContext = canvas.getContext("2d")!;
       for (let y = 0; y < CHUNK; y++)
         for (let x = 0; x < CHUNK; x++) {
-          const tile =
-            tiles![(row * CHUNK + y) * COLUMNS + column * CHUNK + x]!;
+          const index = (row * CHUNK + y) * COLUMNS + column * CHUNK + x;
+          const tile = (asAtStart && startTiles().get(index)) || tiles![index]!;
           chunkContext.drawImage(
             tilesAtSize,
             tile * size,
@@ -250,10 +394,56 @@ export default function WorldMap({
 
     // Where each port's centre is on screen, in CSS pixels, for every
     // repeat of the wrapping map in view.
+    // As a new game's Chart draws it: a port it doesn't know and every
+    // village (none is sighted yet) as plain land in the climate of its
+    // rows, or desert where the tile to the left is desert. By tile index.
+    let startTilesCache: Map<number, number> | null = null;
+    const startTiles = () => {
+      if (startTilesCache) return startTilesCache;
+      startTilesCache = new Map();
+      const hidden = [
+        ...ports.filter((port) => !port.knownAtStart),
+        ...villages,
+      ];
+      for (const place of hidden)
+        for (let dy = 0; dy < 2; dy++) {
+          const y = place.y + dy;
+          const plain =
+            y < 24 || y >= 1056 ? 0x51 : y < 336 || y >= 744 ? 0x49 : 0x41;
+          const left = tiles![y * COLUMNS + mod(place.x - 1, COLUMNS)];
+          for (let dx = 0; dx < 2; dx++)
+            startTilesCache.set(
+              y * COLUMNS + mod(place.x + dx, COLUMNS),
+              left === DESERT ? DESERT : plain,
+            );
+        }
+      return startTilesCache;
+    };
+    const charted = (x: number, y: number) =>
+      chart.some(
+        (area) =>
+          mod(x - area.x, COLUMNS) < area.width &&
+          y >= area.y &&
+          y < area.y + area.height,
+      );
     const portSpots = () => {
       const spots: { port: MapPort; left: number; top: number }[] = [];
       const worldWidth = COLUMNS * view.scale;
-      for (const port of ports) {
+      const shown = optionsRef.current;
+      for (const port of shown.villages ? [...ports, ...villages] : ports) {
+        if (!port.village) {
+          if (!port.href && !shown.supplyPorts) continue;
+          if (!port.knownAtStart && !shown.unknownPorts) continue;
+        }
+        // As a new game's Chart: only known ports, no villages (none is
+        // sighted yet), and nothing outside its area.
+        if (
+          shown.startChart &&
+          (port.village ||
+            !port.knownAtStart ||
+            !charted(port.x + 1, port.y + 1))
+        )
+          continue;
         const top = (port.y + 1 - view.y) * view.scale;
         if (top < -20 || top > height + 20) continue;
         let left = (mod(port.x + 1 - view.x, COLUMNS) - COLUMNS) * view.scale;
@@ -350,6 +540,31 @@ export default function WorldMap({
           }
       }
 
+      // A new game's Chart: everything outside its area greyed out, every
+      // time the world repeats.
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (optionsRef.current.startChart) {
+        context.beginPath();
+        context.rect(0, 0, width, height);
+        const worldWidth = COLUMNS * view.scale;
+        for (const area of chart) {
+          const top = (area.y - view.y) * view.scale;
+          for (
+            let left = (mod(area.x - view.x, COLUMNS) - COLUMNS) * view.scale;
+            left < width;
+            left += worldWidth
+          )
+            context.rect(
+              left,
+              top,
+              area.width * view.scale,
+              area.height * view.scale,
+            );
+        }
+        context.fillStyle = "rgba(27, 31, 36, 0.72)";
+        context.fill("evenodd");
+      }
+
       // Ports: a dot each while their icons are too small to see, and
       // names that fit without covering one another, regular ports first.
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -357,8 +572,12 @@ export default function WorldMap({
       if (view.scale < 3)
         for (const { port, left, top } of spots) {
           context.beginPath();
-          context.arc(left, top, port.href ? 3 : 2, 0, Math.PI * 2);
-          context.fillStyle = port.href ? "#ffffff" : "#d9dde3";
+          context.arc(left, top, port.href ? 3 : 2.5, 0, Math.PI * 2);
+          context.fillStyle = port.village
+            ? "#f2b632"
+            : port.href
+              ? "#ffffff"
+              : "#d9dde3";
           context.strokeStyle = "#1b1f24";
           context.lineWidth = 1;
           context.fill();
@@ -390,15 +609,25 @@ export default function WorldMap({
           context.lineWidth = 3;
           context.strokeStyle = "rgba(255, 255, 255, 0.9)";
           context.strokeText(port.name, left, y);
-          context.fillStyle = port.href ? "#1b1f24" : "#5b6370";
+          context.fillStyle = port.village
+            ? "#7a4b00"
+            : port.href
+              ? "#1b1f24"
+              : "#5b6370";
           context.fillText(port.name, left, y);
         }
       }
 
-      // The focused port: a ring around its icon.
-      if (focus)
-        for (const { port, left, top } of spots) {
-          if (port.name !== focus.name) continue;
+      // The target: a ring around it, every time the world repeats.
+      if (target) {
+        const top = (target.y - view.y) * view.scale;
+        const worldWidth = COLUMNS * view.scale;
+        for (
+          let left = (mod(target.x - view.x, COLUMNS) - COLUMNS) * view.scale;
+          left < width + 40;
+          left += worldWidth
+        ) {
+          if (left < -40) continue;
           context.beginPath();
           context.arc(left, top, Math.max(9, view.scale * 1.6), 0, Math.PI * 2);
           context.lineWidth = 3;
@@ -408,6 +637,7 @@ export default function WorldMap({
           context.strokeStyle = "#d34100";
           context.stroke();
         }
+      }
 
       if (pending) redraw();
     };
@@ -648,7 +878,11 @@ export default function WorldMap({
           style={{ left: `${hover.left}px`, top: `${hover.top}px` }}
         >
           {hover.port.name}
-          {!hover.port.href && <span class="muted"> · supply port</span>}
+          {!hover.port.href && (
+            <span class="muted">
+              {hover.port.village ? " · village" : " · supply port"}
+            </span>
+          )}
         </span>
       )}
       {position && (
@@ -673,8 +907,10 @@ export default function WorldMap({
         </button>
         <button
           type="button"
-          aria-label={focus ? `Back to ${focus.name}` : "Show the whole world"}
-          title={focus ? `Back to ${focus.name}` : "Show the whole world"}
+          aria-label={
+            target ? `Back to ${target.name}` : "Show the whole world"
+          }
+          title={target ? `Back to ${target.name}` : "Show the whole world"}
           onClick={() => controls.current?.reset()}
         >
           <svg viewBox="0 0 16 16" aria-hidden="true">
