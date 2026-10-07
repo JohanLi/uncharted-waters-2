@@ -1,10 +1,88 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import MainCharacterGrid from "../components/MainCharacterGrid.astro";
-import WorldMap from "../components/WorldMap";
-import { dayPalette, mapPorts } from "../lib/world-map";
+import discoveries from "../data/discoveries.json";
+import {
+  REGULAR_PORTS,
+  discoveryImageUrl,
+  itemImageUrl,
+  items,
+  ports,
+  ships,
+} from "../lib/data";
 import { pageUrl } from "../lib/site";
 import { SITE_SUBTITLE } from "../lib/site";
+
+// The home page, in the order a player's needs change: choose a main
+// character, look things up, then learn how the game works.
+
+// The reference pages people come back to, each with the game's own art.
+const discoveryArt = ["Stonehenge", "Dodo", "Moai"].map((name) =>
+  discoveryImageUrl({ name }),
+);
+const itemArt = ["Rapier", "Telescope", "Aqua Tiara"].map((name) =>
+  itemImageUrl({ name }),
+);
+const lookups = [
+  {
+    title: "World map",
+    href: pageUrl("world-map"),
+    text: "Every port, supply port, and village, and the map as a new game starts.",
+    cover: "/images/world-map.png",
+  },
+  {
+    title: "Ports",
+    href: pageUrl("ports"),
+    text: `All ${REGULAR_PORTS} ports: markets, shipyards, towns, and who they're allied to.`,
+    cover: "/images/towns/lisbon.png",
+  },
+  {
+    title: "Ships",
+    href: pageUrl("ships"),
+    text: `All ${Object.keys(ships).length} ships, their figures, and where each is built.`,
+    sprites: ["/images/ships/galleon.png"],
+    spriteSize: [128, 96],
+  },
+  {
+    title: "Items",
+    href: pageUrl("items"),
+    text: "Weapons and armor, instruments, gifts, and treasures, with prices and where to get them.",
+    sprites: itemArt,
+    spriteSize: [48, 48],
+  },
+  {
+    title: "Discoveries",
+    href: pageUrl("exploration/discoveries"),
+    text: `All ${discoveries.length} discoveries, where their villages are, and what they're worth.`,
+    sprites: discoveryArt,
+    spriteSize: [48, 48],
+  },
+  {
+    title: "Buildings",
+    href: pageUrl("buildings"),
+    text: "What you can do in each building, and when it's open.",
+    sprites: ["/images/buildings/market.png"],
+    spriteSize: [136, 112],
+  },
+];
+
+// The guide's sections, grouped as in the header's menus.
+const guides = await getCollection("guides");
+const guide = (id: string) => {
+  const entry = guides.find((other) => other.id === id);
+  if (!entry) throw new Error(`No guide page ${id}`);
+  return { title: entry.data.title, text: entry.data.summary, href: `/${id}` };
+};
+const learn = [
+  { title: "Sailing", pages: ["at-sea", "battle", "fleet"].map(guide) },
+  {
+    title: "Getting ahead",
+    pages: ["trade", "nations", "progression", "exploration"].map(guide),
+  },
+];
+
+const supplyPorts = ports.length - REGULAR_PORTS;
 ---
 
 <Base description={`An accurate guide to how ${SITE_SUBTITLE} really works.`}>
@@ -17,14 +95,11 @@ import { SITE_SUBTITLE } from "../lib/site";
         own data and code.
       </p>
       <div class="buttons">
-        <a class="btn" href="/getting-started">
+        <a class="btn" href={pageUrl("getting-started")}>
           Getting started
         </a>
-        <a class="btn btn-alt" href="/characters">
+        <a class="btn btn-alt" href={pageUrl("characters")}>
           Characters
-        </a>
-        <a class="btn btn-alt" href="/search">
-          Search
         </a>
       </div>
     </div>
@@ -42,28 +117,62 @@ import { SITE_SUBTITLE } from "../lib/site";
   <h2>Choose your main character</h2>
   <MainCharacterGrid />
 
-  <h2 class="world-heading">
-    <a href={pageUrl("ports")}>The world</a>
-  </h2>
-  <p>
-    The game's own map, with every port as a new game starts. Click a port for
-    its Market, Shipyard, and the people there, or see them all on
-    <a href={pageUrl("ports")}>Ports</a>.
+  <h2>Look things up</h2>
+  <ul class="lookups">
+    {lookups.map((tile) => (
+      <li>
+        <a class="card lookup" href={tile.href}>
+          <span class:list={["picture", { cover: tile.cover }]}>
+            {tile.cover ? (
+              <img src={tile.cover} alt="" loading="lazy" />
+            ) : (
+              tile.sprites!.map((src) => (
+                <img
+                  class="pixel"
+                  src={src}
+                  alt=""
+                  width={tile.spriteSize![0]}
+                  height={tile.spriteSize![1]}
+                  loading="lazy"
+                />
+              ))
+            )}
+          </span>
+          <span class="body">
+            <span class="title">{tile.title}</span>
+            <span class="text">{tile.text}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Learn how it works</h2>
+  {learn.map((group) => (
+    <section class="learn" aria-label={group.title}>
+      <h3 class="label">{group.title}</h3>
+      <ul class="guides">
+        {group.pages.map((page) => (
+          <li>
+            <a class="card guide" href={page.href}>
+              <span class="title">{page.title}</span>
+              <span class="text">{page.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="closing">
+    Everything here comes from the game's own data and code: {REGULAR_PORTS}
+    ports and {supplyPorts} supply ports, {Object.keys(ships).length} ships,
+    {items.length} items, and {discoveries.length} discoveries, as a new game
+    sets them up.
   </p>
-  <WorldMap client:only="preact" ports={mapPorts} palette={dayPalette} />
 </Base>
 
 <style>
-  .world-heading {
-    margin-top: 2.5rem;
-  }
-  .world-heading a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .world-heading a:hover {
-    color: var(--accent);
-  }
   .hero {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -116,5 +225,116 @@ import { SITE_SUBTITLE } from "../lib/site";
     .art {
       justify-self: start;
     }
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul li {
+    max-width: none;
+  }
+  /* Look things up: three to a row, each a picture over its title and a
+     line, the whole tile a link. */
+  .lookups {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(15rem, calc((100% - 24px) / 3)), 1fr)
+    );
+    gap: 12px;
+  }
+  .lookup {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lookup:hover {
+    border-color: var(--accent);
+  }
+  .lookup:hover .title {
+    color: var(--accent);
+  }
+  /* The picture band: a map or town cropped to fill it, or the game's
+     small pictures at their own size, side by side. */
+  .picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 128px;
+    background: var(--bar-bg);
+    overflow: hidden;
+  }
+  .picture img {
+    max-width: none;
+    border-radius: 4px;
+  }
+  .picture.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .body {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px 14px;
+  }
+  .title {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .text {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  /* Learn how it works: text cards under small labels, as in the menus. */
+  .learn + .learn {
+    margin-top: 1.25rem;
+  }
+  .label {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 12px;
+  }
+  .guide {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .guide:hover {
+    border-color: var(--accent);
+  }
+  .guide:hover .title {
+    color: var(--accent);
+  }
+  .closing {
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
 </style>
