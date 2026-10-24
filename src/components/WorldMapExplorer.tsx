@@ -1,22 +1,34 @@
 import { useState } from "preact/hooks";
 import WorldMap, {
   addressWantsVillage,
+  targetFrom,
   type MapArea,
   type MapOptions,
   type MapPort,
 } from "./WorldMap";
 
-// The world map page's map: switches for what it shows, above the map. It
-// starts on the port, village, or place the address names (?port=,
-// ?village=, ?at=), so other pages can link to a spot on it; a village
-// turns villages on.
+// The world map page's map. It shows the world as a new game's Chart does
+// until the reader asks for the whole world, a choice remembered across
+// visits; on the whole world, a switch adds the villages. An address that
+// names a port, village, or place (?port=, ?village=, ?at=), so other pages
+// can link to a spot on it, opens the whole world without changing the
+// remembered choice; a village turns villages on.
 
-const SWITCHES: { key: keyof MapOptions; label: string }[] = [
-  { key: "supplyPorts", label: "Supply ports" },
-  { key: "villages", label: "Villages" },
-  { key: "unknownPorts", label: "Ports unknown at the start" },
-  { key: "startChart", label: "Only the area charted at the start" },
-];
+const STORAGE_KEY = "world-map";
+
+function remembered(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "whole";
+  } catch {
+    return false;
+  }
+}
+
+function remember(whole: boolean): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, whole ? "whole" : "start");
+  } catch {}
+}
 
 export default function WorldMapExplorer({
   ports,
@@ -29,36 +41,45 @@ export default function WorldMapExplorer({
   chart: MapArea[];
   villages: MapPort[];
 }) {
-  const [options, setOptions] = useState<MapOptions>(() => ({
+  const [whole, setWhole] = useState(
+    () =>
+      targetFrom(
+        new URLSearchParams(window.location.search),
+        ports,
+        villages,
+      ) !== undefined || remembered(),
+  );
+  const [showVillages, setShowVillages] = useState(addressWantsVillage);
+  const options: MapOptions = {
     supplyPorts: true,
     unknownPorts: true,
-    startChart: false,
-    villages: addressWantsVillage(),
-  }));
+    startChart: !whole,
+    villages: whole && showVillages,
+  };
   return (
     <div class="world-map-explorer">
-      <fieldset class="world-map-switches">
-        <legend class="visually-hidden">Show on the map</legend>
-        {SWITCHES.map(({ key, label }) => (
-          <label
-            class={
-              options.startChart && key !== "startChart" ? "off" : undefined
-            }
-          >
+      <p class="world-map-switches">
+        <button
+          type="button"
+          class="toggle"
+          onClick={() => {
+            setWhole(!whole);
+            remember(!whole);
+          }}
+        >
+          {whole ? "Show only the start" : "Show the whole world"}
+        </button>
+        {whole && (
+          <label>
             <input
               type="checkbox"
-              checked={options[key]}
-              // A new game's Chart decides these itself.
-              disabled={options.startChart && key !== "startChart"}
-              onChange={(event) => {
-                const checked = event.currentTarget.checked;
-                setOptions((current) => ({ ...current, [key]: checked }));
-              }}
+              checked={showVillages}
+              onChange={(event) => setShowVillages(event.currentTarget.checked)}
             />
-            {label}
+            Villages
           </label>
-        ))}
-      </fieldset>
+        )}
+      </p>
       <WorldMap
         ports={ports}
         palette={palette}

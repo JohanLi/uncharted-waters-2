@@ -9,8 +9,8 @@ import {
 } from "../lib/world-map";
 import { pageUrl } from "../lib/site";
 
-// The game's world map on a page of its own, with switches for what it
-// shows. Port tables and the discoveries link here with ?port= or ?at=.
+// The game's world map on a page of its own: a new game's Chart, or the
+// whole world. Port tables and the discoveries link here with ?port= or ?at=.
 ---
 
 <Base
@@ -19,17 +19,9 @@ import { pageUrl } from "../lib/site";
 >
   <h1>World map</h1>
   <p class="intro">
-    The game's own map, drawn from its tiles. Drag to move, scroll or pinch to
-    zoom; click a port for its page, or see them all on
-    <a href={pageUrl("ports")}>Ports</a>.
-  </p>
-  <p class="intro">
-    A new game's Chart (in the Info menu) shows only a block of Europe and the
-    Mediterranean, and only the 19 ports you know of. Sailing charts the area
-    around your fleet, and you learn of a port by sighting it at sea or entering
-    it. The switches show the map as a new game starts. Each
-    <a href={pageUrl("exploration/discoveries")}>village</a> is named for the
-    discovery it holds; only 50 of the 98 are in any one game.
+    A new game's Chart shows only Europe and the Mediterranean, and only a few
+    of its ports. As you sail, the Chart grows, and you learn of more ports,
+    supply ports, and villages.
   </p>
   <WorldMapExplorer
     client:only="preact"
@@ -38,6 +30,18 @@ import { pageUrl } from "../lib/site";
     chart={startChart}
     villages={mapVillages}
   />
+  <h2>Charting the world</h2>
+  <p class="intro">
+    Your Chart is in the Info menu. A new game starts with 19 ports known, and
+    no supply ports or villages. Sailing charts the area around your fleet, and
+    you learn of a port by sighting it at sea or entering it. Every port is
+    listed on
+    <a href={pageUrl("ports")}>Ports</a>.
+  </p>
+  <p class="intro">
+    Each <a href={pageUrl("exploration/discoveries")}>village</a> is named for
+    the discovery it holds; only 50 of the 98 are in any one game.
+  </p>
 </Base>
 
 <style>
@@ -53,13 +57,15 @@ import { pageUrl } from "../lib/site";
     flex-wrap: wrap;
     gap: 6px 20px;
     margin: 0 0 12px;
-    padding: 0;
-    border: 0;
     font-size: 0.9rem;
   }
-  :global(.world-map-switches label.off) {
-    color: var(--muted);
-    cursor: default;
+  :global(.world-map-switches .toggle) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
   }
   :global(.world-map-switches label) {
     display: inline-flex;

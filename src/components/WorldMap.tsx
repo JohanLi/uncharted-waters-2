@@ -251,6 +251,12 @@ export default function WorldMap({
     fromAddress ? targetFromAddress(ports, villages) : undefined,
   );
   const target = place ?? fromUrl;
+  const homeLabel =
+    options.startChart && chart.length
+      ? "Back to the start"
+      : target
+        ? `Back to ${target.name}`
+        : "Show the whole world";
   const targetRef = useRef(target);
   targetRef.current = target;
   // A new place keeps the zoom the reader chose, so places can be compared;
@@ -272,6 +278,14 @@ export default function WorldMap({
       options.villages,
     ],
   );
+  // Switching between the whole world and a new game's Chart starts again
+  // from that view.
+  const startChartRef = useRef(options.startChart);
+  useEffect(() => {
+    if (startChartRef.current === options.startChart) return;
+    startChartRef.current = options.startChart;
+    controls.current?.reset();
+  }, [options.startChart]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -304,10 +318,19 @@ export default function WorldMap({
       view.x = mod(view.x, COLUMNS);
     };
     // The whole world, centred on the Atlantic, or the target and its
-    // surroundings.
+    // surroundings; as a new game's Chart, its area.
     const reset = () => {
       const target = targetRef.current;
-      if (target) {
+      if (optionsRef.current.startChart && chart.length) {
+        const left = Math.min(...chart.map((area) => area.x));
+        const top = Math.min(...chart.map((area) => area.y));
+        const right = Math.max(...chart.map((area) => area.x + area.width));
+        const bottom = Math.max(...chart.map((area) => area.y + area.height));
+        view.scale = Math.min(width / (right - left), height / (bottom - top));
+        clampView();
+        view.x = (left + right) / 2 - width / view.scale / 2;
+        view.y = (top + bottom) / 2 - height / view.scale / 2;
+      } else if (target) {
         view.scale = target.scale;
         clampView();
         view.x = target.x - width / view.scale / 2;
@@ -919,10 +942,8 @@ export default function WorldMap({
         </button>
         <button
           type="button"
-          aria-label={
-            target ? `Back to ${target.name}` : "Show the whole world"
-          }
-          title={target ? `Back to ${target.name}` : "Show the whole world"}
+          aria-label={homeLabel}
+          title={homeLabel}
           onClick={() => controls.current?.reset()}
         >
           <svg viewBox="0 0 16 16" aria-hidden="true">
