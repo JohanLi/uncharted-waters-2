@@ -4,8 +4,8 @@ import "./SailorTable.css";
 import "./AreaTable.css";
 
 // The eleven shipyard groups, each shown by its ports (the game doesn't name
-// them), with its ships by the Industry they need. A search for a ship keeps the groups
-// that build it and marks it. Rendered on the server too, so the full table
+// them), with its ships by the Industry they need. A search for a ship or a
+// port keeps the groups that build or include it, and marks the match. Rendered on the server too, so the full table
 // is in the HTML without JavaScript.
 
 interface Place {
@@ -26,22 +26,24 @@ export default function ShipyardGroupTable({
 }) {
   const [query, setQuery] = useState("");
   const searching = query.trim() !== "";
-  const hit = (ship: string) => searching && matchesSearch(ship, query);
+  const hit = (name: string) => searching && matchesSearch(name, query);
   const shown = groups.filter(
     (group) =>
       !searching ||
-      group.tiers.some(([, ships]) => ships.some((s) => hit(s.name))),
+      group.tiers.some(([, ships]) => ships.some((s) => hit(s.name))) ||
+      group.ports.some((port) => hit(port.name)),
   );
+  const marked = (name: string) => (hit(name) ? <mark>{name}</mark> : name);
 
   return (
     <div class="sailor-table area-table">
       <div class="filters">
         <label>
-          Ship
+          Ship or port
           <input
             type="search"
             value={query}
-            placeholder="Find a ship"
+            placeholder="Find a ship or port"
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
@@ -70,7 +72,7 @@ export default function ShipyardGroupTable({
                   <ul class="port-list group-ports">
                     {group.ports.map((port) => (
                       <li>
-                        <a href={port.href}>{port.name}</a>
+                        <a href={port.href}>{marked(port.name)}</a>
                       </li>
                     ))}
                   </ul>
@@ -83,13 +85,7 @@ export default function ShipyardGroupTable({
                         <dd>
                           {ships.map((ship, i) => [
                             i > 0 && ", ",
-                            <a href={ship.href}>
-                              {hit(ship.name) ? (
-                                <mark>{ship.name}</mark>
-                              ) : (
-                                ship.name
-                              )}
-                            </a>,
+                            <a href={ship.href}>{marked(ship.name)}</a>,
                           ])}
                         </dd>
                       </div>
@@ -101,7 +97,7 @@ export default function ShipyardGroupTable({
             {shown.length === 0 && (
               <tr>
                 <td class="empty" colSpan={2}>
-                  No shipyard builds that.
+                  No ship or port matches.
                 </td>
               </tr>
             )}
