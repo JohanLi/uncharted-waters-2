@@ -10,6 +10,7 @@ import waitressesJson from "../data/waitresses.json";
 import itemsJson from "../data/items.json";
 import portMarketsJson from "../data/port-markets.json";
 import marketsJson from "../data/markets.json";
+import goodsJson from "../data/goods.json";
 import portraitFilesJson from "../data/portrait-files.json";
 
 export interface Sailor {
@@ -241,6 +242,28 @@ export interface MarketArea {
   listed: { good: number; name: string; minimumEconomy: number }[];
 }
 export const marketAreas = marketsJson as unknown as MarketArea[];
+
+/** The ten kinds of goods by kind ID, as Market Rate's "Type of Goods" list
+ * names them. Each kind has its own price index in every port. */
+export const GOODS_KINDS = [
+  "Spice",
+  "Special",
+  "Food",
+  "Fabric",
+  "Cloth",
+  "Gem",
+  "Jewelry",
+  "Ore",
+  "Luxury",
+  "Other",
+];
+
+/** Every good, with its kind (an index into GOODS_KINDS). */
+export const goods = goodsJson as {
+  id: number;
+  name: string;
+  category: number;
+}[];
 
 /** The region a port belongs to, or undefined for a supply port. */
 export const regionOf = (port: number | null): string | undefined => {

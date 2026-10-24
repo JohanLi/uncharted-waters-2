@@ -42,10 +42,14 @@ of it.
 ### How trading moves prices
 
 Every good belongs to one of ten kinds, and each kind has its own price index
-in each port. Buying raises the index of the good's kind by up to 10 points,
-and every index in the port by up to 3; selling lowers them the same way. The
-larger the trade, compared with 1,000 gold and with the port's Economy plus
-500, the bigger the change.{% sidenote %}Trades worth less than both change nothing.{% /sidenote %}
+in each port: Wine, for example, is Food, along with Cheese, Fish, and Grain
+({% link page="buildings/market" anchor="kinds-of-goods" %}Kinds of goods{% /link %}).
+A trade moves its kind's index by 1 point for every Economy + 500 gold it's
+worth, up to 10 points, and every index in the port by 1 point per 1,000 gold,
+up to 3.{% sidenote %}A trade worth less than 1,000 gold and less than Economy + 500 changes nothing.{% /sidenote %}
+In Lisbon, with Economy 780, buying 1,280 gold of Wine raises Food by 2 points
+(one from each), and 12,800 gold raises it 13; buying moves prices up, selling
+down.
 
 Each month, every index moves 1 to 5 points back toward 100%.
 
@@ -77,7 +81,8 @@ A port takes at most 50,000 gold of investment a month.{% sidenote %}The Markets
 ## Market Rate {% #market-rate %}
 
 Market Rate shows the price index of each kind of goods in the port, as a
-percentage, and what the Market sells and buys every good for.
+percentage, and what the Market sells and buys every good for
+({% link page="buildings/market" anchor="kinds-of-goods" %}Kinds of goods{% /link %}).
 
 ## Market areas {% #market-areas %}
 
@@ -88,3 +93,11 @@ Economy a port needs before its Market sells the good; a port's Economy is
 on {% link page="ports" %}Ports{% /link %}.
 
 {% markets /%}
+
+## Kinds of goods {% #kinds-of-goods %}
+
+Every good belongs to one of ten kinds, named as Market Rate lists them. All
+the goods of a kind share one price index in each port, so buying or selling
+one moves the prices of the others.
+
+{% goods-kinds /%}

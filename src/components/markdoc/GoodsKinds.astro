@@ -1,0 +1,37 @@
+---
+import { GOODS_KINDS, goods } from "../../lib/data";
+
+// The ten kinds of goods and the goods of each, in the game's order.
+const kinds = GOODS_KINDS.map((name, kind) => ({
+  name,
+  goods: goods
+    .filter((good) => good.category === kind)
+    .map((good) => good.name),
+}));
+---
+
+<table class="kinds">
+  <thead>
+    <tr>
+      <th scope="col">Kind</th>
+      <th scope="col">Goods</th>
+    </tr>
+  </thead>
+  <tbody>
+    {kinds.map((kind) => (
+      <tr>
+        <th scope="row">{kind.name}</th>
+        <td>{kind.goods.join(", ")}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .kinds {
+    max-width: var(--prose-width);
+  }
+  .kinds th[scope="row"] {
+    white-space: nowrap;
+  }
+</style>

@@ -50,6 +50,11 @@ export default defineMarkdocConfig({
     },
     // A tip, or a warning about something easy to miss that costs the
     // player.
+    // The ten kinds of goods and the goods of each.
+    "goods-kinds": {
+      render: component("./src/components/markdoc/GoodsKinds.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
       attributes: {
