@@ -16,30 +16,46 @@ menu:
     anchor: repay
 ---
 
-<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+<!-- The layout renders the vendor, greeting, hours, ports, and the commands
      from the frontmatter. The body explains each command. -->
-
-Every Bank is a branch of the Marco Polo Bank, and you have one account, used
-at all of them. Amsterdam's is the central office ("Welcome to the central
-office of the Marco Polo Bank."). The account holds either savings or a debt,
-never both.
 
 ## Deposit {% #deposit %}
 
-Savings earn 3% interest at the end of each month, on whatever is in the
-account then, rounded down, so even a deposit made on the last day earns the
-full month. The account holds up to 1,000,000 gold. The Bank won't take a
-deposit while you owe it money, or unless you carry more than 1,000 gold.
+Deposit puts gold into your account, the same one at every Bank: each is a
+branch of the Marco Polo Bank.{% sidenote %}Amsterdam's is the central office, and greets you as such.{% /sidenote %}
+The account holds either savings or a debt, never both, so you can't deposit
+while you owe the Bank money. You also need to carry more than 1,000 gold.
+
+Savings earn 3% at the end of each month, on whatever is in the account then,
+rounded down: 100,000 gold earns 3,000, even if you deposited it the day
+before. The account holds up to 1,000,000 gold.{% sidenote %}Being caught by a hostile Palace's guards shrinks your account to a fifth, savings or debt alike ({% link page="nations/friendship" %}Friendship{% /link %}).{% /sidenote %}
 
 ## Withdraw {% #withdraw %}
 
-You can take out any part of your savings, as long as you can carry it.
+Withdraw takes gold out of your savings, any amount up to what's in the
+account.
 
 ## Borrow {% #borrow %}
 
-You can borrow only with no savings in the account. Your credit line depends on your title: 10,000 gold
-times the square of your title's number in the order Page (1) to Duke (9),
-plus 1,000, less anything you already owe.
+Borrow lends you gold, but only while you have no savings. How much depends on
+your title: 10,000 gold times the square of your title's number, from Page (1)
+to Duke (9), plus 1,000, less anything you already owe. A Knight can owe up
+to 91,000; the full list is below
+({% link page="buildings/bank" anchor="credit-lines" %}Credit lines{% /link %}).
+
+A loan grows by 10% at the end of each month, on what you owe then, up to
+1,000,000: 50,000 owed becomes 55,000. A loan borrowed and repaid within the
+same month costs nothing.
+
+## Repay {% #repay %}
+
+Repay pays back as much as you like, up to what you owe and the gold you
+carry. No one ever comes to collect: an unpaid loan just keeps growing, and
+you can't deposit until it's repaid.{% sidenote %}The Guild's Collect Debt job, which sends you to the Venice Bank to find someone else's debtor, has nothing to do with your own loans ({% link page="buildings/guild" %}Guild{% /link %}).{% /sidenote %}
+
+## Credit lines {% #credit-lines %}
+
+The most you can owe the Bank, by title.
 
 | Title      | Credit line |
 | ---------- | ----------: |
@@ -53,19 +69,3 @@ plus 1,000, less anything you already owe.
 | Earl       |     491,000 |
 | Marquis    |     641,000 |
 | Duke       |     811,000 |
-
-A loan grows by 10% at the end of each month, on what you owe then, up to
-1,000,000. A loan borrowed and repaid within the same month therefore costs
-nothing, as a game tip says.
-
-## Repay {% #repay %}
-
-Pay back as much as you like, up to what you owe and the gold you carry. No
-one ever comes to collect: an unpaid loan just keeps growing, and you can't
-deposit until it's repaid.
-
-## Collect Debt {% #collect-debt %}
-
-The Guild's Collect Debt job sends you to the Venice Bank, which asks you to
-find a debtor and bring back the money
-({% link page="buildings/guild" %}Guild{% /link %}).

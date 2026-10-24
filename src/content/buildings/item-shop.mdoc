@@ -3,7 +3,7 @@ title: Item Shop
 aliases: [Shop, Items]
 ids: [9]
 order: 9
-summary: Buy instruments, weapons, armour, and other items, and sell what you carry.
+summary: Buy instruments, weapons, armor, and other items, and sell what you carry.
 greetings: ["May I help you?"]
 menu:
   - command: Buy
@@ -12,47 +12,48 @@ menu:
     anchor: selling
 ---
 
-<!-- The layout renders the vendor, greeting, hours, ports, and the menu
+<!-- The layout renders the vendor, greeting, hours, ports, and the commands
      from the frontmatter. The body explains each command. -->
 
-## Buying {% #buying %}
+## Buy {% #buying %}
 
-During the day, each Item Shop sells up to three items of its own, always the
-same ones; each port's page lists them. Prices are fixed: there's no
-haggling over a purchase.
+Buy shows up to three items the shop always sells, at fixed prices: there's
+no haggling over a purchase. London's, for example, sells a Cutlass, a
+Telescope, and a Velvet Coat; each port's page lists its shop's items.
 
 You carry at most 20 items, and you can't buy a second copy of a weapon or a
-suit of armour you already have.
+suit of armor you already have.
 
-## The secret item {% #secret-item %}
+## Sell {% #selling %}
 
-Every Item Shop also opens from 2:00 to 3:00 AM. At that hour the shopkeeper
-greets you with "For a limited time only, we are selling some really special
-items that you don't usually see," and the shop sells only its **secret
-item**, if it has one, instead of its usual three. With 20-minute steps, you
-can get in at 2:00, 2:20, or 2:40 AM.
-
-Some secret items are worth the trip: six shops sell a nation's Tax Free
-Permit, with no title needed, though it still disappears at the end of March
-and September
-({% link page="buildings/palace" anchor="tax-free-permit" %}Palace{% /link %}).
-
-| Shop     | Permit         |
-| -------- | -------------- |
-| Salonika | Portugal's     |
-| Azov     | Spain's        |
-| Tripoli  | Turkey's       |
-| Danzig   | England's      |
-| Syracuse | Italy's        |
-| Antwerp  | Holland's      |
-
-## Selling {% #selling %}
-
-The shopkeeper first offers half the item's price, rounded down to the
-hundred. If you turn that down, your **Luck** decides whether they give in:
-the chance is your Luck plus 1, in percent, so certain at 99 or more. If they
-do, they raise the offer by half your Charm, in percent: by half again at
-Charm 100. If they don't, you're back at the list, and can try again.
+Sell offers you half the item's price, rounded down to the hundred: 2,500
+gold for a 5,000-gold Telescope. If you turn that down, your **Luck** decides
+whether the shopkeeper gives in: the chance is your Luck plus 1, in percent,
+so certain at 99 or more. If they do, they raise the offer by half your Charm,
+in percent: with Charm 60, the Telescope then fetches 3,250. If they don't,
+you're back at the list, and can try again.
 
 You can't sell an item you're using, and shops won't buy some items at all,
 such as Letters of Marque and Tax Free Permits.
+
+## The secret item {% #secret-item %}
+
+Every Item Shop also opens from 2:00 to 3:00 AM.{% sidenote %}With 20-minute steps, you can get in at 2:00, 2:20, or 2:40 AM.{% /sidenote %}
+At that hour it sells only its **secret item**, if it has one, instead of its
+usual three: London's, for example, is a Sextant. The shopkeeper greets you
+with "For a limited time only, we are selling some really special items that
+you don't usually see."
+
+Six shops sell a nation's Tax Free Permit as their secret item, for 10,000
+gold and with no title needed, though it still disappears at the end of March
+and September
+({% link page="buildings/palace" anchor="tax-free-permit" %}Palace{% /link %}):
+
+| Shop     | Permit     |
+| -------- | ---------- |
+| Salonika | Portugal's |
+| Azov     | Spain's    |
+| Tripoli  | Turkey's   |
+| Danzig   | England's  |
+| Syracuse | Italy's    |
+| Antwerp  | Holland's  |

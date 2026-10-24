@@ -16,16 +16,16 @@ menu:
     anchor: mates
 ---
 
-<!-- The layout renders the vendor, greeting, hours, ports, and the menu
-     from the frontmatter. The body explains each command. -->
+<!-- The layout renders the vendor, greeting, hours, ports, and the
+     commands from the frontmatter. The body explains each command. -->
 
-Every reading costs **50 gold**. You can decline when the fortune teller asks
-for it; without 50 gold on you, the visit ends. A reading tells you something
-the game otherwise keeps hidden, but changes nothing.
+Each reading tells you something the game otherwise keeps hidden, but changes
+nothing. It costs **50 gold**, asked for before it starts: you can decline,
+and without 50 gold on you the visit ends.
 
 ## Life {% #life %}
 
-The fortune teller reads your **Luck**, in five bands:
+Life reads your **Luck**, in five bands:
 
 | Luck  | Reading                                                                                      |
 | ----- | -------------------------------------------------------------------------------------------- |
@@ -42,17 +42,18 @@ raise your Luck.
 
 Career tells you how much more experience you need for your next Navigation
 Level and Battle Level
-({% link page="progression/levels" %}Levels{% /link %}). It then compares
-your highest Fame with what your next title needs, and tells you how much
-more you need; once you have enough, it tells you that a noble person is
-looking for you
+({% link page="progression/levels" %}Levels{% /link %}). It then tells you how
+much more of your highest Fame your next title needs, or, once you have
+enough, that a noble person is looking for you
 ({% link page="progression/titles" %}Titles{% /link %}). Pirates get no title
-reading.
+reading.{% sidenote %}For Duke, the reading counts 40,000 Fame as enough, though your ruler wants 40,500.{% /sidenote %}
 
 ## Love {% #love %}
 
 Love reads the favor of the port's waitress
-({% link page="characters/waitresses" %}Waitresses{% /link %}):
+({% link page="characters/waitresses" %}Waitresses{% /link %}). Only 17 ports
+have both a waitress and a House of Fortune; anywhere else the reading says
+there's no one.{% sidenote %}Catalina can't ask for this reading: the command is grayed out for her.{% /sidenote %}
 
 | Favor     | Reading                                                              |
 | --------- | -------------------------------------------------------------------- |
@@ -61,14 +62,11 @@ Love reads the favor of the port's waitress
 | 0–49      | “Take actions. No one gained love by just waiting for it to happen.” |
 | No waitress | “As long as you are in this port, you won't have good luck in love.” |
 
-Only 18 of the ports with a waitress also have a House of Fortune. Cairo has
-both, but its reading always says there's no one.
-
 ## Mates {% #mates %}
 
-Choose one of your mates. The fortune teller gives two readings: their
-**Luck**, then their **Loyalty**
-({% link page="fleet/mates" %}Mates{% /link %}).
+Mates reads one of your mates: first their **Luck**, then their **Loyalty**,
+which is what decides whether they leave you
+({% link page="fleet/mates" anchor="leaving" %}Mates{% /link %}).{% sidenote %}Canceling the choice of mate ends the reading with the fee already paid.{% /sidenote %}
 
 | Luck  | Reading                                                                |
 | ----- | ---------------------------------------------------------------------- |
@@ -85,6 +83,3 @@ Choose one of your mates. The fortune teller gives two readings: their
 | 50–74   | “He is beginning to trust you.”                  |
 | 75–99   | “He is beginning to feel loyal to you.”          |
 | 100     | “He's very loyal to you.”                        |
-
-A mate with low Loyalty may leave you; this reading is the way to find out
-before it happens.
