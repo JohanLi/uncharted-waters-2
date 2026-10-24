@@ -25,6 +25,7 @@
     },
     "marketId": "0",
     "industryId": "0",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 41,
@@ -100,6 +101,7 @@
     },
     "marketId": "0",
     "industryId": "0",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 65,
@@ -179,6 +181,7 @@
     },
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 63,
@@ -257,6 +260,7 @@
     },
     "marketId": "0",
     "industryId": "0",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 56,
@@ -326,6 +330,7 @@
     },
     "marketId": "3",
     "industryId": "5",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 50,
@@ -381,6 +386,7 @@
     "regionId": "0",
     "marketId": "3",
     "industryId": "5",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 36,
@@ -434,6 +440,7 @@
     },
     "marketId": "0",
     "industryId": "0",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 47,
@@ -504,6 +511,7 @@
     },
     "marketId": "2",
     "industryId": "3",
+    "drink": 3,
     "buildings": {
       "0": {
         "x": 73,
@@ -574,6 +582,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 43,
@@ -648,6 +657,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 58,
@@ -723,6 +733,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 44,
@@ -793,6 +804,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 40,
@@ -852,6 +864,7 @@
     "regionId": "0",
     "marketId": "2",
     "industryId": "0",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 53,
@@ -915,6 +928,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 75,
@@ -988,6 +1002,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 54,
@@ -1043,6 +1058,7 @@
     "regionId": "0",
     "marketId": "2",
     "industryId": "4",
+    "drink": 5,
     "buildings": {
       "0": {
         "x": 25,
@@ -1102,6 +1118,7 @@
     },
     "marketId": "2",
     "industryId": "4",
+    "drink": 5,
     "buildings": {
       "0": {
         "x": 41,
@@ -1171,6 +1188,7 @@
     },
     "marketId": "4",
     "industryId": "4",
+    "drink": 5,
     "buildings": {
       "0": {
         "x": 75,
@@ -1230,6 +1248,7 @@
     },
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 80,
@@ -1297,6 +1316,7 @@
     "regionId": "0",
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 85,
@@ -1354,6 +1374,7 @@
     },
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 71,
@@ -1417,6 +1438,7 @@
     "regionId": "0",
     "marketId": "2",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 57,
@@ -1472,6 +1494,7 @@
     },
     "marketId": "3",
     "industryId": "5",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 64,
@@ -1527,6 +1550,7 @@
     "regionId": "0",
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 61,
@@ -1588,6 +1612,7 @@
     },
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 62,
@@ -1653,6 +1678,7 @@
     },
     "marketId": "4",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 51,
@@ -1712,6 +1738,7 @@
     "regionId": "0",
     "marketId": "3",
     "industryId": "0",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 49,
@@ -1766,6 +1793,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 34,
@@ -1836,6 +1864,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 3,
     "buildings": {
       "0": {
         "x": 49,
@@ -1903,6 +1932,7 @@
     },
     "marketId": "1",
     "industryId": "1",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 50,
@@ -1977,6 +2007,7 @@
     },
     "marketId": "1",
     "industryId": "1",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 40,
@@ -2039,6 +2070,7 @@
     },
     "marketId": "1",
     "industryId": "1",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 28,
@@ -2106,6 +2138,7 @@
     },
     "marketId": "1",
     "industryId": "2",
+    "drink": 4,
     "buildings": {
       "0": {
         "x": 34,
@@ -2181,6 +2214,7 @@
     },
     "marketId": "1",
     "industryId": "2",
+    "drink": 4,
     "buildings": {
       "0": {
         "x": 47,
@@ -2256,6 +2290,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 4,
     "buildings": {
       "0": {
         "x": 34,
@@ -2330,6 +2365,7 @@
     },
     "marketId": "1",
     "industryId": "2",
+    "drink": 5,
     "buildings": {
       "0": {
         "x": 61,
@@ -2393,6 +2429,7 @@
     "regionId": "0",
     "marketId": "1",
     "industryId": "3",
+    "drink": 6,
     "buildings": {
       "0": {
         "x": 69,
@@ -2447,6 +2484,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 6,
     "buildings": {
       "0": {
         "x": 55,
@@ -2518,6 +2556,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 6,
     "buildings": {
       "0": {
         "x": 32,
@@ -2584,6 +2623,7 @@
     },
     "marketId": "1",
     "industryId": "3",
+    "drink": 5,
     "buildings": {
       "0": {
         "x": 27,
@@ -2647,6 +2687,7 @@
     "regionId": "0",
     "marketId": "1",
     "industryId": "3",
+    "drink": 6,
     "buildings": {
       "0": {
         "x": 63,
@@ -2702,6 +2743,7 @@
     "regionId": "0",
     "marketId": "1",
     "industryId": "3",
+    "drink": 4,
     "buildings": {
       "0": {
         "x": 86,
@@ -2759,6 +2801,7 @@
     },
     "marketId": "7",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 40,
@@ -2820,6 +2863,7 @@
     },
     "marketId": "7",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 65,
@@ -2879,6 +2923,7 @@
     "regionId": "1",
     "marketId": "6",
     "industryId": "10",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 43,
@@ -2940,6 +2985,7 @@
     },
     "marketId": "7",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 52,
@@ -3001,6 +3047,7 @@
     },
     "marketId": "6",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 39,
@@ -3056,6 +3103,7 @@
     "regionId": "1",
     "marketId": "6",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 32,
@@ -3113,6 +3161,7 @@
     },
     "marketId": "6",
     "industryId": "10",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 49,
@@ -3176,6 +3225,7 @@
     "regionId": "1",
     "marketId": "6",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 45,
@@ -3232,6 +3282,7 @@
     },
     "marketId": "6",
     "industryId": "10",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 58,
@@ -3295,6 +3346,7 @@
     "regionId": "1",
     "marketId": "6",
     "industryId": "10",
+    "drink": 7,
     "buildings": {
       "0": {
         "x": 62,
@@ -3357,6 +3409,7 @@
     },
     "marketId": "7",
     "industryId": "10",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 51,
@@ -3422,6 +3475,7 @@
     },
     "marketId": "7",
     "industryId": "10",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 42,
@@ -3481,6 +3535,7 @@
     "regionId": "1",
     "marketId": "7",
     "industryId": "10",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -3537,6 +3592,7 @@
     },
     "marketId": "6",
     "industryId": "10",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 48,
@@ -3596,6 +3652,7 @@
     "regionId": "1",
     "marketId": "7",
     "industryId": "10",
+    "drink": 0,
     "buildings": {
       "0": {
         "x": 44,
@@ -3643,6 +3700,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 1,
     "buildings": {
       "0": {
         "x": 39,
@@ -3698,6 +3756,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 2,
     "buildings": {
       "0": {
         "x": 42,
@@ -3760,6 +3819,7 @@
     },
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 47,
@@ -3819,6 +3879,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 49,
@@ -3870,6 +3931,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 62,
@@ -3931,6 +3993,7 @@
     },
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 53,
@@ -3990,6 +4053,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 37,
@@ -4049,6 +4113,7 @@
     },
     "marketId": "5",
     "industryId": "7",
+    "drink": 9,
     "buildings": {
       "0": {
         "x": 77,
@@ -4108,6 +4173,7 @@
     "regionId": "2",
     "marketId": "5",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 32,
@@ -4159,6 +4225,7 @@
     "regionId": "3",
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 34,
@@ -4214,6 +4281,7 @@
     "regionId": "3",
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -4265,6 +4333,7 @@
     "regionId": "3",
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 55,
@@ -4320,6 +4389,7 @@
     },
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 50,
@@ -4390,6 +4460,7 @@
     },
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 59,
@@ -4449,6 +4520,7 @@
     "regionId": "3",
     "marketId": "8",
     "industryId": "7",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -4500,6 +4572,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 60,
@@ -4551,6 +4624,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 84,
@@ -4611,6 +4685,7 @@
     },
     "marketId": "9",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 49,
@@ -4681,6 +4756,7 @@
     },
     "marketId": "9",
     "industryId": "5",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 39,
@@ -4748,6 +4824,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 45,
@@ -4810,6 +4887,7 @@
     },
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 48,
@@ -4877,6 +4955,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 50,
@@ -4928,6 +5007,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 61,
@@ -4987,6 +5067,7 @@
     "regionId": "4",
     "marketId": "9",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 42,
@@ -5042,6 +5123,7 @@
     "regionId": "5",
     "marketId": "10",
     "industryId": "6",
+    "drink": 10,
     "buildings": {
       "0": {
         "x": 48,
@@ -5089,6 +5171,7 @@
     "regionId": "5",
     "marketId": "10",
     "industryId": "6",
+    "drink": 11,
     "buildings": {
       "0": {
         "x": 42,
@@ -5154,6 +5237,7 @@
     },
     "marketId": "10",
     "industryId": "6",
+    "drink": 11,
     "buildings": {
       "0": {
         "x": 50,
@@ -5217,6 +5301,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 64,
@@ -5275,6 +5360,7 @@
     },
     "marketId": "10",
     "industryId": "6",
+    "drink": 11,
     "buildings": {
       "0": {
         "x": 48,
@@ -5338,6 +5424,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -5389,6 +5476,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -5440,6 +5528,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 43,
@@ -5491,6 +5580,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -5538,6 +5628,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 62,
@@ -5585,6 +5676,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 51,
@@ -5644,6 +5736,7 @@
     },
     "marketId": "10",
     "industryId": "6",
+    "drink": 11,
     "buildings": {
       "0": {
         "x": 59,
@@ -5707,6 +5800,7 @@
     "regionId": "6",
     "marketId": "11",
     "industryId": "6",
+    "drink": 8,
     "buildings": {
       "0": {
         "x": 46,
@@ -5766,6 +5860,7 @@
     },
     "marketId": "12",
     "industryId": "8",
+    "drink": 12,
     "buildings": {
       "0": {
         "x": 45,
@@ -5837,6 +5932,7 @@
     },
     "marketId": "12",
     "industryId": "8",
+    "drink": 12,
     "buildings": {
       "0": {
         "x": 38,
@@ -5906,6 +6002,7 @@
     },
     "marketId": "12",
     "industryId": "6",
+    "drink": 12,
     "buildings": {
       "0": {
         "x": 82,
@@ -5965,6 +6062,7 @@
     },
     "marketId": "12",
     "industryId": "8",
+    "drink": 12,
     "buildings": {
       "0": {
         "x": 72,
@@ -6036,6 +6134,7 @@
     },
     "marketId": "12",
     "industryId": "9",
+    "drink": 13,
     "buildings": {
       "0": {
         "x": 32,
@@ -6102,6 +6201,7 @@
     },
     "marketId": "12",
     "industryId": "9",
+    "drink": 13,
     "buildings": {
       "0": {
         "x": 41,

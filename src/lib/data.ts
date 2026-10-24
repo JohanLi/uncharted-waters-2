@@ -109,7 +109,27 @@ export interface Port {
   /** The port's buildings' entrances in town tiles (0–93), keyed by
    * building ID (see BUILDINGS). */
   buildings?: Record<string, { x: number; y: number }>;
+  /** Regular ports only: the Pub's drink, an index into DRINKS. */
+  drink?: number;
 }
+
+/** The Pubs' drinks by drink ID, with the price of a bottle. */
+export const DRINKS: { name: string; price: number }[] = [
+  { name: "Rum", price: 3 },
+  { name: "Wine", price: 4 },
+  { name: "Whiskey", price: 5 },
+  { name: "Brandy", price: 6 },
+  { name: "Gin", price: 3 },
+  { name: "Beer", price: 3 },
+  { name: "Vodka", price: 2 },
+  { name: "Tequila", price: 2 },
+  { name: "Mango juice", price: 1 },
+  { name: "Palm wine", price: 1 },
+  { name: "Mint tea", price: 3 },
+  { name: "Fenny", price: 2 },
+  { name: "Plum wine", price: 3 },
+  { name: "Sake", price: 2 },
+];
 export const ports = portsJson as Port[];
 
 /** The game's eight regions, by region ID. */

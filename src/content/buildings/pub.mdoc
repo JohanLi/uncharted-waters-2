@@ -49,17 +49,8 @@ unassigned can then be discharged.
 
 Treat buys everyone in the Pub a round of the port's own drink, the one the
 barkeep names when you come in: beer in Athens, sake in Sakai. You can buy up
-to 50 bottles, at the drink's price:
-
-| Drink   | Price | Drink       | Price |
-| ------- | ----: | ----------- | ----: |
-| Rum     |     3 | Tequila     |     2 |
-| Wine    |     4 | Mango juice |     1 |
-| Whiskey |     5 | Palm wine   |     1 |
-| Brandy  |     6 | Mint tea    |     3 |
-| Gin     |     3 | Fenny       |     2 |
-| Beer    |     3 | Plum wine   |     3 |
-| Vodka   |     2 | Sake        |     2 |
+to 50 bottles, at 1 to 6 gold a bottle depending on the drink
+({% link page="buildings/pub" anchor="drinks" %}Drinks{% /link %}).
 
 Treating raises the Pub's keenness for the rest of the visit: the more bottles
 and the higher your **Charm**, the more, and a poorer port warms up faster, up
@@ -151,3 +142,11 @@ are no straights, and spare dice never break a tie.
 | You tie one and beat the other                |  1.5× bet |
 | All three tie                                 |  1× bet  |
 | Either player wins, or they tie each other    |  nothing |
+
+## Drinks {% #drinks %}
+
+Every Pub serves one of fourteen drinks, the one the barkeep names when you
+come in. It sets the price of a round when you treat; nothing else depends on
+which drink it is.
+
+{% pub-drinks /%}

@@ -66,6 +66,11 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Figureheads.astro"),
       selfClosing: true,
     },
+    // The Pubs' drinks: price per bottle and the ports serving each.
+    "pub-drinks": {
+      render: component("./src/components/markdoc/PubDrinks.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
       attributes: {

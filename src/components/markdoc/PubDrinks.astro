@@ -1,0 +1,75 @@
+---
+import { DRINKS, ports, REGULAR_PORTS, slug } from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// Each drink in the game's order, its price per bottle, and the ports whose
+// Pub serves it.
+const drinks = DRINKS.map((drink, id) => ({
+  ...drink,
+  ports: ports
+    .slice(0, REGULAR_PORTS)
+    .filter((port) => port.drink === id)
+    .map((port) => ({
+      name: port.name,
+      href: pageUrl(`ports/${slug(port.name)}`),
+    })),
+}));
+---
+
+<table class="drinks">
+  <thead>
+    <tr>
+      <th scope="col">Drink</th>
+      <th scope="col" class="num">
+        Price
+      </th>
+      <th scope="col">Ports</th>
+    </tr>
+  </thead>
+  <tbody>
+    {drinks.map((drink) => (
+      <tr>
+        <th scope="row">{drink.name}</th>
+        <td class="num">{drink.price}</td>
+        <td>
+          <ul class="port-list">
+            {drink.ports.map((port) => (
+              <li>
+                <a href={port.href}>{port.name}</a>
+              </li>
+            ))}
+          </ul>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .drinks th[scope="row"] {
+    font-weight: 400;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  .drinks td {
+    vertical-align: top;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A comma-separated line of ports, as on the building pages. */
+  .port-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .port-list li:not(:last-child) a::after {
+    content: ",";
+    display: inline-block;
+    margin-right: 0.3em;
+    color: var(--text);
+  }
+</style>
