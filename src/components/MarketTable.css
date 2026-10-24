@@ -49,3 +49,14 @@
 .market-table tr.gone td {
   color: var(--muted);
 }
+/* Goods the Market doesn't sell yet: dimmed, with the Economy they need. */
+.market-table tr.later td {
+  color: var(--muted);
+}
+.market-table tr.later .tag {
+  opacity: 0.6;
+}
+.market-table .requires {
+  padding-left: 1.5rem;
+  white-space: nowrap;
+}

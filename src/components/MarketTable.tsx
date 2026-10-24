@@ -23,11 +23,23 @@ const MIN_INDEX = 50;
 const MAX_INDEX = 150;
 const SPECIALTY_LIMIT = 140;
 
+/** A good the Market adds once the port's Economy is high enough. */
+export interface LaterRow {
+  name: string;
+  /** The Economy it needs. */
+  economy: number;
+  specialty: boolean;
+}
+
 export default function MarketTable({
   rows,
+  later = [],
   permitApplies,
 }: {
   rows: MarketRow[];
+  /** Goods it doesn't sell yet, fewest Economy first, dimmed below the rest
+   * with what each needs. */
+  later?: LaterRow[];
   /** Whether the port has an ally, whose Tax Free Permit removes the
    * markup. */
   permitApplies: boolean;
@@ -80,13 +92,14 @@ export default function MarketTable({
       <table>
         <thead>
           <tr>
-            <th scope="col">Goods for sale</th>
+            <th scope="col">Goods</th>
             <th scope="col" class="num">
               Price index
             </th>
             <th scope="col" class="num">
               Price
             </th>
+            {later.length > 0 && <th scope="col">Requires</th>}
           </tr>
         </thead>
         <tbody>
@@ -100,9 +113,23 @@ export default function MarketTable({
                 </td>
                 <td class="num">{indexOf(row)}%</td>
                 <td class="num">{gone ? "out of stock" : priceOf(row)}</td>
+                {later.length > 0 && <td />}
               </tr>
             );
           })}
+          {later.map((row) => (
+            <tr class="later">
+              <td>
+                {row.name}
+                {row.specialty && <span class="tag">specialty</span>}
+              </td>
+              <td />
+              <td />
+              <td class="requires">
+                Economy {row.economy.toLocaleString("en")}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

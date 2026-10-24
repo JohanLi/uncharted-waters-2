@@ -14,6 +14,7 @@ import {
   itemById,
   itemImageUrl,
   namedCharacters,
+  marketAreas,
   portMarkets,
   ports,
   regionOf,
@@ -48,12 +49,40 @@ const where = latLong(port.position.x, port.position.y);
 const whereHref = `${pageUrl("world-map")}?port=${slug(port.name)}`;
 const ally = allyOf(port);
 const market = portMarkets[id]!;
-const marketRows: MarketRow[] = market.buy.map((good) => ({
-  name: good.name,
-  basePrice: good.basePrice,
-  index: market.categoryRates[good.category]! + 50,
-  specialty: market.specialty?.good === good.good,
-}));
+// The goods for sale, the specialty last.
+const marketRows: MarketRow[] = market.buy
+  .map((good) => ({
+    name: good.name,
+    basePrice: good.basePrice,
+    index: market.categoryRates[good.category]! + 50,
+    specialty: market.specialty?.good === good.good,
+  }))
+  .sort((a, b) => Number(a.specialty) - Number(b.specialty));
+// What the Market adds with more Economy, shown dimmed in its table: the
+// market area's goods and the port's specialty that need more than the port
+// has, fewest first, the specialty last.
+const area = marketAreas.find((entry) => entry.ports.includes(id));
+const marketLater = [
+  ...(area?.listed ?? []).map((good) => ({
+    name: good.name,
+    economy: good.minimumEconomy,
+    specialty: false,
+  })),
+  ...(market.specialty
+    ? [
+        {
+          name: market.specialty.name,
+          economy: market.specialty.minimumEconomy,
+          specialty: true,
+        },
+      ]
+    : []),
+]
+  .filter((good) => good.economy > market.economy)
+  .sort(
+    (a, b) =>
+      Number(a.specialty) - Number(b.specialty) || a.economy - b.economy,
+  );
 const buildings = buildingsOf(port);
 
 // Town map: the 96 × 96 tile map, with each building's name by its
@@ -297,7 +326,12 @@ const allyNote =
   <h2 id="market" class="linked">
     <a href={pageUrl("buildings/market")}>Market</a>
   </h2>
-  <MarketTable client:load rows={marketRows} permitApplies={!!ally} />
+  <MarketTable
+    client:load
+    rows={marketRows}
+    later={marketLater}
+    permitApplies={!!ally}
+  />
 
   <h2 id="shipyard" class="linked">
     <a href={pageUrl("buildings/shipyard")}>Shipyard</a>
