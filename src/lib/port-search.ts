@@ -24,7 +24,10 @@ export function usePortSearch(): string {
 
 // Lower case without accents, so "sao" finds São Jorge.
 const folded = (text: string) =>
-  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
 /** Whether a port's name matches the search. */
 export const matchesSearch = (name: string, search: string) =>
