@@ -21,25 +21,24 @@ menu:
 ---
 
 <!-- The greeting names the port's drink: "Hey sailor, you'll like our
-     sake!" in Sakai. The layout renders the vendor, hours, and menu. -->
-
-Every Pub serves its own drink, which the barkeep names when you come in:
-beer in Athens, sake in Sakai. The drink is what you pay for when you treat
-the house or a patron.
+     sake!" in Sakai. The layout renders the vendor, hours, and commands. -->
 
 ## Recruit Crew {% #recruit-crew %}
 
-Sailors come forward depending on how keen the Pub is, which starts at a third
-of your **Charm** on every visit and rises when you [treat](#treat) the house.
-How many will sign on is the smaller of:
+Recruit Crew can be used once a day. How many sailors come forward depends on
+how keen the Pub is: its **keenness** starts each visit at a third of your
+**Charm** and rises when you [treat](#treat) the house. The number is the
+smaller of keenness times the port's Economy divided by 500, and keenness times
+one more than the number of titles you hold. Each sailor costs the port's
+Economy divided by 20, plus 5 gold, so crew is cheap in poor ports and dear in
+rich ones.
 
-- that keenness times the port's Economy, divided by 500, and
-- that keenness times one more than the number of titles you hold.
+In Naples (Economy 630), with Charm 60 and no title, the Pub starts at a
+keenness of 20: 20 sailors come forward, at 36 gold each. Treating the house
+first with 10 bottles raises it to 38, and 38 come forward.
 
-Each sailor costs the port's Economy divided by 20, plus 5 gold, so crew is
-cheap in poor ports and dear in rich ones. You also need room for them in the
-fleet. New sailors join at health 60, averaged with the crew already aboard,
-and you then spread them over your ships.
+You also need room for them in the fleet, and you then spread them over your
+ships.{% sidenote %}New sailors join at health 60, averaged with the crew already aboard.{% /sidenote %}
 
 ## Dismiss Crew {% #dismiss-crew %}
 
@@ -48,8 +47,9 @@ unassigned can then be discharged.
 
 ## Treat {% #treat %}
 
-Treat buys bottles of the local drink for everyone, up to 50 bottles, at the
-drink's price:
+Treat buys everyone in the Pub a round of the port's own drink, the one the
+barkeep names when you come in: beer in Athens, sake in Sakai. You can buy up
+to 50 bottles, at the drink's price:
 
 | Drink   | Price | Drink       | Price |
 | ------- | ----: | ----------- | ----: |
@@ -61,22 +61,16 @@ drink's price:
 | Beer    |     3 | Plum wine   |     3 |
 | Vodka   |     2 | Sake        |     2 |
 
-It raises the Pub's keenness for the rest of the visit, more with more
-bottles and more **Charm**, and less in a richer port: the bottles times 200,
-divided by the port's Economy, then times your Charm divided by 10, up to a
-keenness of 100. Treat before you [recruit](#recruit-crew).
-
-The patrons answer according to your highest Fame (Trade, Piracy, or
-Adventure, not added together): a plain thanks below 1,000; from 1,000 they
-recognise you as the famous Merchant, Pirate, or Adventurer, after your
-highest Fame; and from 5,000 they're delighted that you, of all people, are
-buying.
+Treating raises the Pub's keenness for the rest of the visit: the more bottles
+and the higher your **Charm**, the more, and a poorer port warms up faster, up
+to a keenness of 100. In Naples with Charm 60, 10 bottles add 18. Treat before
+you [recruit](#recruit-crew).{% sidenote %}The patrons' thanks follow your highest Fame: from 1,000 they recognise you as the famous Merchant, Pirate, or Adventurer, and from 5,000 they're delighted that you, of all people, are buying.{% /sidenote %}
 
 Once your highest Fame reaches the next title's requirement, treating the
-house in any port's Pub brings word that your ruler is looking for you.
-There's no chance involved, and the word comes on every treat until you've
-seen your ruler at the Palace. It doesn't come to a pirate or a Duke, or
-while you're on a Guild job or royal mission
+house in any port's Pub brings word that your ruler is looking for you. The
+word comes on every treat until you've seen your ruler at the Palace. It
+doesn't come to a pirate or a Duke, or while you're on a Guild job or royal
+mission
 ({% link page="buildings/palace" anchor="royal-missions" %}Royal missions{% /link %}).
 
 ## Meet {% #meet %}
@@ -94,22 +88,11 @@ opens a menu of their own:
 - **Gossip** may name a capable navigator and the port where they are.
 - **Hire** asks them to join you as a mate.
 
-### Hiring a mate
+A navigator joins only if you outclass them, above all in Navigation and
+Battle Levels. In a Pub, one whose Loyalty toward you is 30 or below always
+refuses, so treat them first; at the Lodge they don't.
 
-A navigator joins only if you outclass them. Their score is their Navigation
-and Battle Levels added together, times their best ability (Leadership to
-Charm, not Luck). Yours is your own two levels times your score in that same
-ability, plus a tenth for each title you hold. If yours beats theirs by 20 or
-more, they always agree; if theirs is as high or higher, they never do; in
-between, the closer it is, the less likely. A higher level of your own is the surest way to
-hire a strong mate.
-
-Those who agree ask a monthly wage set by their score, in tens of gold, up to
-200. Accepting adds 10 to their Loyalty. In a Pub, a vagabond whose Loyalty
-toward you is 30 or below refuses outright; at the Lodge they don't. You can
-have up to 30 mates.
-
-{% main page="fleet/mates" title="Mates" /%}
+{% main page="fleet/mates" anchor="hiring" title="Mates: hiring, wages, and Loyalty" /%}
 
 ## Waitress {% #waitress %}
 
@@ -123,9 +106,8 @@ grey out the command.
 ## Gamble {% #gamble %}
 
 Gamble is always open, and offers **Black Jack** and **Dice** against
-strangers. Bets run from 10 to 500 gold, and you need at least 10 to play.
-Gambling changes only your gold: not your Fame, Luck, or the time, and your
-Luck doesn't help.
+strangers. Bets run from 10 to 500 gold. Your Luck doesn't help, and gambling
+changes nothing but your gold.{% sidenote %}It doesn't touch your Fame or Luck, and takes no time.{% /sidenote %}
 
 ### Black Jack
 
@@ -152,13 +134,11 @@ times for the others.
 
 ### Dice
 
-Dice is poker dice against two players. Each rolls five dice up to three
+Dice is poker dice against two players.{% sidenote %}For bets under 200, the other players may first haggle the stake up.{% /sidenote %} Each rolls five dice up to three
 times, holding any dice they like between throws; you can also stop early.
 Ones count as sixes, the highest face. Hands rank from five of a kind, four of
 a kind, a full house, three of a kind, and two pairs down to one pair; there
 are no straights, and spare dice never break a tie.
-
-For bets under 200, the other players may first haggle the stake up.
 
 | Result                                        | Returned |
 | --------------------------------------------- | -------: |
@@ -173,5 +153,3 @@ Dice is nearly even: over many games you lose about 0.3% of what you bet. Black
 Jack at a flat bet loses about 16%, but your first card changes everything:
 with an Ace showing you win about 41% of the bet on average, with a ten-value
 card you about break even, and with anything from 2 to 9 you lose 19% to 38%.
-Bet 500 when your first card is an Ace and 10 otherwise, then stand on 14 or
-more (19 or more when an Ace counts 11), and you win about 14 gold a round.
