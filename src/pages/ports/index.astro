@@ -61,7 +61,7 @@ const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => ({
   at: latLong(port.position.x, port.position.y),
   mapHref: onMap(port.name),
 }));
-// Lisbon's town beside the intro, as an example of a port's town.
+// Lisbon's town beside the notes on the table, as an example of a port's town.
 const lisbon = ports[0]!;
 const supplyTown = ports[REGULAR_PORTS]!;
 const harbor = supplyTown.buildings!["3"]!;
@@ -76,8 +76,30 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   title="Ports"
   description="All 100 ports as a new game starts: region, allied nation, Economy, Industry, Market specialty, and buildings."
 >
-  <div class="intro">
-    <h1>Ports</h1>
+  <h1>Ports</h1>
+  <p class="intro">
+    All 100 ports as a new game starts. Click a port for its page, or its
+    position to see it on the map. <a href="#about">About this table</a>
+  </p>
+
+  <PortTable
+    client:load
+    groups={groups}
+    regions={regions}
+    nations={nations}
+    buildings={OPTIONAL}
+  />
+
+  {/* Where links open the map in a sheet beside the table. */}
+  <MapSheet
+    client:idle
+    ports={mapPorts}
+    villages={mapVillages}
+    palette={dayPalette}
+  />
+
+  <section class="about" aria-labelledby="about">
+    <h2 id="about">About this table</h2>
     <figure class="town-figure">
       <div class="town-map">
         <a href={pageUrl(`ports/${slug(lisbon.name)}`, "town")}>
@@ -86,6 +108,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
             alt="Map of Lisbon: the town around its harbor, with its buildings."
             width="1536"
             height="1536"
+            loading="lazy"
           />
         </a>
       </div>
@@ -95,9 +118,9 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
       </figcaption>
     </figure>
     <p>
-      Every port as a new game starts, by region, in the order the game lists
-      them. Click a port's position to see it on the
-      <a href={pageUrl("world-map")}>World map</a>.
+      The ports are listed by region, in the order the game lists them. Each
+      position opens the port on a map beside the table; the
+      <a href={pageUrl("world-map")}>World map</a> has them all.
     </p>
     <ul>
       <li>
@@ -115,23 +138,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
         Guild; <b>Buildings</b> lists the rest.
       </li>
     </ul>
-  </div>
-
-  <PortTable
-    client:load
-    groups={groups}
-    regions={regions}
-    nations={nations}
-    buildings={OPTIONAL}
-  />
-
-  {/* Where links open the map in a sheet beside the table. */}
-  <MapSheet
-    client:idle
-    ports={mapPorts}
-    villages={mapVillages}
-    palette={dayPalette}
-  />
+  </section>
 
   <section class="supply" aria-labelledby="supply-ports">
     <h2 id="supply-ports">Supply ports</h2>
@@ -196,25 +203,25 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 </Base>
 
 <style>
-  /* The text keeps to the reading width; Lisbon's town floats beside it. */
+  /* One line above the table; the explanations follow it. */
   .intro {
-    display: flow-root;
+    max-width: var(--prose-width);
     margin-bottom: 1.5rem;
   }
-  .intro ul {
-    max-width: var(--prose-width);
-    padding-left: 1.2rem;
-  }
-  .supply {
-    margin-top: 2.5rem;
-  }
+  .about p,
+  .about ul,
   .lead {
     max-width: var(--prose-width);
   }
-  /* The town floated right on wide screens, above the text on narrow
-     ones. */
+  .about ul {
+    padding-left: 1.2rem;
+  }
+  /* Each section's town floats right on wide screens, above the text on
+     narrow ones. */
+  .about,
   .supply {
     display: flow-root;
+    margin-top: 2.5rem;
   }
   .town-figure {
     margin: 0 0 1rem;
@@ -266,7 +273,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   .where:hover {
     color: var(--accent);
   }
-  .intro li + li {
+  .about li + li {
     margin-top: 4px;
   }
 </style>

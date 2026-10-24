@@ -14,7 +14,8 @@
   gap: 8px;
   color: var(--muted);
 }
-.sailor-table select {
+.sailor-table select,
+.sailor-table input[type="search"] {
   font: inherit;
   color: var(--text);
   background: var(--surface);

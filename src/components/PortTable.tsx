@@ -5,8 +5,8 @@ import "./PortTable.css";
 // Every regular port in one table, in a section per region and in the game's own
 // port order within each: name, where it is (a link to the world map), allied nation, Economy and Industry
 // (the two that sort, within each section),
-// the Market's specialty, and the buildings not every port has. Filters for
-// region, nation, and building. Rendered on the server too, so the full
+// the Market's specialty, and the buildings not every port has. A name
+// search, and filters for region, nation, and building. Rendered on the server too, so the full
 // table is in the HTML without JavaScript.
 
 export interface PortRow {
@@ -25,6 +25,13 @@ export interface PortRow {
   buildings: string[];
 }
 
+// Lower case without accents, so "sao" finds São Jorge.
+const folded = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
 type SortKey = "economy" | "industry";
 interface Sort {
   key: SortKey;
@@ -42,12 +49,15 @@ export default function PortTable({
   nations: string[];
   buildings: string[];
 }) {
+  const [query, setQuery] = useState("");
   const [region, setRegion] = useState("");
   const [nation, setNation] = useState("");
   const [building, setBuilding] = useState("");
   const [sort, setSort] = useState<Sort | null>(null);
 
+  const wanted = folded(query.trim());
   const shown = (row: PortRow) =>
+    folded(row.name).includes(wanted) &&
     (!region || row.region === region) &&
     (!nation || row.ally === nation) &&
     (!building || row.buildings.includes(building));
@@ -119,6 +129,15 @@ export default function PortTable({
   return (
     <div class="sailor-table port-table">
       <div class="filters">
+        <label>
+          Port
+          <input
+            type="search"
+            value={query}
+            placeholder="Find a port"
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
         {select("Region", region, setRegion, regions)}
         {select("Ally", nation, setNation, nations)}
         {select("Building", building, setBuilding, buildings)}
@@ -127,7 +146,18 @@ export default function PortTable({
         </span>
       </div>
       <div class="scroll">
-        <table>
+        <table class="fixed">
+          {/* Fixed widths, so the columns stay put when a search or filter
+              changes the rows. */}
+          <colgroup>
+            <col class="port-width" />
+            <col class="where-width" />
+            <col class="ally-width" />
+            <col class="economy-width" />
+            <col class="industry-width" />
+            <col class="specialty-width" />
+            <col />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col" class="text">

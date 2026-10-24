@@ -1,4 +1,28 @@
 /* The port table (PortTable.tsx); otherwise styled like the sailor table. */
+/* The columns don't depend on which rows are showing. On narrow screens
+   the table keeps its width and scrolls. */
+.port-table table.fixed {
+  table-layout: fixed;
+  min-width: 56rem;
+}
+.port-table .port-width {
+  width: 8.5rem;
+}
+.port-table .where-width {
+  width: 6.75rem;
+}
+.port-table .ally-width {
+  width: 5rem;
+}
+.port-table .economy-width {
+  width: 6rem;
+}
+.port-table .industry-width {
+  width: 6.5rem;
+}
+.port-table .specialty-width {
+  width: 7.25rem;
+}
 .port-table td,
 .port-table th {
   padding-block: 6px;
