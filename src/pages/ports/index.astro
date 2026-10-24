@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import PortTable, { type PortRow } from "../../components/PortTable";
 import { latLong } from "../../components/WorldMap";
+import MapSheet from "../../components/MapSheet";
+import { dayPalette, mapPorts, mapVillages } from "../../lib/world-map";
 import {
   NATIONS,
   REGIONS,
@@ -121,6 +123,14 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     regions={regions}
     nations={nations}
     buildings={OPTIONAL}
+  />
+
+  {/* Where links open the map in a sheet beside the table. */}
+  <MapSheet
+    client:idle
+    ports={mapPorts}
+    villages={mapVillages}
+    palette={dayPalette}
   />
 
   <section class="supply" aria-labelledby="supply-ports">

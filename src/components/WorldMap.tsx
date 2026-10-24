@@ -87,7 +87,7 @@ const slugOf = (name: string) =>
     .replace(/^-|-$/g, "");
 
 /** What the map starts on and rings: a port, or a place by its position. */
-interface Target {
+export interface Target {
   name: string;
   /** The middle of what's ringed, in tiles. */
   x: number;
@@ -96,13 +96,13 @@ interface Target {
   scale: number;
 }
 
-/** The target an address asks for: ?port=lisbon, ?village=stonehenge (by
- * its discovery), or ?at=51N,3W. */
-function targetFromAddress(
+/** The target a link's query asks for: ?port=lisbon, ?village=stonehenge
+ * (by its discovery), or ?at=51N,3W. */
+export function targetFrom(
+  params: URLSearchParams,
   ports: MapPort[],
   villages: MapPort[],
 ): Target | undefined {
-  const params = new URLSearchParams(window.location.search);
   for (const [key, list] of [
     ["port", ports],
     ["village", villages],
@@ -130,6 +130,8 @@ function targetFromAddress(
   }
   return undefined;
 }
+const targetFromAddress = (ports: MapPort[], villages: MapPort[]) =>
+  targetFrom(new URLSearchParams(window.location.search), ports, villages);
 const latLongLabel = (latitude: string, longitude: string) =>
   `${latitude.replace(/°?([NS])$/, "°$1")} ${longitude.replace(/°?([EW])$/, "°$1")}`;
 
@@ -179,6 +181,7 @@ export default function WorldMap({
   ports,
   palette,
   fromAddress = false,
+  place,
   options = ALL,
   chart = [],
   villages = [],
@@ -188,6 +191,8 @@ export default function WorldMap({
   palette: number[][];
   /** Start on the port or place the page's address names, if any. */
   fromAddress?: boolean;
+  /** A target to show, which may change while the map is open. */
+  place?: Target;
   options?: MapOptions;
   /** The area a new game's Chart shows, for options.startChart. */
   chart?: MapArea[];
@@ -237,11 +242,22 @@ export default function WorldMap({
   const controls = useRef<{
     zoomBy: (factor: number) => void;
     reset: () => void;
+    moveTo: () => void;
     redraw: () => void;
   } | null>(null);
-  // Read once: the map is client-only, so the address is there.
-  const [target] = useState<Target | undefined>(() =>
+  // The address is read once (the map is client-only, so it's there); a
+  // given place wins, and moving it moves the map.
+  const [fromUrl] = useState<Target | undefined>(() =>
     fromAddress ? targetFromAddress(ports, villages) : undefined,
+  );
+  const target = place ?? fromUrl;
+  const targetRef = useRef(target);
+  targetRef.current = target;
+  // A new place keeps the zoom the reader chose, so places can be compared;
+  // only the first one, and the globe button, use the target's own zoom.
+  useEffect(
+    () => controls.current?.moveTo(),
+    [place?.name, place?.x, place?.y],
   );
   // The drawing reads the options through a ref, and redraws when they
   // change.
@@ -290,6 +306,7 @@ export default function WorldMap({
     // The whole world, centred on the Atlantic, or the target and its
     // surroundings.
     const reset = () => {
+      const target = targetRef.current;
       if (target) {
         view.scale = target.scale;
         clampView();
@@ -318,6 +335,14 @@ export default function WorldMap({
     controls.current = {
       zoomBy: (factor) => zoomAt(width / 2, height / 2, factor),
       reset,
+      moveTo: () => {
+        const target = targetRef.current;
+        if (!target) return;
+        view.x = target.x - width / view.scale / 2;
+        view.y = target.y - height / view.scale / 2;
+        clampView();
+        redraw();
+      },
       redraw: () => redraw(),
     };
 
@@ -607,6 +632,7 @@ export default function WorldMap({
       }
 
       // The target: a ring around it, every time the world repeats.
+      const target = targetRef.current;
       if (target) {
         const top = (target.y - view.y) * view.scale;
         const worldWidth = COLUMNS * view.scale;

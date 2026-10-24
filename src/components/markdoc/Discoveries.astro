@@ -3,6 +3,8 @@ import discoveriesJson from "../../data/discoveries.json";
 import { discoveryImageUrl, slug } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
 import "../SailorTable.css";
+import MapSheet from "../MapSheet";
+import { dayPalette, mapPorts, mapVillages } from "../../lib/world-map";
 
 // The catalogue of all 98 possible discoveries, in the game's own order
 // (the order the collectors' Rumor works through). Only 50 exist in any one
@@ -34,6 +36,14 @@ const degrees = (value: string) => value.replace(/^(\d+)([NSEW])$/, "$1°$2");
 const onMap = (discovery: Discovery) =>
   `${pageUrl("world-map")}?village=${slug(discovery.name)}`;
 ---
+
+{/* Where links open the map in a sheet beside the table. */}
+<MapSheet
+  client:idle
+  ports={mapPorts}
+  villages={mapVillages}
+  palette={dayPalette}
+/>
 
 {/* In the sailor tables' style (SailorTable.css). */}
 <div class="sailor-table discoveries">
