@@ -89,9 +89,12 @@ h2 {
   letter-spacing: -0.01em;
   margin: 2rem 0 0.75rem;
 }
+/* A subheading reads as part of its section: smaller and lighter than h2,
+   and closer to the section's text above it. */
 h3 {
-  font-size: 1.15rem;
-  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
 }
 
 a {
