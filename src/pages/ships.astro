@@ -1,7 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import ShipTable, { type ShipRow } from "../components/ShipTable";
-import { INTO_THE_WIND, isOared, shipImageUrl, shipModels } from "../lib/data";
+import {
+  INTO_THE_WIND,
+  isOared,
+  ports,
+  shipImageUrl,
+  shipModels,
+} from "../lib/data";
 import shipyards from "../data/portToShipyard.json";
 import shipyardShips from "../data/shipyardToShips.json";
 import { pageUrl } from "../lib/site";
@@ -9,26 +15,40 @@ import { pageUrl } from "../lib/site";
 // The ship catalogue: every model's numbers, sortable, with where each is
 // built. Everything you do with a ship is on the Shipyard page.
 
-// The eleven shipyard groups, by the ports they serve (as on the Shipyard
-// page).
-const GROUPS: Record<string, string> = {
-  "0": "Lisbon, Seville, the rest of Iberia, and Ceuta",
-  "1": "London, Bristol, and Dublin",
-  "2": "Amsterdam, Antwerp, and Hamburg",
-  "3": "Marseille, Bordeaux, Nantes, and northern Europe",
-  "4": "Genoa, Venice, and the rest of Italy and Greece",
-  "5": "Istanbul, North Africa, the Levant, and the Black Sea",
-  "6": "The Middle East, India, Southeast Asia, and Hanoi",
-  "7": "Africa",
-  "8": "Zeiton, Macao, and Changan",
-  "9": "Sakai and Nagasaki",
-  "10": "The New World",
+// The ports of each shipyard group: the game doesn't name the groups, so a
+// group is shown by its ports, as on the Shipyard page.
+const portsOf = (group: string) =>
+  Object.entries(shipyards as Record<string, string>)
+    .filter(([, g]) => g === group)
+    .map(([port]) => ports[Number(port)]!.name)
+    .join(", ");
+
+// The 18 models any Shipyard can offer in its last two used-ship slots, in
+// the order they become available: one more for every 40 Economy.
+const USED_SHARED = [
+  "Balsa",
+  "Hansa Cog",
+  "Light Galley",
+  "Tallette",
+  "Caravela Latina",
+  "Caravela Redonda",
+  "Dhow",
+  "Buss",
+  "Flemish Galleon",
+  "Brigantine",
+  "Nao",
+  "Venetian Galeass",
+  "Pinnace",
+  "Carrack",
+  "La Reale",
+  "Xebec",
+  "Galleon",
+  "Sloop",
+];
+const usedFrom = (name: string) => {
+  const index = USED_SHARED.indexOf(name);
+  return index < 0 ? null : index * 40;
 };
-// Check the labels against the data: every group must serve some port.
-const served = new Set(Object.values(shipyards as Record<string, string>));
-for (const group of Object.keys(GROUPS))
-  if (!served.has(group))
-    throw new Error(`Shipyard group ${group} has no ports`);
 
 const yards = shipyardShips as Record<
   string,
@@ -48,11 +68,12 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
   power: ship.power,
   intoTheWind: INTO_THE_WIND[ship.sailType]!,
   oars: isOared(Number(id)),
+  usedFrom: usedFrom(ship.name),
   builtAt: Object.entries(yards).flatMap(([group, list]) =>
     list
       .filter((entry) => entry.shipId === id)
       .map((entry) => ({
-        ports: GROUPS[group]!,
+        ports: portsOf(group),
         industry: entry.industryRequirement,
       })),
   ),
@@ -61,7 +82,7 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
 
 <Base
   title="Ships"
-  description="All 25 ships: price, durability, capacity, crew, guns, tacking, power, and where each is built."
+  description="All 25 ships: price, durability, capacity, crew, guns, tacking, power, where each is built, and where it\u2019s sold used."
 >
   <div class="intro">
     <h1>Ships</h1>
@@ -109,6 +130,13 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
         The ship's sails: how fast it goes straight into the wind, as a share of
         its speed straight downwind. Square-rigged ships like the Buss and
         Galleon manage 40%, lateen-rigged ones like the Caravela Latina 80%.
+      </dd>
+      <dt>Used from</dt>
+      <dd>
+        The Economy a port needs before any Shipyard can offer the ship used,
+        whatever it builds. A dash means only the Shipyards that build it sell
+        it used (
+        <a href={pageUrl("buildings/shipyard", "used-ship")}>Used Ship</a>).
       </dd>
       <dt>Oars</dt>
       <dd>

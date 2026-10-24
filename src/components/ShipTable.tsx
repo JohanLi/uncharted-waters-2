@@ -22,6 +22,9 @@ export interface ShipRow {
   /** Speed straight into the wind, as a share of downwind speed. */
   intoTheWind: number;
   oars: boolean;
+  /** The Economy from which any Shipyard can offer it used, or null when
+   * only the Shipyards that build it do. */
+  usedFrom: number | null;
   /** Where it's built, with the Industry each shipyard needs. */
   builtAt: { ports: string; industry: number }[];
 }
@@ -34,7 +37,8 @@ type SortKey =
   | "maximumGuns"
   | "tacking"
   | "power"
-  | "intoTheWind";
+  | "intoTheWind"
+  | "usedFrom";
 interface Sort {
   key: SortKey;
   descending: boolean;
@@ -56,10 +60,16 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
   const [sort, setSort] = useState<Sort | null>(null);
   const [open, setOpen] = useState<string | null>(null);
 
+  // Ships with no value (never offered in the shared used slots) sort last
+  // either way.
   const ordered = sort
-    ? [...rows].sort((a, b) =>
-        sort.descending ? b[sort.key] - a[sort.key] : a[sort.key] - b[sort.key],
-      )
+    ? [...rows].sort((a, b) => {
+        const x = a[sort.key];
+        const y = b[sort.key];
+        if (x === null || y === null)
+          return (x === null ? 1 : 0) - (y === null ? 1 : 0);
+        return sort.descending ? y - x : x - y;
+      })
     : rows;
 
   // Each click on a header cycles: highest first, lowest first, then back to
@@ -113,6 +123,7 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
               {header("tacking", "Tacking")}
               {header("power", "Power")}
               {header("intoTheWind", "Into wind")}
+              {header("usedFrom", "Used from")}
             </tr>
           </thead>
           <tbody>
@@ -153,10 +164,13 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
                     <td class="num">{row.tacking}</td>
                     <td class="num">{row.power}</td>
                     <td class="num">{row.intoTheWind}%</td>
+                    <td class="num">
+                      {row.usedFrom === null ? "—" : gold(row.usedFrom)}
+                    </td>
                   </tr>
                   {expanded && (
                     <tr class="details">
-                      <td colSpan={9}>
+                      <td colSpan={10}>
                         <p class="description">“{row.description}”</p>
                         <p class="built">Built at:</p>
                         <ul>
