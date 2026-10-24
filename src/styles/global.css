@@ -9,6 +9,8 @@
   --accent: #1d4ed8;
   --accent-ink: #ffffff;
   --accent-soft: #e8eefc;
+  --warn: #b45309; /* warning boxes */
+  --warn-soft: #fdf3e2;
   --bar-bg: #eceff4;
 
   --font-body: "Figtree", system-ui, sans-serif;
@@ -31,6 +33,8 @@
     --accent: #6b9bff;
     --accent-ink: #0d1117;
     --accent-soft: #1c2a4a;
+    --warn: #f0a94a;
+    --warn-soft: #3a2a12;
     --bar-bg: #222a35;
     color-scheme: dark;
   }
@@ -45,6 +49,8 @@
   --accent: #6b9bff;
   --accent-ink: #0d1117;
   --accent-soft: #1c2a4a;
+  --warn: #f0a94a;
+  --warn-soft: #3a2a12;
   --bar-bg: #222a35;
   color-scheme: dark;
 }

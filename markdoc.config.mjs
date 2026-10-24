@@ -42,8 +42,19 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Markets.astro"),
       selfClosing: true,
     },
+    // A detail most readers can skip, placed inline right after the
+    // sentence it qualifies: in the margin on wide screens, behind a marker
+    // on narrow ones.
+    sidenote: {
+      render: component("./src/components/markdoc/Sidenote.astro"),
+    },
+    // A tip, or a warning about something easy to miss that costs the
+    // player.
     note: {
       render: component("./src/components/markdoc/Note.astro"),
+      attributes: {
+        kind: { type: String, matches: ["tip", "warning"], default: "tip" },
+      },
     },
     // A "Main article" pointer to the page that owns a topic.
     main: {

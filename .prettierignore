@@ -3,3 +3,6 @@ public/
 pnpm-lock.yaml
 # Kept on one line; see the file.
 src/components/markdoc/Link.astro
+
+# Its markup must stay on one line (see the file).
+src/components/markdoc/Sidenote.astro

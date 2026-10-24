@@ -1,20 +1,44 @@
 ---
+// A tip, or a warning about something easy to miss that costs the player:
+// labelled, with a coloured rule down its side, so it stands out from the
+// text around it.
+interface Props {
+  kind?: "tip" | "warning";
+}
+const { kind = "tip" } = Astro.props;
 ---
 
-<aside class="note">
+<aside class:list={["note", kind]}>
+  <span class="label">{kind === "warning" ? "Watch out" : "Tip"}</span>
   <slot />
 </aside>
 
 <style>
-  /* Tip box. */
   .note {
-    background: var(--accent-soft);
-    padding: 10px 14px;
     margin-block: 1rem;
-    border-radius: var(--radius);
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--accent-soft);
     font-size: 0.9375rem;
   }
-  .note > :global(:first-child) {
+  .note.warning {
+    border-left-color: var(--warn);
+    background: var(--warn-soft);
+  }
+  .label {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .warning .label {
+    color: var(--warn);
+  }
+  .note > :global(:nth-child(2)) {
     margin-top: 0;
   }
   .note > :global(:last-child) {

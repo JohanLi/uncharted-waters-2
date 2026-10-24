@@ -1,0 +1,70 @@
+---
+// A detail most readers can skip, written inline right after the sentence it
+// qualifies. Where the page is wide enough it sits in the margin beside that
+// line, small and quiet; on narrower screens a marker in the text opens it
+// in place, without JavaScript (a checkbox behind the marker's label).
+let counter = (globalThis as { sidenotes?: number }).sidenotes ?? 0;
+counter += 1;
+(globalThis as { sidenotes?: number }).sidenotes = counter;
+const id = `sidenote-${counter}`;
+// The markup below is one line, so no whitespace shows beside the marker;
+// .prettierignore keeps it that way.
+---
+
+<label for={id} class="sidenote-marker" aria-label="Show the detail">+</label><input type="checkbox" id={id} class="sidenote-toggle" /><span class="sidenote"><slot /></span>
+
+<style>
+  .sidenote {
+    display: none;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border-left: 2px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .sidenote-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+  }
+  .sidenote-marker {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 0.72rem/1.4 var(--font-data);
+    vertical-align: 0.15em;
+    cursor: pointer;
+  }
+  .sidenote-toggle:focus-visible + .sidenote,
+  .sidenote-marker:has(+ .sidenote-toggle:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Wide enough for the margin beside the 46rem text: the note floats into
+     it, level with its line, and the marker isn't needed. */
+  @media (min-width: 66rem) {
+    .sidenote-marker {
+      display: none;
+    }
+    .sidenote {
+      display: block;
+      float: right;
+      clear: right;
+      position: relative;
+      width: 15rem;
+      margin: 0.2rem -17.5rem 0.75rem 0;
+      padding: 0 0 0 10px;
+    }
+    :global(main h2),
+    :global(main h3) {
+      clear: right;
+    }
+  }
+</style>
