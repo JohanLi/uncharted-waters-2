@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { matchesSearch } from "../lib/port-search";
 import "./SailorTable.css";
-import "./MarketAreaTable.css";
+import "./AreaTable.css";
 
 // The 13 market areas in the game's order, in three columns: the area with
 // its ports beneath; its goods by the Economy they need, those any port sells
@@ -41,7 +41,7 @@ export default function MarketAreaTable({ areas }: { areas: MarketAreaRow[] }) {
     economy > 0 ? economy : <span class="visually-hidden">Any Economy</span>;
 
   return (
-    <div class="sailor-table market-areas">
+    <div class="sailor-table area-table">
       <div class="filters">
         <label>
           Good

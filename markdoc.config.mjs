@@ -55,6 +55,12 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/GoodsKinds.astro"),
       selfClosing: true,
     },
+    // The eleven shipyard groups: their ports, and their ships by the
+    // Industry each needs.
+    "shipyard-groups": {
+      render: component("./src/components/markdoc/ShipyardGroups.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
       attributes: {

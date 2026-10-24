@@ -26,55 +26,40 @@ menu:
 
 ## New Ship {% #new-ship %}
 
-### Which ships a port builds
-
-Ports belong to one of eleven shipyard groups, and each group has its own
-list of ships. Every ship on the list needs a certain **Industry**: a port
-builds the ships whose requirement its Industry meets, so investing in the
-Shipyard adds bigger ships to the list. Each port's page lists what it builds
-at the start and what more Industry would add, and
-{% link page="ships" %}Ships{% /link %} compares them all: price, cargo, crew, guns, and how they sail.
-
-| Ports | Ships, with the Industry each needs |
-| --- | --- |
-| Lisbon, Seville, the rest of Iberia, and Ceuta | Balsa, Light Galley (100), Caravela Latina (200), Brigantine, Flemish Galleon (400), Nao (500), Carrack (600), Galleon (800) |
-| London, Bristol, Dublin | Caravela Redonda (200), Nao (500), Carrack (600), Galleon (800), Sloop (850), Frigate, Barge (1,000) |
-| Amsterdam, Antwerp, Hamburg | Hansa Cog (100), Caravela Latina (200), Nao (500), Carrack (600), Galleon (800), Frigate, Full-rigged Ship (1,000) |
-| Marseille, Bordeaux, Nantes, and northern Europe | Hansa Cog, Light Galley (100), Caravela Redonda (200), Flemish Galleon (400), Nao (500), Pinnace (550), La Reale (600), Galleon (800) |
-| Genoa, Venice, and the rest of Italy and Greece | Light Galley (100), Tallette, Caravela Latina (200), Flemish Galleon (400), Nao, Venetian Galeass (500), Carrack (600), Buss (700) |
-| Istanbul, North Africa, the Levant, and the Black Sea | Light Galley (100), Caravela Latina (200), Flemish Galleon (400), Nao, Xebec, Venetian Galeass (500), Carrack (600) |
-| Africa | Light Galley (100), Caravela Redonda (200), Nao (500), Carrack (600) |
-| The New World | Brigantine (400), Nao (500), Pinnace (550), Carrack (600), Galleon (800) |
-| The Middle East, India, Southeast Asia, and Hanoi | Light Galley (100), Dhow (300), Xebec (500) |
-| Zeiton, Macao, Changan | Junk (300) |
-| Sakai, Nagasaki | Kansen (200), Atakabune (400), Tekkousen (1,000) |
+A port builds the ships on its **shipyard group**'s list whose Industry it
+meets, so investing in the Shipyard adds bigger ships
+({% link page="buildings/shipyard" anchor="shipyard-groups" %}Shipyard groups{% /link %}).
+Each port's page lists what it builds at the start and what more Industry
+would add, and {% link page="ships" %}Ships{% /link %} compares them all: price, cargo, crew, guns, and how they sail.
 
 ### Ordering
 
 Choose a model, then a hull material. Every ship can have Teak, Cedar, or
-Beech; Oak needs Industry 700 and Copper 900. The Tekkousen is always built of
-Steel. The hull changes the ship's durability and price:
+Beech; Oak needs Industry 700 and Copper 900.{% sidenote %}The Tekkousen is always built of Steel.{% /sidenote %} The hull changes the ship's
+durability and price:{% sidenote %}Durability can't go above 100, whatever the hull.{% /sidenote %}
 
 | Hull | Teak | Cedar | Beech | Oak | Copper | Steel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Durability and price | 80% | 90% | 100% | 110% | 120% | 140% |
 
-Durability can't go above 100, whatever the hull.
-
 The price is the ship's list price, adjusted for the hull, times the
 Shipyard's **price index**: the average of the port's ten Market price
 indexes. Buying and selling goods in the port therefore changes what its
-ships cost.
-
-You can pay the asking price or make an offer. Any offer down to a floor set
-by your Charm is accepted: the higher your Charm, the lower you can go (with
-Charm 80, about 16% off). Offer less and the deal is off; one time in five the
-shipwright throws you out, and no Shipyard anywhere will see you until the
-next day. A Bookkeeper suggests an offer: the exact floor if they have
-**Accounting**, a guess within 5% either way if not.
+ships cost
+({% link page="buildings/market" anchor="kinds-of-goods" %}Kinds of goods{% /link %}).
 
 After paying, you divide the ship's space between crew bunks and guns; the
 rest is cargo. You can change it later with Remodel.
+
+### Haggling {% #haggling %}
+
+You can pay the asking price or make an offer, for a new ship or a used one.
+The shipwright accepts any offer down to a floor set by your Charm: a fifth of
+your Charm in percent off, so 16% off with Charm 80 and 20% at most. Offer
+less and the deal is off, and one time in five the shipwright throws you out:
+no Shipyard anywhere will see you until the next day. A Bookkeeper suggests an
+offer: the exact floor with **Accounting**, a guess within 5% either way
+without.
 
 ### Building time
 
@@ -85,9 +70,7 @@ one ship at a time.
 
 Choose New Ship again to hear how many days are left, or to collect the ship
 once it's ready. If you have no free place in your fleet or no mate to
-captain it, the Shipyard first offers to buy one of your ships.
-
-You can have ten ships sailing with you and thirty more waiting in ports.
+captain it, the Shipyard first offers to buy one of your ships.{% sidenote %}You can have ten ships sailing with you and thirty more waiting in ports ({% link page="fleet" %}Fleet{% /link %}).{% /sidenote %}
 
 ## Used Ship {% #used-ship %}
 
@@ -97,14 +80,13 @@ models, more of them the higher the port's Economy. A port can therefore sell
 a used ship it can't build.
 
 The stock stays the same while you come and go, and changes only once you've
-been to three other ports since your last visit. The month changing doesn't
-refresh it.
+been to three other ports since your last visit.{% sidenote %}The month changing doesn't refresh it.{% /sidenote %}
 
-A used ship costs its list price times the price index, whatever its hull, and
-haggling works as for a new ship. It joins your fleet at once, a little worn,
-with no crew aboard and no guns loaded, and you name it. With a full fleet or
-no free captain, you sell one of your ships first, and its price counts
-towards the new one.
+A used ship costs its list price times the price index, whatever its hull
+({% link page="buildings/shipyard" anchor="haggling" %}Haggling{% /link %}).
+It joins your fleet at once, a little worn, with no crew aboard and no guns
+loaded, and you name it. With a full fleet or no free captain, you sell one of
+your ships first, and its price counts towards the new one.
 
 ## Repair {% #repair %}
 
@@ -114,9 +96,8 @@ each point of tacking and power below its model's. It restores all three.
 ## Sell {% #sell %}
 
 A ship sells for its list price, adjusted for its hull, times the price index.
-Its condition doesn't matter. You can't sell your only ship. Selling your
-flagship means choosing a new one first, and any cargo aboard is thrown away
-and the crew dismissed.
+Its condition doesn't matter. You can't sell your only ship, and selling your
+flagship means choosing a new one first.{% sidenote %}Any cargo aboard the ship you sell is thrown away and its crew dismissed; the shipwright asks first.{% /sidenote %}
 
 ## Remodel {% #remodel %}
 
@@ -172,8 +153,17 @@ Give a ship a new name, free.
 
 ## Invest {% #invest %}
 
-Investing in the Shipyard works like {% link page="buildings/market" anchor="investing" %}investing in the Market{% /link %},
-with Industry in place of Economy: your nation's support rises by the amount
-divided by the port's Industry, and at the end of the month the port's
-Industry rises by a three-hundredth of what was invested, to at most 1,000.
-The same limits apply.
+Investing in the Shipyard works like
+{% link page="buildings/market" anchor="investing" %}investing in the Market{% /link %},
+with Industry in place of Economy: each 1% of support costs as much gold as
+the port's Industry, and every 30,000 gold invested in a month adds 100 to
+its Industry, up to 1,000. The same 50,000-gold monthly limit applies, and
+the six national capitals take none.
+
+## Shipyard groups {% #shipyard-groups %}
+
+Ports belong to one of eleven shipyard groups, and each group has its own
+list of ships. The numbers are the Industry a port needs before its Shipyard
+builds the ship; a port's Industry is on {% link page="ports" %}Ports{% /link %}.
+
+{% shipyard-groups /%}

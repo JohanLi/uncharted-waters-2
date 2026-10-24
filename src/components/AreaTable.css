@@ -1,28 +1,29 @@
-/* The market areas table (MarketAreaTable.tsx); otherwise styled like the
-   sailor table. */
-.market-areas th,
-.market-areas td {
+/* The grouped tables with a search: market areas (MarketAreaTable.tsx) and
+   shipyard groups (ShipyardGroupTable.tsx); otherwise styled like the sailor
+   table. Three columns or two. */
+.area-table th,
+.area-table td {
   vertical-align: top;
   padding-block: 8px;
 }
 /* Three columns that keep their widths; on narrow screens the table
    scrolls. */
-.market-areas table {
+.area-table table {
   table-layout: fixed;
   min-width: 46rem;
 }
 /* Long lines of goods wrap within their column. */
-.market-areas th,
-.market-areas td {
+.area-table th,
+.area-table td {
   white-space: normal;
 }
-.market-areas .name {
+.area-table .name {
   display: block;
   font-weight: 600;
 }
 /* The area's ports, small and quiet: a comma-separated line, as on the
    building pages. */
-.market-areas .port-list {
+.area-table .port-list {
   display: flex;
   flex-wrap: wrap;
   margin: 2px 0 0;
@@ -31,45 +32,45 @@
   font-size: 0.8rem;
   font-weight: 400;
 }
-.market-areas .port-list a {
+.area-table .port-list a {
   color: var(--muted);
 }
-.market-areas .port-list a:hover {
+.area-table .port-list a:hover {
   color: var(--accent);
 }
-.market-areas .port-list li:not(:last-child) a::after {
+.area-table .port-list li:not(:last-child) a::after {
   content: ",";
   display: inline-block;
   margin-right: 0.3em;
 }
 /* One line per Economy needed: the number, then the goods it adds. */
-.market-areas .tiers {
+.area-table .tiers {
   display: grid;
   gap: 2px;
   margin: 0;
 }
-.market-areas .tiers div {
+.area-table .tiers div {
   display: grid;
   grid-template-columns: 2.5rem 1fr;
   gap: 8px;
 }
-.market-areas .tiers dt {
+.area-table .tiers dt {
   color: var(--muted);
   font: 0.8rem/1.6 var(--font-data);
   text-align: right;
 }
-.market-areas .tiers dd {
+.area-table .tiers dd {
   margin: 0;
 }
 /* A specialty's port, quieter than the good. */
-.market-areas .tiers .port {
+.area-table .tiers .port {
   color: var(--muted);
   font-size: 0.8rem;
 }
-.market-areas .tiers .port:hover {
+.area-table .tiers .port:hover {
   color: var(--accent);
 }
-.market-areas mark {
+.area-table mark {
   padding: 0 2px;
   border-radius: 3px;
   background: var(--accent-soft);
