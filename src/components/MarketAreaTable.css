@@ -11,7 +11,9 @@
   table-layout: fixed;
   min-width: 46rem;
 }
-.market-areas .area {
+/* Long lines of goods wrap within their column. */
+.market-areas th,
+.market-areas td {
   white-space: normal;
 }
 .market-areas .name {
