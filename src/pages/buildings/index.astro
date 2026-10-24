@@ -1,16 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import {
-  BUILDING_HOURS,
-  EVERY_PORT_BUILDINGS,
-  portsWith,
-  vendorUrl,
-} from "../../lib/data";
+import { EVERY_PORT_BUILDINGS, portsWith, vendorUrl } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
 
-// The buildings gateway: where to go for common tasks, a card per building
-// (every-port buildings first), and the rules every building shares.
+// The buildings gateway: a card per building (every-port buildings first),
+// and how long a visit takes, which every building shares.
 const VENDORS = [
   "market",
   "pub",
@@ -40,72 +35,13 @@ const cards = entries.map((entry) => {
     everyPort: EVERY_PORT_BUILDINGS.includes(id),
   };
 });
-const hrefOf = (title: string) =>
-  cards.find((card) => card.title === title)?.href;
-
-// Common tasks and where to go for them.
-const TASKS: { task: string; places: string[] }[] = [
-  { task: "Buy and sell goods", places: ["Market"] },
-  { task: "Buy, repair, or refit a ship", places: ["Shipyard"] },
-  { task: "Hire crew or a mate", places: ["Pub", "Lodge"] },
-  { task: "Take on food and water, or set sail", places: ["Harbor"] },
-  { task: "Find work", places: ["Guild"] },
-  { task: "Rest your crew and find out about the port", places: ["Lodge"] },
-  { task: "Sell discoveries or learn a skill", places: ["Residences"] },
-  { task: "Borrow or save gold", places: ["Bank"] },
-  { task: "Buy instruments, weapons, and other items", places: ["Item Shop"] },
-  { task: "Raise your Luck", places: ["Church and Mosque"] },
-  { task: "Ask your fortune", places: ["House of Fortune"] },
-  { task: "Meet your ruler", places: ["Palace"] },
-];
-
-// Opening hours, every building in its ID order.
-const HOURS_NAMES = [
-  "Market",
-  "Pub",
-  "Shipyard",
-  "Harbor",
-  "Lodge",
-  "Palace",
-  "Guild",
-  "Residences",
-  "Bank",
-  "Item Shop",
-  "Church and Mosque",
-  "House of Fortune",
-];
 ---
 
 <Base
   title="Buildings"
-  description="Every building in the game's ports: what you can do there, when it's open, and which ports have it."
+  description="Every building in the game's ports: what you can do there, and which ports have it."
 >
   <h1>Buildings</h1>
-  <p>
-    What you can do in each of the game's buildings, when it's open, and which
-    ports have it. Six are in every port; the others only in some.
-  </p>
-
-  <h2 id="where">Where do I go to…</h2>
-  <table class="tasks">
-    <tbody>
-      {TASKS.map(({ task, places }) => (
-        <tr>
-          <td>{task}</td>
-          <td>
-            <ul class="places">
-              {places.map((place) => (
-                <li>
-                  <a href={hrefOf(place)}>{place}</a>
-                </li>
-              ))}
-            </ul>
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-
   <h2 id="every-port">In every port</h2>
   <ul class="cards">
     {cards
@@ -141,53 +77,16 @@ const HOURS_NAMES = [
     port has. Supply ports have only a Harbor.
   </p>
 
-  <h2 id="hours">Opening hours</h2>
-  <table class="hours">
-    <tbody>
-      {HOURS_NAMES.map((name, id) => (
-        <tr>
-          <th scope="row">
-            <a href={hrefOf(name)}>{name}</a>
-          </th>
-          <td>{BUILDING_HOURS[id]}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <ul class="rules">
-    <li>
-      The clock moves in 20-minute steps, so a building that closes at 8:00 PM
-      still lets you in at 7:40 PM.
-    </li>
-    <li>
-      A visit takes 40, 60, or 80 minutes, at random, counted after you leave.
-      Going ashore from your ship takes 20 minutes.
-    </li>
-    <li>
-      Between 2:00 and 3:00 AM, an Item Shop sells only its secret item, if it
-      has one.
-    </li>
-  </ul>
+  <h2 id="time">Time in town</h2>
+  <p class="time">
+    A visit takes 40, 60, or 80 minutes, at random, counted after you leave.
+    Going ashore from your ship takes 20 minutes.
+  </p>
 </Base>
 
 <style>
-  .tasks,
-  .hours {
+  .time {
     max-width: var(--prose-width);
-  }
-  .tasks td:first-child {
-    width: 60%;
-  }
-  .places {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .hours th {
-    font-weight: 600;
   }
   .cards {
     display: grid;
