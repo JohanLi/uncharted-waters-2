@@ -56,3 +56,12 @@
 .port-table a.where:hover {
   color: var(--accent);
 }
+
+/* The supply ports' table (SupplyPortTable.tsx): two columns, the first as
+   wide as the main table's Port column. */
+.supply-table {
+  max-width: 28rem;
+}
+.supply-table table {
+  table-layout: fixed;
+}

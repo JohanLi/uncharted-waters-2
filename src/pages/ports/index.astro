@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PortTable, { type PortRow } from "../../components/PortTable";
+import SupplyPortTable from "../../components/SupplyPortTable";
 import { latLong } from "../../components/WorldMap";
 import MapSheet from "../../components/MapSheet";
 import { dayPalette, mapPorts, mapVillages } from "../../lib/world-map";
@@ -86,6 +87,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     regions={regions}
     nations={nations}
     buildings={OPTIONAL}
+    supplyPorts={supplyPorts.map((port) => port.name)}
   />
 
   {/* Where links open the map in a sheet beside the table. */}
@@ -149,41 +151,7 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
         Every supply port is this same town; only the name changes.
       </figcaption>
     </figure>
-    <div class="sailor-table port-table supply-table">
-      <div class="scroll">
-        <table>
-          {/* The main table's Port width, so Where lines up in both. */}
-          <colgroup>
-            <col class="port-width" />
-            <col />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col" class="text">
-                Port
-              </th>
-              <th scope="col" class="text">
-                Where
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {supplyPorts.map((port) => (
-              <tr>
-                <th scope="row" class="text name">
-                  {port.name}
-                </th>
-                <td class="text">
-                  <a class="where" href={port.mapHref}>
-                    {port.at}
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <SupplyPortTable client:load rows={supplyPorts} />
   </section>
 </Base>
 
@@ -218,12 +186,6 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
       margin: 0.25rem 0 1rem 32px;
     }
   }
-  .supply-table {
-    max-width: 28rem;
-  }
-  .supply-table table {
-    table-layout: fixed;
-  }
   .town-map {
     position: relative;
   }
@@ -252,14 +214,6 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     margin-top: 6px;
     color: var(--muted);
     font-size: 0.875rem;
-  }
-  .where {
-    color: var(--muted);
-    font: 0.8rem var(--font-data);
-    white-space: nowrap;
-  }
-  .where:hover {
-    color: var(--accent);
   }
   .about li + li {
     margin-top: 4px;

@@ -1,4 +1,9 @@
 import { useState } from "preact/hooks";
+import {
+  matchesSearch,
+  setPortSearch,
+  usePortSearch,
+} from "../lib/port-search";
 import "./SailorTable.css";
 import "./PortTable.css";
 
@@ -6,7 +11,8 @@ import "./PortTable.css";
 // port order within each: name, where it is (a link to the world map), allied nation, Economy and Industry
 // (the two that sort, within each section),
 // the Market's specialty, and the buildings not every port has. A name
-// search, and filters for region, nation, and building. Rendered on the server too, so the full
+// search, which the supply ports' table below follows too, and filters for
+// region, nation, and building. Rendered on the server too, so the full
 // table is in the HTML without JavaScript.
 
 export interface PortRow {
@@ -25,13 +31,6 @@ export interface PortRow {
   buildings: string[];
 }
 
-// Lower case without accents, so "sao" finds São Jorge.
-const folded = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-
 type SortKey = "economy" | "industry";
 interface Sort {
   key: SortKey;
@@ -43,21 +42,23 @@ export default function PortTable({
   regions,
   nations,
   buildings,
+  supplyPorts,
 }: {
   groups: { title: string; rows: PortRow[] }[];
   regions: string[];
   nations: string[];
   buildings: string[];
+  /** The supply ports' names, to count those the search finds. */
+  supplyPorts: string[];
 }) {
-  const [query, setQuery] = useState("");
+  const query = usePortSearch();
   const [region, setRegion] = useState("");
   const [nation, setNation] = useState("");
   const [building, setBuilding] = useState("");
   const [sort, setSort] = useState<Sort | null>(null);
 
-  const wanted = folded(query.trim());
   const shown = (row: PortRow) =>
-    folded(row.name).includes(wanted) &&
+    matchesSearch(row.name, query) &&
     (!region || row.region === region) &&
     (!nation || row.ally === nation) &&
     (!building || row.buildings.includes(building));
@@ -74,6 +75,12 @@ export default function PortTable({
     (n, group) => n + group.rows.filter(shown).length,
     0,
   );
+
+  // Supply ports are only counted while searching: none has an ally or a
+  // region to filter by.
+  const supplyFound = query.trim()
+    ? supplyPorts.filter((name) => matchesSearch(name, query)).length
+    : 0;
 
   // Each click on a header cycles: highest first, lowest first, then back to
   // the game's port order.
@@ -135,7 +142,7 @@ export default function PortTable({
             type="search"
             value={query}
             placeholder="Find a port"
-            onInput={(e) => setQuery(e.currentTarget.value)}
+            onInput={(e) => setPortSearch(e.currentTarget.value)}
           />
         </label>
         {select("Region", region, setRegion, regions)}
@@ -143,6 +150,16 @@ export default function PortTable({
         {select("Building", building, setBuilding, buildings)}
         <span class="count" aria-live="polite">
           {count === total ? `${total} ports` : `${count} of ${total} ports`}
+          {supplyFound > 0 && (
+            <>
+              {", and "}
+              <a href="#supply-ports">
+                {supplyFound === 1
+                  ? "1 supply port"
+                  : `${supplyFound} supply ports`}
+              </a>
+            </>
+          )}
         </span>
       </div>
       <div class="scroll">
