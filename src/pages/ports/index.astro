@@ -61,8 +61,6 @@ const supplyPorts = ports.slice(REGULAR_PORTS).map((port) => ({
   at: latLong(port.position.x, port.position.y),
   mapHref: onMap(port.name),
 }));
-// Lisbon's town beside the notes on the table, as an example of a port's town.
-const lisbon = ports[0]!;
 const supplyTown = ports[REGULAR_PORTS]!;
 const harbor = supplyTown.buildings!["3"]!;
 // The Harbor's label just below its door, which spans x + 1 to x + 2.
@@ -100,23 +98,6 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 
   <section class="about" aria-labelledby="about">
     <h2 id="about">About this table</h2>
-    <figure class="town-figure">
-      <div class="town-map">
-        <a href={pageUrl(`ports/${slug(lisbon.name)}`, "town")}>
-          <img
-            src={townMapUrl(lisbon, 0)}
-            alt="Map of Lisbon: the town around its harbor, with its buildings."
-            width="1536"
-            height="1536"
-            loading="lazy"
-          />
-        </a>
-      </div>
-      <figcaption>
-        Lisbon. Every port has a town of its own, shown on its page with each
-        building marked.
-      </figcaption>
-    </figure>
     <p>
       The ports are listed by region, in the order the game lists them. Each
       position opens the port on a map beside the table; the
@@ -142,7 +123,13 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
 
   <section class="supply" aria-labelledby="supply-ports">
     <h2 id="supply-ports">Supply ports</h2>
-    {/* The shared town floats right; the text and the table run beside it. */}
+    <p class="lead">
+      The {supplyPorts.length} supply ports have only a
+      <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>. You
+      can't invest in them, so they're never any nation's ally. Unlike regular
+      ports, you can rename them, with Rename Port at the Harbor.
+    </p>
+    {/* The shared town floats right, beside the table. */}
     <figure class="town-figure">
       <div class="town-map">
         <a href={townMapUrl(supplyTown, REGULAR_PORTS)}>
@@ -162,16 +149,14 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
         Every supply port is this same town; only the name changes.
       </figcaption>
     </figure>
-    <p class="lead">
-      The {supplyPorts.length} supply ports have only a
-      <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>, where
-      you take on water, food, lumber, and shot. They have no Market, no nation,
-      and no investment. They're the only ports you can rename: Rename Port at
-      the Harbor gives one a name of your own, up to eight letters.
-    </p>
     <div class="sailor-table port-table supply-table">
       <div class="scroll">
         <table>
+          {/* The main table's Port width, so Where lines up in both. */}
+          <colgroup>
+            <col class="port-width" />
+            <col />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col" class="text">
@@ -216,8 +201,8 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   .about ul {
     padding-left: 1.2rem;
   }
-  /* Each section's town floats right on wide screens, above the text on
-     narrow ones. */
+  /* The supply ports' town floats right of their table on wide screens,
+     above it on narrow ones. */
   .about,
   .supply {
     display: flow-root;
@@ -235,6 +220,9 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
   }
   .supply-table {
     max-width: 28rem;
+  }
+  .supply-table table {
+    table-layout: fixed;
   }
   .town-map {
     position: relative;
