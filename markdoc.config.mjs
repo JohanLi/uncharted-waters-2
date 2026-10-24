@@ -61,6 +61,11 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/ShipyardGroups.astro"),
       selfClosing: true,
     },
+    // The ten figureheads with their pictures, Economy, and price.
+    figureheads: {
+      render: component("./src/components/markdoc/Figureheads.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
       attributes: {

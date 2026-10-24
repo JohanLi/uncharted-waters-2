@@ -1,0 +1,84 @@
+---
+import { slug } from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// The ten figureheads in the Shipyard's order, each with its picture from
+// the Ship card. The n-th costs 500 × n² gold; the first eight need 100 more
+// Economy each, and Angel and Goddess are rare finds.
+const NAMES = [
+  "Sea Horse",
+  "Commodore",
+  "Unicorn",
+  "Lion",
+  "Giant Eagle",
+  "Hero",
+  "Neptune",
+  "Dragon",
+  "Angel",
+  "Goddess",
+];
+const rows = NAMES.map((name, index) => ({
+  name,
+  image: `/images/figureheads/${slug(name)}.png`,
+  economy: index < 8 ? (index * 100).toLocaleString("en") : null,
+  price: (500 * (index + 1) ** 2).toLocaleString("en"),
+}));
+---
+
+<table class="figureheads">
+  <thead>
+    <tr>
+      <th scope="col">Figurehead</th>
+      <th scope="col" class="num">
+        Economy
+      </th>
+      <th scope="col" class="num">
+        Price
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <th scope="row">
+          <span class="with-picture">
+            <img
+              class="pixel"
+              src={row.image}
+              alt=""
+              width="48"
+              height="48"
+              loading="lazy"
+            />
+            {row.name}
+          </span>
+        </th>
+        <td class="num">
+          {row.economy ?? (
+            <a href={pageUrl("buildings/shipyard", "rare-finds")}>Rare find</a>
+          )}
+        </td>
+        <td class="num">{row.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .figureheads th[scope="row"] {
+    font-weight: 400;
+  }
+  .with-picture {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .with-picture img {
+    flex: none;
+    border-radius: 4px;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
