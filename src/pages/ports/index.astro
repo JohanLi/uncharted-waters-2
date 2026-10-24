@@ -40,7 +40,7 @@ const rows: PortRow[] = ports.slice(0, REGULAR_PORTS).map((port, id) => ({
   where: latLong(port.position.x, port.position.y),
   mapHref: onMap(port.name),
   region: regionOf(id)!,
-  ally: allyOf(port) ?? "None",
+  ally: allyOf(port) ?? "Neutral",
   economy: port.economy!,
   industry: port.industry!,
   specialty: portMarkets[id]?.specialty?.name ?? "",
@@ -68,7 +68,7 @@ const harbor = supplyTown.buildings!["3"]!;
 const TOWN_TILES = 96;
 const harborStyle = `left: ${((harbor.x + 1.5) / TOWN_TILES) * 100}%; top: ${((harbor.y + 2) / TOWN_TILES) * 100}%`;
 
-const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
+const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "Neutral"];
 ---
 
 <Base
@@ -111,8 +111,8 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
         which ships the Shipyard can build. Both change as nations invest.
       </li>
       <li>
-        A port is a nation’s <b>ally</b> once that nation’s support there
-        reaches 75%, as
+        A port is <b>allied with</b> a nation once that nation’s support there
+        reaches 75%; until then it’s <b>neutral</b>, as
         <a href={pageUrl("nations/sphere-of-influence")}>Sphere of influence</a>
         explains.
       </li>
@@ -128,8 +128,8 @@ const nations = [...NATIONS.filter((nation) => nation !== "Pirate"), "None"];
     <p class="lead">
       The {supplyPorts.length} supply ports have only a
       <a href={pageUrl("buildings/harbor", "supply-ports")}>Harbor</a>. You
-      can't invest in them, so they're never any nation's ally. Unlike regular
-      ports, you can rename them, with Rename Port at the Harbor.
+      can't invest in them, so they're always neutral. Unlike regular ports, you
+      can rename them, with Rename Port at the Harbor.
     </p>
     {/* The shared town floats right, beside the table. */}
     <figure class="town-figure">

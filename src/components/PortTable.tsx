@@ -22,7 +22,7 @@ export interface PortRow {
   where: string;
   mapHref: string;
   region: string;
-  /** The port's ally, or "None". */
+  /** The nation the port is allied with, or "Neutral". */
   ally: string;
   economy: number;
   industry: number;
@@ -146,7 +146,7 @@ export default function PortTable({
           />
         </label>
         {select("Region", region, setRegion, regions)}
-        {select("Ally", nation, setNation, nations)}
+        {select("Allied with", nation, setNation, nations)}
         {select("Building", building, setBuilding, buildings)}
         <span class="count" aria-live="polite">
           {count === total ? `${total} ports` : `${count} of ${total} ports`}
@@ -184,7 +184,7 @@ export default function PortTable({
                 Where
               </th>
               <th scope="col" class="text">
-                Ally
+                Allied with
               </th>
               {header("economy", "Economy")}
               {header("industry", "Industry")}

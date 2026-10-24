@@ -230,8 +230,8 @@ const gold = (n: number) => n.toLocaleString("en");
 
 // Sentences ending in a list, built whole so the full stop stays attached.
 const allyNote =
-  "A nation with 75% support or more is the port\u2019s ally" +
-  (ally ? "." : "; none has that yet.");
+  "A port is allied with a nation once its support there reaches 75%" +
+  (ally ? "." : "; this one is neutral for now.");
 ---
 
 <Base
@@ -271,7 +271,7 @@ const allyNote =
               Support
             </th>
             <th scope="col">
-              <span class="visually-hidden">Ally</span>
+              <span class="visually-hidden">Allied</span>
             </th>
           </tr>
         </thead>
@@ -280,7 +280,9 @@ const allyNote =
             <tr class:list={{ ally: entry.nation === ally }}>
               <td>{entry.nation}</td>
               <td class="num">{entry.value}%</td>
-              <td>{entry.nation === ally && <span class="tag">Ally</span>}</td>
+              <td>
+                {entry.nation === ally && <span class="tag">Allied</span>}
+              </td>
             </tr>
           ))}
         </tbody>
