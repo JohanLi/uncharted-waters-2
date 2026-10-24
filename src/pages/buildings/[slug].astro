@@ -15,7 +15,7 @@ import {
 import { pageUrl } from "../../lib/site";
 
 // One page per building: the vendor and greeting, opening hours, which ports
-// have it, the menu (from the frontmatter), the Markdoc body, and, for a
+// have it, the commands (from the frontmatter), the Markdoc body, and, for a
 // building only some ports have, the list of those ports by region.
 export async function getStaticPaths() {
   const entries = await getCollection("buildings");
@@ -115,38 +115,34 @@ const foundIn = everyPort
         <dt>Found in</dt>
         <dd>{everyPort ? foundIn : <a href="#ports">{foundIn}</a>}</dd>
       </div>
+      {data.menu.length > 0 && (
+        <div>
+          <dt>Commands</dt>
+          <dd>
+            <ul class="commands">
+              {data.menu.map((item) => (
+                <li>
+                  {item.page || item.anchor ? (
+                    <a
+                      href={
+                        item.page
+                          ? pageUrl(item.page, item.anchor)
+                          : `#${item.anchor}`
+                      }
+                    >
+                      {item.command}
+                    </a>
+                  ) : (
+                    item.command
+                  )}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
     </dl>
   </div>
-
-  {data.menu.length > 0 && (
-    <>
-      <h2 id="menu">Menu</h2>
-      <table class="menu">
-        <tbody>
-          {data.menu.map((item) => (
-            <tr>
-              <th scope="row">
-                {item.page || item.anchor ? (
-                  <a
-                    href={
-                      item.page
-                        ? pageUrl(item.page, item.anchor)
-                        : `#${item.anchor}`
-                    }
-                  >
-                    {item.command}
-                  </a>
-                ) : (
-                  item.command
-                )}
-              </th>
-              <td>{item.does}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  )}
 
   <Content />
 
@@ -215,19 +211,20 @@ const foundIn = everyPort
     margin: 0;
     font-weight: 600;
   }
-  .menu {
-    max-width: var(--prose-width);
+  /* The commands in the game's order, wrapping within the facts. */
+  .facts {
+    max-width: 28rem;
   }
-  .menu th {
+  .commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .commands li {
     white-space: nowrap;
-    vertical-align: top;
-  }
-  .menu th,
-  .menu td {
-    font-weight: 400;
-  }
-  .menu th {
-    font-weight: 600;
   }
   .ports {
     display: grid;

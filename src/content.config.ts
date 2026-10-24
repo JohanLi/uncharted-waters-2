@@ -63,13 +63,12 @@ const buildings = defineCollection({
     summary: z.string(),
     /** What the vendor says on entering, in the game's words. */
     greetings: z.array(z.string()).default([]),
-    /** The main menu in the game's order: what each command does, and where
-     * it's explained (an anchor on this page or another page's path). */
+    /** The main menu in the game's order, and where each command is
+     * explained (an anchor on this page or another page's path). */
     menu: z
       .array(
         z.object({
           command: z.string(),
-          does: z.string(),
           page: z.string().optional(),
           anchor: z.string().optional(),
         }),
