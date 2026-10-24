@@ -105,11 +105,16 @@ grey out the command.
 
 ## Gamble {% #gamble %}
 
-Gamble is always open, and offers **Black Jack** and **Dice** against
-strangers. Bets run from 10 to 500 gold. Your Luck doesn't help, and gambling
+Gamble is always open, and offers {% link page="buildings/pub" anchor="black-jack" %}Black Jack{% /link %} and {% link page="buildings/pub" anchor="dice" %}Dice{% /link %} against strangers.
+Bets run from 10 to 500 gold. Your Luck doesn't help, and gambling
 changes nothing but your gold.{% sidenote %}It doesn't touch your Fame or Luck, and takes no time.{% /sidenote %}
 
-### Black Jack
+Dice is nearly even: over many games you lose about 0.3% of what you bet. Black
+Jack at a flat bet loses about 16%, but your first card changes everything:
+with an Ace showing you win about 41% of the bet on average, with a ten-value
+card you about break even, and with anything from 2 to 9 you lose 19% to 38%.
+
+## Black Jack {% #black-jack %}
 
 Each round uses a freshly shuffled deck. **Your first card is dealt face up
 before you bet**, so you can bet high on a good card and low on a poor one.
@@ -132,7 +137,7 @@ The dealer winning with one of those hands costs you extra: five times your
 bet for the Ace and Jack of Spades, twice for an Ace and a face card, and three
 times for the others.
 
-### Dice
+## Dice {% #dice %}
 
 Dice is poker dice against two players.{% sidenote %}For bets under 200, the other players may first haggle the stake up.{% /sidenote %} Each rolls five dice up to three
 times, holding any dice they like between throws; you can also stop early.
@@ -146,10 +151,3 @@ are no straights, and spare dice never break a tie.
 | You tie one and beat the other                |  1.5× bet |
 | All three tie                                 |  1× bet  |
 | Either player wins, or they tie each other    |  nothing |
-
-### Odds
-
-Dice is nearly even: over many games you lose about 0.3% of what you bet. Black
-Jack at a flat bet loses about 16%, but your first card changes everything:
-with an Ace showing you win about 41% of the bet on average, with a ten-value
-card you about break even, and with anything from 2 to 9 you lose 19% to 38%.
