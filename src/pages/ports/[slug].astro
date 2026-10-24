@@ -185,7 +185,7 @@ const vagabondsHere = sailors.filter(
   (sailor) => sailor.role === "vagabond" && sailor.port === id,
 );
 
-// Stories with scenes in this port (a spoiler in itself).
+// Storylines with story events in this port (a spoiler in itself).
 const entries = await getCollection("mainCharacters");
 const storyVisits = stories
   .filter((story) => story.ports.some((visit) => visit.port === id))
@@ -461,9 +461,9 @@ const allyNote =
 
   {storyVisits.length > 0 && (
     <section class="spoiler-scope">
-      <h2 id="stories">Stories</h2>
+      <h2 id="storylines">Storylines</h2>
       <div class="spoiler">
-        <p>Main characters whose stories have scenes here:</p>
+        <p>Storylines with story events here:</p>
         <ul>
           {storyVisits.map((visit) => (
             <li>
@@ -472,7 +472,7 @@ const allyNote =
           ))}
         </ul>
       </div>
-      <SpoilerPlaceholder label="Show stories" />
+      <SpoilerPlaceholder label="Show storylines" />
     </section>
   )}
 </Base>
