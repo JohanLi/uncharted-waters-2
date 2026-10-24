@@ -23,33 +23,6 @@ const portsOf = (group: string) =>
     .map(([port]) => ports[Number(port)]!.name)
     .join(", ");
 
-// The 18 models any Shipyard can offer in its last two used-ship slots, in
-// the order they become available: one more for every 40 Economy.
-const USED_SHARED = [
-  "Balsa",
-  "Hansa Cog",
-  "Light Galley",
-  "Tallette",
-  "Caravela Latina",
-  "Caravela Redonda",
-  "Dhow",
-  "Buss",
-  "Flemish Galleon",
-  "Brigantine",
-  "Nao",
-  "Venetian Galeass",
-  "Pinnace",
-  "Carrack",
-  "La Reale",
-  "Xebec",
-  "Galleon",
-  "Sloop",
-];
-const usedFrom = (name: string) => {
-  const index = USED_SHARED.indexOf(name);
-  return index < 0 ? null : index * 40;
-};
-
 const yards = shipyardShips as Record<
   string,
   { shipId: string; industryRequirement: number }[]
@@ -68,7 +41,6 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
   power: ship.power,
   intoTheWind: INTO_THE_WIND[ship.sailType]!,
   oars: isOared(Number(id)),
-  usedFrom: usedFrom(ship.name),
   builtAt: Object.entries(yards).flatMap(([group, list]) =>
     list
       .filter((entry) => entry.shipId === id)
@@ -82,7 +54,7 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
 
 <Base
   title="Ships"
-  description="All 25 ships: price, durability, capacity, crew, guns, tacking, power, where each is built, and where it\u2019s sold used."
+  description="All 25 ships: price, durability, capacity, crew, guns, tacking, power, and where each is built."
 >
   <div class="intro">
     <h1>Ships</h1>
@@ -130,13 +102,6 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
         The ship's sails: how fast it goes straight into the wind, as a share of
         its speed straight downwind. Square-rigged ships like the Buss and
         Galleon manage 40%, lateen-rigged ones like the Caravela Latina 80%.
-      </dd>
-      <dt>Used from</dt>
-      <dd>
-        The Economy a port needs before any Shipyard can offer the ship used,
-        whatever it builds. A dash means only the Shipyards that build it sell
-        it used (
-        <a href={pageUrl("buildings/shipyard", "used-ship")}>Used Ship</a>).
       </dd>
       <dt>Oars</dt>
       <dd>
