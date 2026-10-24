@@ -23,12 +23,12 @@ menu:
 What a Market sells depends on the port's **market area** and its
 **Economy**: every port in an area draws on the same list of goods, and each
 good needs a minimum Economy
-({% link page="buildings/market" anchor="market-areas" %}Market areas{% /link %}).
+({% link page="buildings/market" anchor="market-areas" %}Market areas{% /link %}).{% sidenote %}A ship carries at most five different goods.{% /sidenote %}
 A port may also have a **specialty** of its own.{% sidenote %}A port stops selling its specialty once buying pushes its price index to 140%, and the vendor tells you it's out of stock; it comes back as the price falls again.{% /sidenote %}
 
-Prices are per lot.{% sidenote %}A ship carries at most five different goods.{% /sidenote %} Each good's price is its base price scaled by its price
+Prices are per lot. Each good's price is its base price scaled by its price
 index: at 100% it costs the base price, at 120% a fifth more. On top of that
-comes a **20% markup**, unless you carry the Tax Free Permit of the nation the
+comes a **20% markup**, unless you carry the {% link page="buildings/palace" anchor="tax-free-permit" %}Tax Free Permit{% /link %} of the nation the
 port is allied with.{% sidenote %}A neutral port always charges the markup.{% /sidenote %}
 
 ### Haggling {% #haggling %}
@@ -56,8 +56,9 @@ Each month, every index moves 1 to 5 points back toward 100%.
 ## Selling {% #selling %}
 
 Every Market buys every good, at its base price scaled by the price index,
-with no markup and no need for a permit. A port pays only half for its own
-specialty.
+with no markup and no need for a permit. What a Market pays depends on its
+market area: each area has its own base price for every good. A port pays
+only half for its own specialty.{% sidenote %}There's no haggling when you sell.{% /sidenote %}
 
 Every lot in a sale fetches the same price; the index only drops once the
 sale is done.
@@ -72,12 +73,15 @@ Economy 630, 6,300 gold buys 10%.{% sidenote %}The support comes evenly from the
 Once your nation's support reaches 75%, the port becomes its ally
 ({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}),
 and winning it this way earns Trade Fame equal to its Economy plus its
-Industry ({% link page="progression/fame" %}Fame{% /link %}).{% sidenote %}A pirate's investment takes support from the nations but gives it to no one, so it can turn an allied port neutral ({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}).{% /sidenote %}
+Industry ({% link page="progression/fame" %}Fame{% /link %}).{% sidenote %}A pirate's investment takes support from the nations but gives it to no one, so it can turn an allied port neutral.{% /sidenote %}
 
 A port takes at most 50,000 gold of investment a month.{% sidenote %}The Markets of the six national capitals take no investment at all.{% /sidenote %}
 At the end of the month, every 30,000 gold invested in it adds 100 to its
 Economy, so Economy rises by at most 166 a month, and never past
 1,000.{% sidenote %}Economy never falls.{% /sidenote %}
+
+Investing at the {% link page="buildings/shipyard" anchor="invest" %}Shipyard{% /link %} wins support the same way, with the
+port's Industry in place of its Economy, and raises Industry instead.
 
 ## Market Rate {% #market-rate %}
 
