@@ -8,7 +8,8 @@ import "./MapSheet.css";
 // ringed on that place, and another such click moves it; the table stays
 // in view. Everything shows: ports, supply ports, and villages. A click
 // with a modifier key, or a middle click, still follows the link, and the
-// map's code and data load only when the sheet first opens.
+// map's code and data load only when the sheet first opens. While open, the
+// table row whose link the sheet shows is highlighted.
 
 const EVERYTHING = {
   supplyPorts: true,
@@ -37,6 +38,8 @@ export default function MapSheet({
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [link, setLink] = useState<string | null>(null);
+  // The clicked link's href as written, to find its row again.
+  const [href, setHref] = useState<string | null>(null);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -57,6 +60,7 @@ export default function MapSheet({
       if (!url.search || anchor.closest(".map-sheet")) return;
       event.preventDefault();
       setLink(url.pathname + url.search);
+      setHref(anchor.getAttribute("href"));
       if (!loaded)
         void import("./WorldMap").then((module) =>
           setLoaded({
@@ -74,6 +78,41 @@ export default function MapSheet({
   useEffect(() => {
     document.documentElement.classList.toggle("map-sheet-open", !!link);
   }, [link]);
+
+  // The row is found by its link through a style rule rather than marked,
+  // so the highlight stays on the right port when a table re-sorts or
+  // filters its rows.
+  const rowSelector =
+    link && href ? `tr:has(a[href="${CSS.escape(href)}"])` : null;
+  useEffect(() => {
+    if (!rowSelector) return;
+    const style = document.createElement("style");
+    style.textContent = `${rowSelector} > * { background: var(--accent-soft); }`;
+    document.head.append(style);
+    return () => style.remove();
+  }, [rowSelector]);
+
+  // Once the page has made room for the sheet, the row scrolls into what is
+  // still in view if it isn't: on a narrow screen, the strip above the
+  // sheet.
+  useEffect(() => {
+    if (!rowSelector) return;
+    const frame = requestAnimationFrame(() => {
+      const row = document.querySelector(rowSelector);
+      if (!row) return;
+      const rect = row.getBoundingClientRect();
+      const sheet = document
+        .querySelector(".map-sheet")
+        ?.getBoundingClientRect();
+      const bottom = sheet && sheet.top > 0 ? sheet.top : window.innerHeight;
+      if (rect.top >= 0 && rect.bottom <= bottom) return;
+      window.scrollBy({
+        top: rect.top - (bottom - rect.height) / 2,
+        behavior: "smooth",
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [rowSelector]);
 
   // Escape closes the sheet, unless the map is full screen.
   useEffect(() => {
