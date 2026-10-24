@@ -1,0 +1,52 @@
+---
+import MarketAreaTable, {
+  type MarketAreaRow,
+} from "../../components/MarketAreaTable";
+import {
+  MARKET_AREAS,
+  marketAreas,
+  portMarkets,
+  ports,
+  slug,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// The 13 market areas, searchable by good (MarketAreaTable).
+const place = (id: number) => ({
+  name: ports[id]!.name,
+  href: pageUrl(`ports/${slug(ports[id]!.name)}`),
+});
+const areas: MarketAreaRow[] = marketAreas.map((area) => {
+  const tiers = new Map<number, string[]>();
+  for (const good of [...area.listed].sort(
+    (a, b) => a.minimumEconomy - b.minimumEconomy,
+  ))
+    tiers.set(good.minimumEconomy, [
+      ...(tiers.get(good.minimumEconomy) ?? []),
+      good.name,
+    ]);
+  return {
+    name: MARKET_AREAS[area.id]!,
+    ports: area.ports.map(place),
+    tiers: [...tiers.entries()],
+    specialties: area.ports
+      .flatMap((id) => {
+        const specialty = portMarkets.find(
+          (port) => port.port === id,
+        )?.specialty;
+        return specialty
+          ? [
+              {
+                good: specialty.name,
+                economy: specialty.minimumEconomy,
+                port: place(id),
+              },
+            ]
+          : [];
+      })
+      .sort((a, b) => a.economy - b.economy),
+  };
+});
+---
+
+<MarketAreaTable client:load areas={areas} />

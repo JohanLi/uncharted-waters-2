@@ -9,6 +9,7 @@ import fleetsJson from "../data/fleets.json";
 import waitressesJson from "../data/waitresses.json";
 import itemsJson from "../data/items.json";
 import portMarketsJson from "../data/port-markets.json";
+import marketsJson from "../data/markets.json";
 import portraitFilesJson from "../data/portrait-files.json";
 
 export interface Sailor {
@@ -122,6 +123,24 @@ export const REGIONS = [
   "Far East",
 ];
 
+/** The 13 market areas by market ID, as the port screen names them under
+ * the port's name. Every port in one shares a list of goods. */
+export const MARKET_AREAS = [
+  "Iberia",
+  "Northern Europe",
+  "The Mediterranean",
+  "North Africa",
+  "Ottoman Empire",
+  "West Africa",
+  "Central America",
+  "South America",
+  "East Africa",
+  "Middle East",
+  "India",
+  "Southeast Asia",
+  "Far East",
+];
+
 export const HOUSE_OF_FORTUNE = "11";
 
 /** Building names by building ID. */
@@ -191,10 +210,18 @@ export const allyOf = (port: Port): string | undefined => {
 export interface PortMarket {
   port: number;
   name: string;
+  /** The market area whose list of goods the port shares (MARKET_AREAS). */
+  market: number;
   economy: number;
   /** Each goods category's stored rate; its price index is the rate + 50. */
   categoryRates: number[];
-  specialty: { good: number; name: string; basePrice: number } | null;
+  specialty: {
+    good: number;
+    name: string;
+    basePrice: number;
+    /** The port's Economy needed before the Market sells it. */
+    minimumEconomy: number;
+  } | null;
   buy: {
     good: number;
     name: string;
@@ -205,6 +232,15 @@ export interface PortMarket {
   }[];
 }
 export const portMarkets = portMarketsJson as unknown as PortMarket[];
+
+/** A market area's list of goods, which every port in it draws on: each
+ * good is sold once the port's Economy reaches its minimum. */
+export interface MarketArea {
+  id: number;
+  ports: number[];
+  listed: { good: number; name: string; minimumEconomy: number }[];
+}
+export const marketAreas = marketsJson as unknown as MarketArea[];
 
 /** The region a port belongs to, or undefined for a supply port. */
 export const regionOf = (port: number | null): string | undefined => {

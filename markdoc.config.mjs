@@ -36,6 +36,12 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Discoveries.astro"),
       selfClosing: true,
     },
+    // The 13 market areas: their ports, and their goods by the Economy each
+    // needs.
+    markets: {
+      render: component("./src/components/markdoc/Markets.astro"),
+      selfClosing: true,
+    },
     note: {
       render: component("./src/components/markdoc/Note.astro"),
     },

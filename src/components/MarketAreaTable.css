@@ -1,0 +1,76 @@
+/* The market areas table (MarketAreaTable.tsx); otherwise styled like the
+   sailor table. */
+.market-areas th,
+.market-areas td {
+  vertical-align: top;
+  padding-block: 8px;
+}
+/* Three columns that keep their widths; on narrow screens the table
+   scrolls. */
+.market-areas table {
+  table-layout: fixed;
+  min-width: 46rem;
+}
+.market-areas .area {
+  white-space: normal;
+}
+.market-areas .name {
+  display: block;
+  font-weight: 600;
+}
+/* The area's ports, small and quiet: a comma-separated line, as on the
+   building pages. */
+.market-areas .port-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.market-areas .port-list a {
+  color: var(--muted);
+}
+.market-areas .port-list a:hover {
+  color: var(--accent);
+}
+.market-areas .port-list li:not(:last-child) a::after {
+  content: ",";
+  display: inline-block;
+  margin-right: 0.3em;
+}
+/* One line per Economy needed: the number, then the goods it adds. */
+.market-areas .tiers {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.market-areas .tiers div {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 8px;
+}
+.market-areas .tiers dt {
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--font-data);
+  text-align: right;
+}
+.market-areas .tiers dd {
+  margin: 0;
+}
+/* A specialty's port, quieter than the good. */
+.market-areas .tiers .port {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.market-areas .tiers .port:hover {
+  color: var(--accent);
+}
+.market-areas mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: inherit;
+  font-weight: 600;
+}
