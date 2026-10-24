@@ -77,3 +77,11 @@
   color: inherit;
   font-weight: 600;
 }
+/* A shipyard group's ports are its row's heading, so they read as text. */
+.area-table .group-ports {
+  margin: 0;
+  font-size: inherit;
+}
+.area-table .group-ports a {
+  color: var(--text);
+}

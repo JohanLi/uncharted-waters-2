@@ -3,8 +3,8 @@ import { matchesSearch } from "../lib/port-search";
 import "./SailorTable.css";
 import "./AreaTable.css";
 
-// The eleven shipyard groups: each one's label with its ports beneath, and
-// its ships by the Industry they need. A search for a ship keeps the groups
+// The eleven shipyard groups, each shown by its ports (the game doesn't name
+// them), with its ships by the Industry they need. A search for a ship keeps the groups
 // that build it and marks it. Rendered on the server too, so the full table
 // is in the HTML without JavaScript.
 
@@ -14,7 +14,6 @@ interface Place {
 }
 
 export interface ShipyardGroupRow {
-  label: string;
   ports: Place[];
   /** Ships by the minimum Industry they need, lowest first. */
   tiers: [number, Place[]][];
@@ -57,7 +56,7 @@ export default function ShipyardGroupTable({
           <thead>
             <tr>
               <th scope="col" class="text">
-                Shipyard group
+                Ports
               </th>
               <th scope="col" class="text">
                 Ships, by the Industry they need
@@ -68,8 +67,7 @@ export default function ShipyardGroupTable({
             {shown.map((group) => (
               <tr>
                 <th scope="row" class="text area">
-                  <span class="name">{group.label}</span>
-                  <ul class="port-list">
+                  <ul class="port-list group-ports">
                     {group.ports.map((port) => (
                       <li>
                         <a href={port.href}>{port.name}</a>
