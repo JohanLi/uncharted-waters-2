@@ -80,11 +80,14 @@ const portLists =
         },
       ]
     : [{ title: "", groups: portGroups(portIds) }];
+// Palaces are exactly the six national capitals, the game's own term.
 const foundIn = everyPort
   ? "Every port"
-  : id === 10
-    ? `${portIds.filter((port) => !isMosque(port)).length} ports with a Church, ${portIds.filter(isMosque).length} with a Mosque`
-    : `${portIds.length} of the 100 ports`;
+  : id === 5
+    ? "The six national capitals"
+    : id === 10
+      ? `${portIds.filter((port) => !isMosque(port)).length} ports with a Church, ${portIds.filter(isMosque).length} with a Mosque`
+      : `${portIds.length} of the 100 ports`;
 ---
 
 <Base title={data.title} description={data.summary}>
