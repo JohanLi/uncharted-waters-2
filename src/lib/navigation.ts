@@ -84,8 +84,9 @@ export async function navigation(): Promise<NavGroup[]> {
           title: "Everyone else",
           href: "/characters",
           tabs: true,
+          // Alphabetical, as on the Characters page.
           pages: [
-            { title: "Vagabonds", href: "/characters/vagabonds" },
+            { title: "Fleet captains", href: "/characters/fleet-captains" },
             {
               title: "Generated sailors",
               href: "/characters/generated-sailors",
@@ -94,7 +95,7 @@ export async function navigation(): Promise<NavGroup[]> {
               title: "Scholars and collectors",
               href: "/characters/scholars-and-collectors",
             },
-            { title: "Fleet captains", href: "/characters/fleet-captains" },
+            { title: "Vagabonds", href: "/characters/vagabonds" },
             { title: "Waitresses", href: "/characters/waitresses" },
           ],
         },

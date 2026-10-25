@@ -33,6 +33,9 @@ const scholars = namedCharacters.filter((character) =>
   ["collector", "cartographer", "skill teacher"].includes(character.role),
 );
 const serving = waitresses.filter((waitress) => waitress.id > 0);
+const rulers = namedCharacters.filter(
+  (character) => character.role === "ruler",
+);
 
 // Sailors' cards show one face from each nation, so the faces show the
 // group's range; for vagabonds and captains, hand-drawn faces first.
@@ -54,13 +57,33 @@ const onePerNation = <T extends { nation: string }>(list: T[]) =>
       list.findIndex((other) => other.nation === sailor.nation) === index,
   );
 
-const groups = [
+// Alphabetical, as in the menu; Rulers last, since its card leads to Nations.
+const groups: {
+  title: string;
+  page: string;
+  anchor?: string;
+  text: string;
+  count: number | undefined;
+  faces: { name: string; src: string }[];
+}[] = [
   {
-    title: "Vagabonds",
-    page: "characters/vagabonds",
-    text: "Sailors waiting in Pubs and Lodges for a ship, ready to hire as mates.",
-    count: vagabonds.length,
-    faces: onePerNation(handDrawnFirst(vagabonds)).map((sailor) => ({
+    title: "Fleet captains",
+    page: "characters/fleet-captains",
+    text: "The commanders of the nations' and the pirates' fleets, with their ships.",
+    count: captains.length,
+    faces: onePerNation(handDrawnFirst(captains)).map((sailor) => ({
+      name: sailor.name,
+      src: sailorPortraitUrl(sailor),
+    })),
+  },
+  {
+    title: "Generated sailors",
+    page: "characters/generated-sailors",
+    text: "The vagabonds and captains whose faces and names the game builds from parts, with a generator to roll your own.",
+    count: undefined,
+    faces: onePerNation(
+      [...vagabonds, ...captains].filter((sailor) => sailor.canVanish),
+    ).map((sailor) => ({
       name: sailor.name,
       src: sailorPortraitUrl(sailor),
     })),
@@ -78,11 +101,11 @@ const groups = [
     })),
   },
   {
-    title: "Fleet captains",
-    page: "characters/fleet-captains",
-    text: "The commanders of the nations' and the pirates' fleets, with their ships.",
-    count: captains.length,
-    faces: onePerNation(handDrawnFirst(captains)).map((sailor) => ({
+    title: "Vagabonds",
+    page: "characters/vagabonds",
+    text: "Sailors waiting in Pubs and Lodges for a ship, ready to hire as mates.",
+    count: vagabonds.length,
+    faces: onePerNation(handDrawnFirst(vagabonds)).map((sailor) => ({
       name: sailor.name,
       src: sailorPortraitUrl(sailor),
     })),
@@ -98,15 +121,14 @@ const groups = [
     })),
   },
   {
-    title: "Generated sailors",
-    page: "characters/generated-sailors",
-    text: "The vagabonds and captains whose faces and names the game builds from parts, with a generator to roll your own.",
-    count: undefined,
-    faces: onePerNation(
-      [...vagabonds, ...captains].filter((sailor) => sailor.canVanish),
-    ).map((sailor) => ({
-      name: sailor.name,
-      src: sailorPortraitUrl(sailor),
+    title: "Rulers",
+    page: "nations",
+    anchor: "powers",
+    text: "The six nations' rulers, who give you royal missions and titles.",
+    count: rulers.length,
+    faces: rulers.map((character) => ({
+      name: character.name,
+      src: characterPortraitUrl(character),
     })),
   },
 ];
@@ -114,7 +136,7 @@ const groups = [
 
 <Base
   title="Characters"
-  description="Everyone you meet in the game: the six main characters, vagabonds to hire, scholars and collectors, fleet captains, and waitresses."
+  description="Everyone you meet in the game: the six main characters, the rulers, vagabonds to hire, scholars and collectors, fleet captains, and waitresses."
 >
   <h1>Characters</h1>
   <p>Everyone you meet in the game, by what they mean to you.</p>
@@ -133,7 +155,7 @@ const groups = [
     <ul class="cards">
       {groups.map((group) => (
         <li>
-          <a class="card group-card" href={pageUrl(group.page)}>
+          <a class="card group-card" href={pageUrl(group.page, group.anchor)}>
             <span class="stack" aria-hidden="true">
               {group.faces.slice(0, STACK).map((face) => (
                 <img
@@ -158,12 +180,6 @@ const groups = [
       ))}
     </ul>
   </section>
-
-  <p class="aside">
-    The rulers you meet at the Palace are on the
-    <a href={pageUrl("buildings/palace")}>Palace</a> and
-    <a href={pageUrl("nations")}>Nations</a> pages.
-  </p>
 </Base>
 
 <style>
@@ -241,10 +257,5 @@ const groups = [
     color: var(--muted);
     font-size: 0.875rem;
     line-height: 1.45;
-  }
-  .aside {
-    margin-top: 2rem;
-    color: var(--muted);
-    font-size: 0.9375rem;
   }
 </style>

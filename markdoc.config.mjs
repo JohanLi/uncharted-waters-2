@@ -66,6 +66,11 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Figureheads.astro"),
       selfClosing: true,
     },
+    // The six nations and the pirates: capitals, rulers, and allied ports.
+    powers: {
+      render: component("./src/components/markdoc/Powers.astro"),
+      selfClosing: true,
+    },
     // The Pubs' drinks: price per bottle and the ports serving each.
     "pub-drinks": {
       render: component("./src/components/markdoc/PubDrinks.astro"),

@@ -11,20 +11,12 @@ a foreign Palace.
 
 ## The seven powers {% #powers %}
 
-| Power    | Capital   | Ruler                  | Allied ports at the start |
-| -------- | --------- | ---------------------- | ------------------------: |
-| Portugal | Lisbon    | King Manuel I          |                        16 |
-| Spain    | Seville   | King Carlos I          |                        11 |
-| Turkey   | Istanbul  | Suleiman II            |                        13 |
-| England  | London    | King Henry VIII        |                         7 |
-| Italy    | Genoa     | The Governor-General   |                         6 |
-| Holland  | Amsterdam | The Governor-General   |                         8 |
-| Pirates  | none      | none                   |                         0 |
+{% powers /%}
 
 The capitals are the only ports with a Palace, where you meet your ruler
 ({% link page="buildings/palace" %}Palace{% /link %}). A capital always stays
-with its nation: no one can invest in it. Every other port can change hands
-through investment
+with its nation: no one can invest in it. Every other port except supply ports
+can change hands through investment
 ({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}).
 Each port's page shows which nations have support there.
 
@@ -39,18 +31,20 @@ The nation you serve decides:
   ({% link page="nations/royal-missions" %}Royal missions{% /link %});
 - whose ports your investments win, and whose Tax Free Permit you can get
   cheapest;
+- in whose ports haggling at the Market takes more off with each title
+  ({% link page="buildings/market" anchor="haggling" %}Haggling{% /link %});
 - whose fleets you shouldn't attack, and whose Letter of Marque makes attacks
   on others pay off
   ({% link page="nations/relations" %}Relations{% /link %}).
 
-**Defect**, at another nation's Palace, makes you that nation's subject and its
-capital your home port
+**Defect**, at another nation's Palace, switches you to that nation, and its
+capital becomes your home port
 ({% link page="buildings/palace" anchor="defect" %}Defect{% /link %}).
 
 ## Turning pirate {% #pirates %}
 
-You become a pirate only by being exiled. Attacking a fleet of your own nation
-costs you a great deal of its Friendship; if it falls to −60 or below, your
+You become a pirate only by being exiled. Defeating a fleet of your own nation
+costs you 20 to 28 of its Friendship; if it falls to −60 or below, your
 nation strips your title and exiles you, and from then on you serve the
 pirates
 ({% link page="nations/friendship" anchor="attacking-your-own" %}Friendship{% /link %}).
@@ -60,10 +54,14 @@ As a pirate:
 - you have no title and can't earn one, since rulers offer pirates no royal
   missions;
 - every Palace lets you in;
-- your investments still raise a port's Economy, but win no support for anyone;
+- your investments still raise a port's Economy and take support from the
+  nations, but give it to no one, so they can turn an allied port neutral
+  ({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %});
 - every victory, against any fleet, earns three times the ordinary Piracy
   Fame, with no need for a Letter of Marque
   ({% link page="progression/fame" %}Fame{% /link %}).
 
-The pirates have no ports of their own, but their fleets refit like any
-nation's.
+The pirates have no ports of their own.{% sidenote %}A pirate fleet you defeat comes back later, sailing from Algiers, which the game treats as the pirates' base.{% /sidenote %}
+
+You can leave piracy at any Palace: Defect makes you serve that nation, still
+without a title.

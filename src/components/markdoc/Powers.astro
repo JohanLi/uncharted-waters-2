@@ -1,0 +1,103 @@
+---
+import {
+  allyOf,
+  characterPortraitUrl,
+  namedCharacters,
+  ports,
+  REGULAR_PORTS,
+  slug,
+} from "../../lib/data";
+import { pageUrl } from "../../lib/site";
+
+// The six nations and the pirates: capital, ruler with portrait, and how many
+// ports each is allied with as a new game starts (from the first midnight).
+const NATIONS = [
+  { name: "Portugal", capital: "Lisbon", ruler: "King Manuel I" },
+  { name: "Spain", capital: "Seville", ruler: "King Carlos I" },
+  { name: "Turkey", capital: "Istanbul", ruler: "Suleiman II" },
+  { name: "England", capital: "London", ruler: "King Henry VIII" },
+  { name: "Italy", capital: "Genoa", ruler: "The Governor-General" },
+  { name: "Holland", capital: "Amsterdam", ruler: "The Governor-General" },
+];
+const regular = ports.slice(0, REGULAR_PORTS);
+const rows = NATIONS.map((nation) => {
+  const ruler = namedCharacters.find(
+    (character) =>
+      character.role === "ruler" && character.nation === nation.name,
+  );
+  if (!ruler) throw new Error(`No ruler for ${nation.name}`);
+  return {
+    ...nation,
+    portrait: characterPortraitUrl(ruler),
+    allied: regular.filter((port) => allyOf(port) === nation.name).length,
+  };
+});
+---
+
+<table class="powers">
+  <thead>
+    <tr>
+      <th scope="col">Power</th>
+      <th scope="col">Capital</th>
+      <th scope="col">Ruler</th>
+      <th scope="col" class="num">
+        Allied ports at the start
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <th scope="row">{row.name}</th>
+        <td>
+          <a href={pageUrl(`ports/${slug(row.capital)}`)}>{row.capital}</a>
+        </td>
+        <td>
+          <span class="ruler">
+            <img
+              class="pixel"
+              src={row.portrait}
+              alt=""
+              width="64"
+              height="80"
+              loading="lazy"
+            />
+            {row.ruler}
+          </span>
+        </td>
+        <td class="num">{row.allied}</td>
+      </tr>
+    ))}
+    <tr>
+      <th scope="row">Pirates</th>
+      <td>none</td>
+      <td>none</td>
+      <td class="num">0</td>
+    </tr>
+  </tbody>
+</table>
+
+<style>
+  .powers th[scope="row"] {
+    font-weight: 400;
+  }
+  .powers td,
+  .powers th {
+    vertical-align: middle;
+  }
+  /* The portrait beside the name, so a row is only as tall as the face. */
+  .ruler {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ruler img {
+    flex: none;
+    max-width: none;
+    border-radius: 4px;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
