@@ -8,7 +8,7 @@ import {
 import { pageUrl } from "../../lib/site";
 
 // The people in each port's residence who buy discoveries and charts,
-// teach skills, and analyse maps, as they are when a game starts.
+// teach skills, and read treasure maps, as they are when a game starts.
 const byRole = (role: NamedCharacter["role"]) =>
   namedCharacters.filter((character) => character.role === role);
 
@@ -53,31 +53,36 @@ const gold = (n: number) => n.toLocaleString("en");
 >
   <h1>Scholars and collectors</h1>
   <p>
-    Twelve people receive visitors in their residences, the special building in
-    their port, at any hour. They buy what you find, teach skills, and analyse
-    maps.
+    Twelve people live in the ports'{" "}
+    <a href={pageUrl("buildings/residences")}>residences</a> and buy what you
+    find, teach skills, and read treasure maps: five collectors, five
+    cartographers, and two skill teachers.
   </p>
 
   <h2 id="collectors">Collectors</h2>
   <p>
     Collectors buy your{" "}
     <a href={pageUrl("exploration/discoveries")}>discoveries</a> for gold and
-    Adventure Fame. You work for one at a time:
+    Adventure Fame. You work for one at a time. Their commands:
   </p>
   <ul>
     <li>
-      <b>Contract</b> signs with this collector and ends any other collector
-      contract. Without a contract, a collector won't buy or share rumours.
+      <b>Contract</b> signs you up to sell to this collector only, ending any
+      contract with another. Without a contract, Discovery and Rumor aren't
+      available.
     </li>
     <li>
-      <b>Discovery</b> sells a discovery you haven't reported yet. The Adventure
-      Fame is the same everywhere; the gold depends on the collector. A
-      discovery sold to a collector can't also be given to a ruler, and the
-      other way round.
+      <b>Discovery</b> sells a discovery you've made but haven't yet reported or
+      given to a ruler. The Adventure Fame is the same at every collector; the
+      gold depends on who you sell to, as listed below. Full prices are in the{" "}
+      <a href={pageUrl("exploration/discoveries", "catalog")}>catalog</a>.
     </li>
     <li>
-      <b>Rumor</b> gives the rough latitude and longitude of a site you haven't
-      discovered yet.
+      <b>Rumor</b> gives the latitude and longitude, to five degrees, of the
+      first village you haven't sighted yet, in catalog order, or says there's
+      nothing new. Asking again before you sight it names the same village. Your
+      Luck decides whether each rumor is true: with Luck 40 about half are, and
+      from Luck 79 all of them. A false rumor points somewhere made up.
     </li>
   </ul>
   <ul class="people">
@@ -93,15 +98,19 @@ const gold = (n: number) => n.toLocaleString("en");
         <span>
           <b>{character.name}</b>
           <span class="where">{character.portName}</span>
-          <span class="detail">Pays {character.goldPercent}% of the gold</span>
+          <span class="detail">
+            {character.goldPercent === 100
+              ? "Pays full price"
+              : `Pays ${character.goldPercent}% of full price`}
+          </span>
         </span>
       </li>
     ))}
   </ul>
   <p class="aside">
-    João can't sell to Butler Marco, the Franco family's butler; Bordeaux pays
-    as much. Pietro's sponsorship by the Duchess puts him under contract to
-    Marco.
+    A collector you're under contract with greets you by name. João can't sell
+    to Butler Marco, the Franco family's butler; Bordeaux pays as much. Pietro's
+    sponsorship by the Duchess puts him under contract to Marco.
   </p>
 
   <h2 id="cartographers">Cartographers</h2>
@@ -112,21 +121,22 @@ const gold = (n: number) => n.toLocaleString("en");
   </p>
   <ul>
     <li>
-      <b>Contract</b> needs the Cartography skill. It signs with this
-      cartographer and ends any other cartographer contract.
-    </li>
-    <li>
-      <b>Report</b> pays 80 gold and 5 Adventure Fame for every map square
-      charted since your last report.
+      <b>Contract</b> needs the Cartography skill. It signs you up with this
+      cartographer, ending any contract with another, and starts a fresh count
+      of charted map squares.
     </li>
     <li>
       <b>Learn Skills</b> teaches Cartography; see{" "}
       <a href="#lessons">Lessons</a>.
     </li>
     <li>
-      <b>Locate</b> reads a treasure map for 20,000 gold and gives the
-      treasure's latitude and longitude, to the nearest five degrees. You need
-      more than 20,000 gold on you, and you keep the map.
+      <b>Report</b> pays 80 gold and 5 Adventure Fame for every map square
+      charted since your last report, once a visit. You need a contract.
+    </li>
+    <li>
+      <b>Locate</b> reads a treasure map for 20,000 gold, and gives the
+      treasure's latitude and longitude to within five degrees. You keep the
+      map.
     </li>
   </ul>
   <ul class="people">
@@ -147,12 +157,13 @@ const gold = (n: number) => n.toLocaleString("en");
     ))}
   </ul>
   <p class="aside">
-    Ernst starts with the Cartography skill and under contract to Mercator.
+    Locate needs more than 20,000 gold on you. Ernst starts with the Cartography
+    skill and under contract to Mercator.
   </p>
 
   <h2 id="skill-teachers">Skill teachers</h2>
   <p>
-    Two scholars teach a skill each, for a fee; see{" "}
+    Two scholars teach one skill each, for a fee; see{" "}
     <a href="#lessons">Lessons</a>.
   </p>
   <ul class="people">
@@ -175,10 +186,7 @@ const gold = (n: number) => n.toLocaleString("en");
   </ul>
 
   <h3 id="lessons">Lessons</h3>
-  <p>
-    Each skill is taught by its own teacher, Cartography by any cartographer.
-    You need three abilities at or above the skill's requirements:
-  </p>
+  <p>You need three abilities at or above the skill's requirements:</p>
   <table class="requirements">
     <thead>
       <tr>
@@ -223,10 +231,6 @@ const gold = (n: number) => n.toLocaleString("en");
       ))}
     </tbody>
   </table>
-  <p class="aside">
-    The exact price is 100 × (5,000 ÷ (Charm ÷ 5 + 1) + 200) gold, with each
-    division rounded down, up to 60,000.
-  </p>
 </Base>
 
 <style>
