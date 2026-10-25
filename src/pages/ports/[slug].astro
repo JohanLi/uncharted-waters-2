@@ -227,11 +227,6 @@ const storyVisits = stories
   });
 
 const gold = (n: number) => n.toLocaleString("en");
-
-// Sentences ending in a list, built whole so the full stop stays attached.
-const allyNote =
-  "A port is allied with a nation once its support there reaches 75%" +
-  (ally ? "." : "; this one is neutral for now.");
 ---
 
 <Base
@@ -241,6 +236,9 @@ const allyNote =
   <Spoilers slot="head" />
   <span class="kicker">Port · {region}</span>
   <h1>{port.name}</h1>
+  {/* Said once for the whole page: every figure, list, and person here is as
+      a new game starts. */}
+  <p class="as-of">Shown as a new game starts.</p>
 
   <div class="overview">
     <div>
@@ -287,7 +285,6 @@ const allyNote =
           ))}
         </tbody>
       </table>
-      <p class="aside">{allyNote}</p>
     </div>
 
     {/* The town beside the figures; its heading is for the outline and
@@ -342,8 +339,8 @@ const allyNote =
       Ships page; those needing more Industry dimmed, with what they need. */}
   <p>
     {buildable.length > 0
-      ? "New ships built here at the start:"
-      : "No new ships are built here at the start."}
+      ? "New ships built here:"
+      : "No new ships are built here."}
   </p>
   {buildable.length > 0 && (
     <ul class="ships">
@@ -548,8 +545,14 @@ const allyNote =
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
-  .muted,
-  .aside {
+  /* The page's one "as at the start" label: there to be read, not to
+     compete with the figures. */
+  .as-of {
+    margin: -0.5rem 0 1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .muted {
     color: var(--muted);
     font-size: 0.9375rem;
   }
