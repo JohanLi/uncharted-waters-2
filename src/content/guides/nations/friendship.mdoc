@@ -23,7 +23,7 @@ whether you carry your own nation's Letter of Marque:
 
 | The fleet you defeat belongs to                         | Your nation's Friendship | The victim's Friendship |
 | ------------------------------------------------------- | ------------------------ | ----------------------- |
-| Any nation, without your nation's Letter of Marque, or any other nation with it | +5 to +9 | −10 to −14 |
+| Any nation without the Letter; with it, any nation not listed below | +5 to +9 | −10 to −14 |
 | A nation your nation dislikes (with the Letter)         | +10 to +18               | −3 to −4                |
 | A nation blockading yours (with the Letter)             | +15 to +27               | −2                      |
 | The nation yours is out to get (with the Letter)        | +20 to +36               | −1                      |
@@ -33,9 +33,9 @@ whether you carry your own nation's Letter of Marque:
 "Likes" and "dislikes" mean Relations of +30 or more and +10 or less; where
 several rows fit, the lowest one counts. A victory also lowers the two
 nations' Relations with each other. Defeating the pirates doesn't lower their
-Friendship this way. Only a victory counts: an enemy flagship that flees
-counts as a win here, but nightfall, your own retreat, or a surrender
-doesn't.
+Friendship this way. Only a victory counts: an enemy flagship that flees, or
+merchants who surrender before the battle, count as a win here; nightfall, or
+your own flagship fleeing or surrendering, don't.
 
 ### Attacking your own nation {% #attacking-your-own %}
 
@@ -45,7 +45,7 @@ to 56 if you carry its Letter of Marque. Then:
 - at −60 or below, you're **exiled**: you lose your title and become a pirate
   ({% link page="nations" anchor="pirates" %}Turning pirate{% /link %});
 - between −59 and −30, with a title, you're **shamed**: you lose your title
-  but stay a subject.
+  but keep serving your nation.
 
 Either way, any royal mission or Guild job you had is canceled, without the
 usual loss of Fame.
@@ -61,7 +61,6 @@ likes you 5 less, and your own nation 5 more
 Defecting at a foreign Palace costs 30 Friendship with the nation you leave,
 unless it's already below −70, and gains 10 with the nation you join, which
 ends up at least neutral, 0 ({% link page="buildings/palace" anchor="defect" %}Defect{% /link %}).
-It doesn't change how the nations see each other.
 
 ### Getting caught {% #getting-caught %}
 
@@ -73,8 +72,8 @@ a Palace it's reset to 0, elsewhere it rises by 20.
 ### Royal aid {% #royal-aid %}
 
 Your ruler sets aside gold and ships for you each month while your nation's
-Friendship is +30 or more, and lets everything set aside lapse if it falls to
-−30 or below
+Friendship is +30 or more, and lets everything set aside lapse if it falls
+below −30
 ({% link page="buildings/palace" anchor="gold" %}Palace{% /link %}).
 
 ### Hostile ports {% #hostile-ports %}
@@ -89,9 +88,9 @@ Once your Friendship with a nation falls to −20, its ports turn dangerous:
   Harbor, residences, Churches and Mosques are always safe, and so are neutral
   ports.
 
-Whether you get away depends on your **Swordplay**, helped by your Battle
-Level: Swordplay plus Swordplay × Battle Level ÷ 100, against a random number
-from 0 to 149, so 149 always escapes. If you're caught, the Palace's ruler
+Whether you get away depends on your **Swordplay**, helped a little by your
+Battle Level: with Swordplay 60 and Battle Level 20 you get away about half the
+time, and with Swordplay 100 and Battle Level 50 always. If you're caught, the Palace's ruler
 takes four fifths of the gold you carry and your bank account shrinks to a
 fifth; elsewhere the men take three quarters of the gold you carry.
 
@@ -103,7 +102,5 @@ seems … is out to get …". The further your Friendship with a nation is from
 
 ## Catalina and Spain {% #catalina %}
 
-{% spoiler label="Show Catalina's Spanish Friendship" %}
-On Catalina's first day at sea, her Friendship with Spain drops to −100,
-whatever it was, though she stays a Spanish subject.
-{% /spoiler %}
+Catalina turns pirate when she leaves Seville in her opening, and on her first
+day at sea her Friendship with Spain drops to −100.
