@@ -205,11 +205,9 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
   <div class="intro">
     <h1>Items</h1>
     <p>
-      Every item worth having, grouped by what it's for. You can carry 20. Item
-      Shops sell three items each by day, and some a secret one between 2:00 and
-      3:00 AM. They buy items back for half the price, rounded down to the
-      hundred, and more if your Luck lets you haggle. The
-      <a href={pageUrl("buildings/item-shop")}>Item Shop</a> page explains.
+      Every item worth having, grouped by what it's for. You can carry 20. For
+      buying and selling, see{" "}
+      <a href={pageUrl("buildings/item-shop")}>Item Shop</a>.
     </p>
     <ul class="toc">
       {GROUPS.map((group) => (
