@@ -276,9 +276,60 @@ Khan's fleet shows Portugal and is never unmasked.
 
 ### Lost fleets come back {% #fleet-regeneration %}
 
-A defeated fleet is gone only for a while. At the start of each month, the
-game refits defeated fleets with ships, more and better ones the richer the
-nation, and gives each a new captain: a sailor out of work, or a new
-generic sailor. The fleet then sails again from its capital. The richest
-nations end up sending out fleets of nothing but Galleons, Venetian
-Galeasses, or Carracks.
+A defeated fleet is gone only for a while. At the start of each month the
+game rebuilds every fleet that was defeated; one that got away keeps its
+losses until it's defeated.
+
+**Ships.** A rebuilt fleet gets ten new ships, each one of three models picked
+at random, depending on its nation, its kind, and its nation's Profit
+({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}):
+the richer the nation, the better the ships (below). Merchant fleets and the
+Buccaneers get Culverin, Demiculverin, or Saker guns; the others Cannon,
+Demicannon, or Canon Pedrero guns.{% sidenote %}A poor nation that loses several merchant or convoy fleets in the same month may send some back with fewer than ten ships.{% /sidenote %}
+
+**Captain.** The fleet then gets a captain, on a coin flip: a sailor of its
+nation who's out of work, its old fleet captains first, or a brand-new
+generic sailor. The pirates draw instead on a few pirate captains of any
+nation
+({% link page="characters/fleet-captains" %}Fleet captains{% /link %}). If
+the side the coin picks has no one, the fleet waits another month; late in a
+game, once the game can't make any more sailors, that happens every other
+month on average.
+
+**Sailing again.** The fleet sets out from its nation's capital, which becomes
+its home port. For the pirates that's Algiers: a pirate fleet you defeat
+comes back based there, and from then on hunts like the Corsairs
+([What they do](#what-fleets-do)).
+
+#### What rebuilt fleets are made of {% #rebuilt-fleets %}
+
+Each ship is one of the three listed, at random: "Carrack ×2, Nao" means two
+Carracks for every Nao. The columns are the nation's Profit; the pirates' is
+the average of the six nations'.
+
+| Fleet               | Below 500                         | 500 to 999                              | 1,000 and up            |
+| ------------------- | --------------------------------- | --------------------------------------- | ----------------------- |
+| Portugal, merchant  | Nao, Brigantine, Caravela Latina  | Carrack, Nao, Brigantine                | Carrack ×2, Nao         |
+| Portugal, convoy    | Flemish Galleon ×2, Light Galley  | Venetian Galeass, La Reale, Flemish Galleon | Venetian Galeass    |
+| Portugal, voyaging  | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
+| Spain, merchant     | Nao, Brigantine ×2                | Carrack, Nao, Brigantine                | Carrack                 |
+| Spain, convoy       | Flemish Galleon ×2, Light Galley  | Venetian Galeass, La Reale, Flemish Galleon | Venetian Galeass    |
+| Spain, voyaging     | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
+| Turkey, merchant    | Nao, Caravela Latina ×2           | Carrack, Nao ×2                         | Xebec, Carrack ×2       |
+| Turkey, convoy      | Flemish Galleon, Light Galley ×2  | Venetian Galeass, Flemish Galleon ×2    | Venetian Galeass        |
+| Turkey, voyaging    | Carrack ×2, Nao                   | Xebec ×2, Carrack                       | Xebec                   |
+| England, merchant   | Pinnace, Caravela Latina ×2       | Carrack, Nao, Caravela Latina           | Carrack, Nao ×2         |
+| England, convoy     | Sloop, Carrack, Nao               | Galleon ×2, Carrack                     | Galleon                 |
+| England, voyaging   | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
+| Italy, merchant     | Buss, Tallette ×2                 | Buss ×2, Tallette                       | Carrack ×2, Buss        |
+| Italy, convoy       | La Reale ×2, Light Galley         | Venetian Galeass ×2, La Reale           | Venetian Galeass        |
+| Italy, voyaging     | Buss ×2, Nao                      | Carrack, Buss, Nao                      | Galleon ×2, Carrack     |
+| Holland, merchant   | Nao, Caravela Latina, Hansa Cog   | Carrack, Nao, Caravela Latina           | Carrack                 |
+| Holland, convoy     | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
+| Holland, voyaging   | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
+| Pirates, Buccaneers | Nao ×2, Pinnace                   | Galleon, Carrack, Nao                   | Galleon, Carrack ×2     |
+| Pirates, Corsairs   | Flemish Galleon ×2, Light Galley  | Venetian Galeass ×2, Flemish Galleon    | Venetian Galeass        |
+| Pirates, Privateers | Nao, Pinnace ×2                   | Galleon ×2, Nao                         | Galleon                 |
+
+At the start, Portugal, Turkey, and the pirates are already at 1,000 and up,
+and the other four nations at 500 to 999.
