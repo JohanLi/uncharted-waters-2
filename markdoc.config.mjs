@@ -71,6 +71,11 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Powers.astro"),
       selfClosing: true,
     },
+    // The Info menu's Chart at the start, as far as ships reach, and whole.
+    "chart-states": {
+      render: component("./src/components/markdoc/ChartStates.astro"),
+      selfClosing: true,
+    },
     // The Pubs' drinks: price per bottle and the ports serving each.
     "pub-drinks": {
       render: component("./src/components/markdoc/PubDrinks.astro"),

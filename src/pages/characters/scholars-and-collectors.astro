@@ -45,6 +45,9 @@ const priceRows = [
   })),
 ];
 const gold = (n: number) => n.toLocaleString("en");
+// Rumors and reports are explained in full on Discoveries and Cartography.
+const rumorsUrl = pageUrl("exploration/discoveries", "finding");
+const reportingUrl = pageUrl("exploration/cartography", "reporting");
 ---
 
 <Base
@@ -78,11 +81,9 @@ const gold = (n: number) => n.toLocaleString("en");
       <a href={pageUrl("exploration/discoveries", "catalog")}>catalog</a>.
     </li>
     <li>
-      <b>Rumor</b> gives the latitude and longitude, to five degrees, of the
-      first village you haven't sighted yet, in catalog order, or says there's
-      nothing new. Asking again before you sight it names the same village. Your
-      Luck decides whether each rumor is true: with Luck 40 about half are, and
-      from Luck 79 all of them. A false rumor points somewhere made up.
+      <b>Rumor</b> gives the rough position of a village you haven't sighted
+      yet; your Luck decides whether it's true. See{" "}
+      <a href={rumorsUrl}>Discoveries</a>.
     </li>
   </ul>
   <ul class="people">
@@ -130,8 +131,9 @@ const gold = (n: number) => n.toLocaleString("en");
       <a href="#lessons">Lessons</a>.
     </li>
     <li>
-      <b>Report</b> pays 80 gold and 5 Adventure Fame for every map square
-      charted since your last report, once a visit. You need a contract.
+      <b>Report</b> pays for the map squares you've charted since your last
+      report, once a visit. You need a contract. See{" "}
+      <a href={reportingUrl}>Cartography</a>.
     </li>
     <li>
       <b>Locate</b> reads a treasure map for 20,000 gold, and gives the

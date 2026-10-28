@@ -1,0 +1,101 @@
+---
+// The Info menu's Chart in three states, drawn from the game's files by
+// scripts/chart: a switch picks which one shows, without any script.
+const STATES = [
+  {
+    id: "start",
+    label: "At the start",
+    src: "/images/chart/chart-start.png",
+    alt: "The Chart with only Europe drawn and the rest of the world blank.",
+  },
+  {
+    id: "chartable",
+    label: "Every square ships can reach",
+    src: "/images/chart/chart-chartable.png",
+    alt: "The Chart with the seas and coasts drawn, and blank squares left deep inland in Asia, North America, Greenland, Africa, Brazil, and Australia.",
+  },
+  {
+    id: "complete",
+    label: "Filled in past 3,300",
+    src: "/images/chart/chart-complete.png",
+    alt: "The Chart with the whole world drawn.",
+  },
+];
+---
+
+<figure class="chart-states">
+  <div class="switch" role="radiogroup" aria-label="Chart">
+    {STATES.map((state, index) => (
+      <label>
+        <input
+          type="radio"
+          name="chart-state"
+          value={state.id}
+          checked={index === 0}
+        />
+        <span>{state.label}</span>
+      </label>
+    ))}
+  </div>
+  <div class="frames">
+    {STATES.map((state) => (
+      <img
+        class={`pixel ${state.id}`}
+        src={state.src}
+        alt={state.alt}
+        width="640"
+        height="400"
+        loading="lazy"
+      />
+    ))}
+  </div>
+</figure>
+
+<style>
+  .chart-states {
+    margin: 1rem 0 1.5rem;
+  }
+  .switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .switch span {
+    display: block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .switch input:checked + span {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .switch input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .frames img {
+    display: none;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: 4px;
+  }
+  /* The picture for the chosen state. */
+  .chart-states:has(input[value="start"]:checked) .start,
+  .chart-states:has(input[value="chartable"]:checked) .chartable,
+  .chart-states:has(input[value="complete"]:checked) .complete {
+    display: block;
+  }
+</style>
