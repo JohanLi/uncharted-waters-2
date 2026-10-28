@@ -5,15 +5,14 @@ summary: How your ruler calls for you, the seven kinds of royal mission, and the
 order: 4
 ---
 
-A royal mission is the only way to earn a **title**. Your ruler offers one
+A royal mission is the only way to earn a **{% link page="progression/titles" %}title{% /link %}**. Your ruler offers one
 when your Fame is high enough, and completing it raises your title by one
 rank.
 
 ## Becoming eligible {% #eligibility %}
 
-You're eligible once your highest Fame (Trade, Piracy, or Adventure, never
-added together) reaches the next title's requirement, 500 × (your title's rank
-+ 1)²:
+You're eligible once your highest {% link page="progression/fame" %}Fame{% /link %} (Trade, Piracy, or Adventure, never
+added together) reaches the next title's requirement:
 
 | Next title | Highest Fame needed |
 | ---------- | ------------------: |
@@ -35,14 +34,11 @@ A Duke has no higher title to earn, and the pirates have no ruler to serve
 Being eligible isn't enough: word has to reach you that your ruler is looking
 for you. It comes:
 
-- when you enter a **Harbor** in one of your own nation's ports, or
-- when you **Treat** the house in any port's **Pub**.
+- when you enter a **{% link page="buildings/harbor" %}Harbor{% /link %}** in one of your own nation's ports, or
+- when you **{% link page="buildings/pub" anchor="treat" %}Treat{% /link %}** the house in any port's **Pub**.
 
-The message repeats until you've seen your ruler. Meanwhile the Guild gives
-you no jobs, only the same reminder, and you can't defect. Then go to your
-home port's Palace and choose **Meet Ruler**
-({% link page="buildings/palace" anchor="meet-ruler" %}Palace{% /link %}). An
-untitled captain is let into their own Palace for this audience.
+Then go to your home port's Palace and choose **Meet Ruler**
+({% link page="buildings/palace" anchor="meet-ruler" %}Palace{% /link %}).{% sidenote %}Until you do, the message keeps coming, the Guild has no jobs for you, and you can't defect.{% /sidenote %}
 
 ## The offer {% #offer %}
 
@@ -59,10 +55,8 @@ Which mission you're offered depends on your highest Fame and your title:
 | Piracy            | defeating a fleet, delivering documents, negotiating a treaty                       |
 | Adventure         | discoveries, the special search, delivering documents, negotiating a treaty          |
 
-Untitled captains are never sent with documents or treaties, and the special
-search is only offered from Squire up. When two Fames are equal, Adventure
-counts first, then Piracy. The offer is worked out from the date: asking on a
-different day can bring a different mission.
+Without a title, you're never sent with documents or treaties, and the
+special search is only offered from Squire up.{% sidenote %}When two Fames are equal, Adventure counts first, then Piracy. The offer is worked out from the date, so asking on a different day can bring a different mission.{% /sidenote %}
 
 ## The missions {% #missions %}
 
@@ -70,7 +64,7 @@ different day can bring a different mission.
 
 Bring the ruler a number of lots of one good: worth about 1,000 gold at your
 capital's base prices up to Squire, 5,000 from Knight to Baron, and 20,000
-from Viscount up, at most 250 lots.
+from Viscount up.{% sidenote %}It's never more than 250 lots.{% /sidenote %}
 
 | Title              | Goods                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------- |
@@ -78,9 +72,9 @@ from Viscount up, at most 250 lots.
 | Knight to Baron    | Coral, Amber, Ivory, Pearl, Tortoise Shell, or Gold                                |
 | Viscount and above | Clove, Cinnamon, Pepper, Nutmeg, Pimento, Ginger, Tobacco, Tea, Coffee, or Cacao   |
 
-Your capital's Market closes for the length of the mission, "while the head
-trader recovers from the plague", so you must buy elsewhere. You can hand over
-part of the load and bring the rest later. The goods aren't paid for.
+Your capital's Market closes for the length of the mission, so you must buy
+elsewhere. You can hand over part of the load and bring the rest later. The
+goods aren't paid for.
 
 ### Delivering documents {% #documents %}
 
@@ -100,53 +94,54 @@ Squire, 5 from Knight to Baron, 10 from Viscount up
 
 ### Discoveries {% #discoveries %}
 
-Find discoveries and give them to the ruler instead of a collector. Each
-audience takes one unreported discovery and counts its value against a target
-of 50 up to Squire, 100 from Knight to Baron, or 150 from Viscount up; the
-mission is done when one discovery's value covers what's left. Discoveries
-given to the ruler can't be sold, and pay nothing
-({% link page="exploration/discoveries" %}Discoveries{% /link %}).
+Find discoveries and give them to the ruler instead of a {% link page="characters/scholars-and-collectors" anchor="collectors" %}collector{% /link %}. The ruler
+wants their difficulties to add up to 50 up to Squire, 100 from Knight to
+Baron, or 150 from Viscount up, and takes one discovery you haven't sold at
+each audience. A single hard discovery can be enough, but no discovery's
+difficulty is above 100, so from Viscount up it always takes at least two
+({% link page="exploration/discoveries" anchor="catalog" %}Discoveries{% /link %}).{% sidenote %}You don't choose which: the ruler takes the first one you haven't sold, in the catalog's order.{% /sidenote %}
+The ruler never says how much is left. Discoveries given to the ruler can't be
+sold, and pay nothing.
 
 ### Defeating a fleet {% #defeat-a-fleet %}
 
 Defeat a fleet of the nation yours is out to get, or of the pirates if that's
 who it's after
 ({% link page="nations/relations" anchor="targets" %}Relations{% /link %}).
-Any of that power's fleets counts, but only a real victory: a fleet whose
-flagship flees doesn't. The ruler gives no other reward, but the battle earns
-Piracy Fame as usual.
+Any of their fleets counts, but only if you beat it outright. If its flagship
+gets away, the mission doesn't count the battle, even though it still earns
+you Piracy Fame and changes your Friendships.
 
 ### The special search {% #special-search %}
 
-A treasure hunt for one of seven lost artifacts: the Gold Mask, Jade Table,
+A treasure hunt for one of seven {% link page="items" anchor="royal-treasures" %}lost artifacts{% /link %}: the Gold Mask, Jade Table,
 Statue of Eyes, Obsidian Plate, Dark Crystal, Pot of Fire, or Sword of Fate.
 
 1. The ruler names the artifact.
-2. **Job Assignment** at any Guild names the port whose Guild knows more.
+2. **{% link page="buildings/guild" anchor="job-assignment" %}Job Assignment{% /link %}** at any Guild names the port whose Guild knows more.
 3. That Guild names a sailor who knows about the treasure. Treating the house
    at a Pub sometimes tells you where the sailor is.
-4. Find the sailor in a Pub: through Gossip or Treat, they sell you the
+4. Find the sailor in a Pub: through {% link page="buildings/pub" anchor="meet" %}Gossip{% /link %} or {% link page="buildings/pub" anchor="treat" %}Treat{% /link %}, they sell you the
    artifact's map for 1,000 gold.
-5. Go ashore where the treasure lies and choose **Search**. Without the map,
+5. {% link page="at-sea" anchor="going-ashore" %}Go ashore{% /link %} where the treasure lies and choose **Search**. Without the map,
    you won't find it.
 6. Bring the artifact to your ruler for **100,000 gold** and the title.
 
 A cartographer's **Locate** reads the map for 20,000 gold and gives the site's
-latitude and longitude in steps of five degrees, give or take five
+latitude and longitude to within five degrees
 ({% link page="characters/scholars-and-collectors" anchor="cartographers" %}Cartographers{% /link %}).
 A waitress's hints follow the hunt too
-({% link page="characters/waitresses" %}Waitresses{% /link %}).
+({% link page="characters/waitresses" %}Waitresses{% /link %}). The hunt from an
+explorer's side is on {% link page="exploration" anchor="treasure" %}Exploration{% /link %}.
 
 ## Becoming a Duke {% #duke %}
 
-Becoming a Duke ends the game, unless a storyline ending came first. Once the
-ruler makes you a Duke, the screen goes black and you're asked to save: "Select
-a slot to save this game. Choose this slot to continue your quest as a Duke."
-The ending follows, with your ruler's congratulations, and the game closes.
-Load that save to keep playing as a Duke; the ending doesn't come again.
+Becoming a Duke plays an ending, but you can carry on afterward: just before
+it, the game asks you to save. Load that save to pick up where you left off,
+as a Duke; the ending doesn't play again.{% sidenote %}It doesn't play at all if your storyline's own ending came first.{% /sidenote %}
 
 ## Losing a title {% #losing %}
 
-Attacking your own nation's fleets can cost you your title, or your
-nationality, and cancels any mission without the usual loss of Fame
+Defeating your own nation's fleets can cost you your title, or get you exiled
+as a pirate, and cancels any mission without the usual loss of Fame
 ({% link page="nations/friendship" anchor="attacking-your-own" %}Friendship{% /link %}).
