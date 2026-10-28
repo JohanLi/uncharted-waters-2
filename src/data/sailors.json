@@ -14,7 +14,7 @@
       "knowledge": 73,
       "intuition": 85,
       "courage": 82,
-      "swordsmanship": 82,
+      "swordplay": 82,
       "charm": 89,
       "luck": null
     },
@@ -51,7 +51,7 @@
       "knowledge": 65,
       "intuition": 52,
       "courage": 86,
-      "swordsmanship": 92,
+      "swordplay": 92,
       "charm": 95,
       "luck": null
     },
@@ -88,7 +88,7 @@
       "knowledge": 61,
       "intuition": 43,
       "courage": 88,
-      "swordsmanship": 86,
+      "swordplay": 86,
       "charm": 82,
       "luck": null
     },
@@ -125,7 +125,7 @@
       "knowledge": 86,
       "intuition": 82,
       "courage": 62,
-      "swordsmanship": 53,
+      "swordplay": 53,
       "charm": 90,
       "luck": null
     },
@@ -163,7 +163,7 @@
       "knowledge": 75,
       "intuition": 87,
       "courage": 53,
-      "swordsmanship": 61,
+      "swordplay": 61,
       "charm": 81,
       "luck": null
     },
@@ -200,7 +200,7 @@
       "knowledge": 84,
       "intuition": 65,
       "courage": 53,
-      "swordsmanship": 42,
+      "swordplay": 42,
       "charm": 80,
       "luck": null
     },
@@ -238,7 +238,7 @@
       "knowledge": 86,
       "intuition": 53,
       "courage": 77,
-      "swordsmanship": 61,
+      "swordplay": 61,
       "charm": 87,
       "luck": 64
     },
@@ -278,7 +278,7 @@
       "knowledge": 86,
       "intuition": 89,
       "courage": 52,
-      "swordsmanship": 89,
+      "swordplay": 89,
       "charm": 59,
       "luck": 89
     },
@@ -317,7 +317,7 @@
       "knowledge": 57,
       "intuition": 83,
       "courage": 87,
-      "swordsmanship": 70,
+      "swordplay": 70,
       "charm": 55,
       "luck": 86
     },
@@ -354,7 +354,7 @@
       "knowledge": 68,
       "intuition": 59,
       "courage": 63,
-      "swordsmanship": 80,
+      "swordplay": 80,
       "charm": 84,
       "luck": 59
     },
@@ -392,7 +392,7 @@
       "knowledge": 83,
       "intuition": 74,
       "courage": 73,
-      "swordsmanship": 73,
+      "swordplay": 73,
       "charm": 79,
       "luck": 83
     },
@@ -430,7 +430,7 @@
       "knowledge": 63,
       "intuition": 64,
       "courage": 50,
-      "swordsmanship": 83,
+      "swordplay": 83,
       "charm": 89,
       "luck": 63
     },
@@ -467,7 +467,7 @@
       "knowledge": 75,
       "intuition": 84,
       "courage": 52,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 85,
       "luck": 58
     },
@@ -504,7 +504,7 @@
       "knowledge": 89,
       "intuition": 78,
       "courage": 55,
-      "swordsmanship": 85,
+      "swordplay": 85,
       "charm": 52,
       "luck": 85
     },
@@ -543,7 +543,7 @@
       "knowledge": 80,
       "intuition": 81,
       "courage": 52,
-      "swordsmanship": 73,
+      "swordplay": 73,
       "charm": 52,
       "luck": 75
     },
@@ -578,7 +578,7 @@
       "knowledge": 78,
       "intuition": 82,
       "courage": 78,
-      "swordsmanship": 55,
+      "swordplay": 55,
       "charm": 87,
       "luck": 51
     },
@@ -618,7 +618,7 @@
       "knowledge": 50,
       "intuition": 58,
       "courage": 56,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 77,
       "luck": 52
     },
@@ -656,7 +656,7 @@
       "knowledge": 88,
       "intuition": 55,
       "courage": 86,
-      "swordsmanship": 70,
+      "swordplay": 70,
       "charm": 89,
       "luck": 74
     },
@@ -693,7 +693,7 @@
       "knowledge": 83,
       "intuition": 60,
       "courage": 62,
-      "swordsmanship": 59,
+      "swordplay": 59,
       "charm": 78,
       "luck": 72
     },
@@ -733,7 +733,7 @@
       "knowledge": 73,
       "intuition": 69,
       "courage": 77,
-      "swordsmanship": 71,
+      "swordplay": 71,
       "charm": 86,
       "luck": 88
     },
@@ -772,7 +772,7 @@
       "knowledge": 54,
       "intuition": 71,
       "courage": 53,
-      "swordsmanship": 63,
+      "swordplay": 63,
       "charm": 55,
       "luck": 84
     },
@@ -810,7 +810,7 @@
       "knowledge": 66,
       "intuition": 66,
       "courage": 59,
-      "swordsmanship": 79,
+      "swordplay": 79,
       "charm": 75,
       "luck": 74
     },
@@ -845,7 +845,7 @@
       "knowledge": 50,
       "intuition": 52,
       "courage": 51,
-      "swordsmanship": 86,
+      "swordplay": 86,
       "charm": 83,
       "luck": 56
     },
@@ -883,7 +883,7 @@
       "knowledge": 75,
       "intuition": 83,
       "courage": 71,
-      "swordsmanship": 65,
+      "swordplay": 65,
       "charm": 89,
       "luck": 87
     },
@@ -921,7 +921,7 @@
       "knowledge": 65,
       "intuition": 85,
       "courage": 77,
-      "swordsmanship": 52,
+      "swordplay": 52,
       "charm": 51,
       "luck": 58
     },
@@ -960,7 +960,7 @@
       "knowledge": 79,
       "intuition": 70,
       "courage": 76,
-      "swordsmanship": 84,
+      "swordplay": 84,
       "charm": 55,
       "luck": 86
     },
@@ -998,7 +998,7 @@
       "knowledge": 87,
       "intuition": 79,
       "courage": 85,
-      "swordsmanship": 77,
+      "swordplay": 77,
       "charm": 86,
       "luck": 72
     },
@@ -1038,7 +1038,7 @@
       "knowledge": 59,
       "intuition": 60,
       "courage": 73,
-      "swordsmanship": 89,
+      "swordplay": 89,
       "charm": 88,
       "luck": 77
     },
@@ -1077,7 +1077,7 @@
       "knowledge": 80,
       "intuition": 58,
       "courage": 60,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 68,
       "luck": 78
     },
@@ -1116,7 +1116,7 @@
       "knowledge": 68,
       "intuition": 52,
       "courage": 53,
-      "swordsmanship": 58,
+      "swordplay": 58,
       "charm": 77,
       "luck": 62
     },
@@ -1154,7 +1154,7 @@
       "knowledge": 68,
       "intuition": 62,
       "courage": 68,
-      "swordsmanship": 84,
+      "swordplay": 84,
       "charm": 75,
       "luck": 89
     },
@@ -1192,7 +1192,7 @@
       "knowledge": 69,
       "intuition": 89,
       "courage": 66,
-      "swordsmanship": 58,
+      "swordplay": 58,
       "charm": 81,
       "luck": 60
     },
@@ -1227,7 +1227,7 @@
       "knowledge": 74,
       "intuition": 62,
       "courage": 85,
-      "swordsmanship": 72,
+      "swordplay": 72,
       "charm": 83,
       "luck": 63
     },
@@ -1265,7 +1265,7 @@
       "knowledge": 81,
       "intuition": 73,
       "courage": 73,
-      "swordsmanship": 54,
+      "swordplay": 54,
       "charm": 81,
       "luck": 55
     },
@@ -1305,7 +1305,7 @@
       "knowledge": 58,
       "intuition": 51,
       "courage": 86,
-      "swordsmanship": 64,
+      "swordplay": 64,
       "charm": 86,
       "luck": 66
     },
@@ -1343,7 +1343,7 @@
       "knowledge": 70,
       "intuition": 88,
       "courage": 72,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 83,
       "luck": 78
     },
@@ -1382,7 +1382,7 @@
       "knowledge": 77,
       "intuition": 68,
       "courage": 68,
-      "swordsmanship": 71,
+      "swordplay": 71,
       "charm": 62,
       "luck": 73
     },
@@ -1419,7 +1419,7 @@
       "knowledge": 73,
       "intuition": 67,
       "courage": 69,
-      "swordsmanship": 54,
+      "swordplay": 54,
       "charm": 65,
       "luck": 82
     },
@@ -1458,7 +1458,7 @@
       "knowledge": 53,
       "intuition": 66,
       "courage": 51,
-      "swordsmanship": 64,
+      "swordplay": 64,
       "charm": 74,
       "luck": 80
     },
@@ -1496,7 +1496,7 @@
       "knowledge": 77,
       "intuition": 57,
       "courage": 73,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 55,
       "luck": 83
     },
@@ -1534,7 +1534,7 @@
       "knowledge": 67,
       "intuition": 51,
       "courage": 50,
-      "swordsmanship": 66,
+      "swordplay": 66,
       "charm": 85,
       "luck": 53
     },
@@ -1569,7 +1569,7 @@
       "knowledge": 58,
       "intuition": 50,
       "courage": 59,
-      "swordsmanship": 56,
+      "swordplay": 56,
       "charm": 68,
       "luck": 58
     },
@@ -1607,7 +1607,7 @@
       "knowledge": 64,
       "intuition": 65,
       "courage": 61,
-      "swordsmanship": 75,
+      "swordplay": 75,
       "charm": 72,
       "luck": 73
     },
@@ -1647,7 +1647,7 @@
       "knowledge": 50,
       "intuition": 72,
       "courage": 80,
-      "swordsmanship": 69,
+      "swordplay": 69,
       "charm": 78,
       "luck": 63
     },
@@ -1685,7 +1685,7 @@
       "knowledge": 56,
       "intuition": 84,
       "courage": 60,
-      "swordsmanship": 74,
+      "swordplay": 74,
       "charm": 56,
       "luck": 62
     },
@@ -1722,7 +1722,7 @@
       "knowledge": 81,
       "intuition": 71,
       "courage": 86,
-      "swordsmanship": 51,
+      "swordplay": 51,
       "charm": 64,
       "luck": 52
     },
@@ -1762,7 +1762,7 @@
       "knowledge": 74,
       "intuition": 57,
       "courage": 89,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 78,
       "luck": 79
     },
@@ -1799,7 +1799,7 @@
       "knowledge": 51,
       "intuition": 62,
       "courage": 71,
-      "swordsmanship": 74,
+      "swordplay": 74,
       "charm": 52,
       "luck": 66
     },
@@ -1837,7 +1837,7 @@
       "knowledge": 86,
       "intuition": 89,
       "courage": 69,
-      "swordsmanship": 76,
+      "swordplay": 76,
       "charm": 81,
       "luck": 50
     },
@@ -1876,7 +1876,7 @@
       "knowledge": 87,
       "intuition": 55,
       "courage": 71,
-      "swordsmanship": 68,
+      "swordplay": 68,
       "charm": 77,
       "luck": 52
     },
@@ -1915,7 +1915,7 @@
       "knowledge": 56,
       "intuition": 61,
       "courage": 50,
-      "swordsmanship": 62,
+      "swordplay": 62,
       "charm": 78,
       "luck": 87
     },
@@ -1950,7 +1950,7 @@
       "knowledge": 85,
       "intuition": 73,
       "courage": 62,
-      "swordsmanship": 56,
+      "swordplay": 56,
       "charm": 54,
       "luck": 52
     },
@@ -1990,7 +1990,7 @@
       "knowledge": 52,
       "intuition": 88,
       "courage": 65,
-      "swordsmanship": 59,
+      "swordplay": 59,
       "charm": 72,
       "luck": 50
     },
@@ -2029,7 +2029,7 @@
       "knowledge": 70,
       "intuition": 76,
       "courage": 54,
-      "swordsmanship": 60,
+      "swordplay": 60,
       "charm": 71,
       "luck": 63
     },
@@ -2068,7 +2068,7 @@
       "knowledge": 58,
       "intuition": 82,
       "courage": 66,
-      "swordsmanship": 75,
+      "swordplay": 75,
       "charm": 58,
       "luck": 89
     },
@@ -2107,7 +2107,7 @@
       "knowledge": 57,
       "intuition": 73,
       "courage": 50,
-      "swordsmanship": 60,
+      "swordplay": 60,
       "charm": 57,
       "luck": 68
     },
@@ -2144,7 +2144,7 @@
       "knowledge": 86,
       "intuition": 64,
       "courage": 88,
-      "swordsmanship": 69,
+      "swordplay": 69,
       "charm": 68,
       "luck": 73
     },
@@ -2183,7 +2183,7 @@
       "knowledge": 61,
       "intuition": 52,
       "courage": 56,
-      "swordsmanship": 62,
+      "swordplay": 62,
       "charm": 85,
       "luck": 70
     },
@@ -2220,7 +2220,7 @@
       "knowledge": 56,
       "intuition": 88,
       "courage": 81,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 82,
       "luck": 52
     },
@@ -2259,7 +2259,7 @@
       "knowledge": 50,
       "intuition": 69,
       "courage": 51,
-      "swordsmanship": 56,
+      "swordplay": 56,
       "charm": 60,
       "luck": 85
     },
@@ -2298,7 +2298,7 @@
       "knowledge": 89,
       "intuition": 73,
       "courage": 68,
-      "swordsmanship": 80,
+      "swordplay": 80,
       "charm": 70,
       "luck": 51
     },
@@ -2333,7 +2333,7 @@
       "knowledge": 80,
       "intuition": 55,
       "courage": 81,
-      "swordsmanship": 50,
+      "swordplay": 50,
       "charm": 77,
       "luck": 65
     },
@@ -2370,7 +2370,7 @@
       "knowledge": 77,
       "intuition": 61,
       "courage": 73,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 59,
       "luck": 73
     },
@@ -2408,7 +2408,7 @@
       "knowledge": 71,
       "intuition": 54,
       "courage": 86,
-      "swordsmanship": 60,
+      "swordplay": 60,
       "charm": 79,
       "luck": 71
     },
@@ -2443,7 +2443,7 @@
       "knowledge": 70,
       "intuition": 79,
       "courage": 89,
-      "swordsmanship": 93,
+      "swordplay": 93,
       "charm": 41,
       "luck": 70
     },
@@ -2482,7 +2482,7 @@
       "knowledge": 86,
       "intuition": 70,
       "courage": 74,
-      "swordsmanship": 85,
+      "swordplay": 85,
       "charm": 68,
       "luck": 54
     },
@@ -2519,7 +2519,7 @@
       "knowledge": 78,
       "intuition": 66,
       "courage": 85,
-      "swordsmanship": 92,
+      "swordplay": 92,
       "charm": 76,
       "luck": 87
     },
@@ -2558,7 +2558,7 @@
       "knowledge": 62,
       "intuition": 88,
       "courage": 60,
-      "swordsmanship": 74,
+      "swordplay": 74,
       "charm": 59,
       "luck": 87
     },
@@ -2597,7 +2597,7 @@
       "knowledge": 68,
       "intuition": 88,
       "courage": 51,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 96,
       "luck": 70
     },
@@ -2632,7 +2632,7 @@
       "knowledge": 84,
       "intuition": 90,
       "courage": 93,
-      "swordsmanship": 92,
+      "swordplay": 92,
       "charm": 70,
       "luck": 70
     },
@@ -2670,7 +2670,7 @@
       "knowledge": 93,
       "intuition": 55,
       "courage": 62,
-      "swordsmanship": 48,
+      "swordplay": 48,
       "charm": 82,
       "luck": 100
     },
@@ -2707,7 +2707,7 @@
       "knowledge": 58,
       "intuition": 62,
       "courage": 81,
-      "swordsmanship": 76,
+      "swordplay": 76,
       "charm": 90,
       "luck": 100
     },
@@ -2744,7 +2744,7 @@
       "knowledge": 40,
       "intuition": 43,
       "courage": 79,
-      "swordsmanship": 80,
+      "swordplay": 80,
       "charm": 65,
       "luck": 70
     },
@@ -2782,7 +2782,7 @@
       "knowledge": 32,
       "intuition": 60,
       "courage": 95,
-      "swordsmanship": 82,
+      "swordplay": 82,
       "charm": 70,
       "luck": 80
     },
@@ -2820,7 +2820,7 @@
       "knowledge": 90,
       "intuition": 35,
       "courage": 37,
-      "swordsmanship": 42,
+      "swordplay": 42,
       "charm": 55,
       "luck": 15
     },
@@ -2855,7 +2855,7 @@
       "knowledge": 52,
       "intuition": 74,
       "courage": 77,
-      "swordsmanship": 70,
+      "swordplay": 70,
       "charm": 69,
       "luck": 95
     },
@@ -2893,7 +2893,7 @@
       "knowledge": 66,
       "intuition": 78,
       "courage": 51,
-      "swordsmanship": 60,
+      "swordplay": 60,
       "charm": 68,
       "luck": 75
     },
@@ -2931,7 +2931,7 @@
       "knowledge": 80,
       "intuition": 69,
       "courage": 42,
-      "swordsmanship": 38,
+      "swordplay": 38,
       "charm": 71,
       "luck": 89
     },
@@ -2968,7 +2968,7 @@
       "knowledge": 84,
       "intuition": 44,
       "courage": 71,
-      "swordsmanship": 79,
+      "swordplay": 79,
       "charm": 60,
       "luck": 65
     },
@@ -3006,7 +3006,7 @@
       "knowledge": 100,
       "intuition": 100,
       "courage": 68,
-      "swordsmanship": 52,
+      "swordplay": 52,
       "charm": 74,
       "luck": 100
     },
@@ -3047,7 +3047,7 @@
       "knowledge": 53,
       "intuition": 78,
       "courage": 83,
-      "swordsmanship": 58,
+      "swordplay": 58,
       "charm": 66,
       "luck": 88
     },
@@ -3082,7 +3082,7 @@
       "knowledge": 89,
       "intuition": 81,
       "courage": 63,
-      "swordsmanship": 86,
+      "swordplay": 86,
       "charm": 89,
       "luck": 74
     },
@@ -3119,7 +3119,7 @@
       "knowledge": 87,
       "intuition": 82,
       "courage": 61,
-      "swordsmanship": 88,
+      "swordplay": 88,
       "charm": 61,
       "luck": 73
     },
@@ -3157,7 +3157,7 @@
       "knowledge": 77,
       "intuition": 83,
       "courage": 88,
-      "swordsmanship": 69,
+      "swordplay": 69,
       "charm": 66,
       "luck": 42
     },
@@ -3195,7 +3195,7 @@
       "knowledge": 75,
       "intuition": 56,
       "courage": 69,
-      "swordsmanship": 79,
+      "swordplay": 79,
       "charm": 54,
       "luck": 88
     },
@@ -3230,7 +3230,7 @@
       "knowledge": 77,
       "intuition": 84,
       "courage": 84,
-      "swordsmanship": 54,
+      "swordplay": 54,
       "charm": 86,
       "luck": 64
     },
@@ -3269,7 +3269,7 @@
       "knowledge": 64,
       "intuition": 65,
       "courage": 76,
-      "swordsmanship": 81,
+      "swordplay": 81,
       "charm": 88,
       "luck": 83
     },
@@ -3304,7 +3304,7 @@
       "knowledge": 68,
       "intuition": 61,
       "courage": 76,
-      "swordsmanship": 66,
+      "swordplay": 66,
       "charm": 65,
       "luck": 61
     },
@@ -3341,7 +3341,7 @@
       "knowledge": 67,
       "intuition": 79,
       "courage": 60,
-      "swordsmanship": 78,
+      "swordplay": 78,
       "charm": 71,
       "luck": 15
     },
@@ -3376,7 +3376,7 @@
       "knowledge": 67,
       "intuition": 54,
       "courage": 57,
-      "swordsmanship": 64,
+      "swordplay": 64,
       "charm": 74,
       "luck": 68
     },
@@ -3413,7 +3413,7 @@
       "knowledge": 62,
       "intuition": 64,
       "courage": 58,
-      "swordsmanship": 53,
+      "swordplay": 53,
       "charm": 63,
       "luck": 5
     },
@@ -3450,7 +3450,7 @@
       "knowledge": 52,
       "intuition": 74,
       "courage": 82,
-      "swordsmanship": 85,
+      "swordplay": 85,
       "charm": 72,
       "luck": 65
     },
@@ -3485,7 +3485,7 @@
       "knowledge": 60,
       "intuition": 62,
       "courage": 85,
-      "swordsmanship": 87,
+      "swordplay": 87,
       "charm": 71,
       "luck": 43
     },
@@ -3524,7 +3524,7 @@
       "knowledge": 80,
       "intuition": 71,
       "courage": 65,
-      "swordsmanship": 88,
+      "swordplay": 88,
       "charm": 83,
       "luck": 77
     },
@@ -3563,7 +3563,7 @@
       "knowledge": 69,
       "intuition": 78,
       "courage": 64,
-      "swordsmanship": 54,
+      "swordplay": 54,
       "charm": 76,
       "luck": 79
     },
@@ -3601,7 +3601,7 @@
       "knowledge": 81,
       "intuition": 84,
       "courage": 59,
-      "swordsmanship": 61,
+      "swordplay": 61,
       "charm": 86,
       "luck": 10
     },
@@ -3639,7 +3639,7 @@
       "knowledge": 80,
       "intuition": 71,
       "courage": 68,
-      "swordsmanship": 53,
+      "swordplay": 53,
       "charm": 64,
       "luck": 77
     },
@@ -3674,7 +3674,7 @@
       "knowledge": 76,
       "intuition": 84,
       "courage": 89,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 72,
       "luck": 54
     },
@@ -3712,7 +3712,7 @@
       "knowledge": 84,
       "intuition": 66,
       "courage": 62,
-      "swordsmanship": 52,
+      "swordplay": 52,
       "charm": 79,
       "luck": 60
     },
@@ -3750,7 +3750,7 @@
       "knowledge": 51,
       "intuition": 63,
       "courage": 73,
-      "swordsmanship": 74,
+      "swordplay": 74,
       "charm": 84,
       "luck": 63
     },
@@ -3788,7 +3788,7 @@
       "knowledge": 67,
       "intuition": 68,
       "courage": 65,
-      "swordsmanship": 53,
+      "swordplay": 53,
       "charm": 78,
       "luck": 41
     },
@@ -3823,7 +3823,7 @@
       "knowledge": 89,
       "intuition": 60,
       "courage": 70,
-      "swordsmanship": 86,
+      "swordplay": 86,
       "charm": 76,
       "luck": 61
     },
@@ -3861,7 +3861,7 @@
       "knowledge": 80,
       "intuition": 75,
       "courage": 80,
-      "swordsmanship": 77,
+      "swordplay": 77,
       "charm": 76,
       "luck": 85
     },
@@ -3896,7 +3896,7 @@
       "knowledge": 65,
       "intuition": 70,
       "courage": 74,
-      "swordsmanship": 73,
+      "swordplay": 73,
       "charm": 78,
       "luck": 56
     },
@@ -3933,7 +3933,7 @@
       "knowledge": 76,
       "intuition": 60,
       "courage": 77,
-      "swordsmanship": 64,
+      "swordplay": 64,
       "charm": 83,
       "luck": 72
     },
@@ -3970,7 +3970,7 @@
       "knowledge": 71,
       "intuition": 79,
       "courage": 67,
-      "swordsmanship": 79,
+      "swordplay": 79,
       "charm": 58,
       "luck": 0
     },
@@ -4005,7 +4005,7 @@
       "knowledge": 76,
       "intuition": 80,
       "courage": 53,
-      "swordsmanship": 62,
+      "swordplay": 62,
       "charm": 88,
       "luck": 56
     },
@@ -4040,7 +4040,7 @@
       "knowledge": 77,
       "intuition": 55,
       "courage": 78,
-      "swordsmanship": 84,
+      "swordplay": 84,
       "charm": 59,
       "luck": 54
     },
@@ -4075,7 +4075,7 @@
       "knowledge": 58,
       "intuition": 78,
       "courage": 67,
-      "swordsmanship": 83,
+      "swordplay": 83,
       "charm": 71,
       "luck": 76
     },
@@ -4112,7 +4112,7 @@
       "knowledge": 52,
       "intuition": 51,
       "courage": 57,
-      "swordsmanship": 86,
+      "swordplay": 86,
       "charm": 84,
       "luck": 50
     },
@@ -4150,7 +4150,7 @@
       "knowledge": 82,
       "intuition": 53,
       "courage": 88,
-      "swordsmanship": 77,
+      "swordplay": 77,
       "charm": 67,
       "luck": 51
     },
@@ -4187,7 +4187,7 @@
       "knowledge": 43,
       "intuition": 54,
       "courage": 78,
-      "swordsmanship": 84,
+      "swordplay": 84,
       "charm": 75,
       "luck": 29
     },
@@ -4224,7 +4224,7 @@
       "knowledge": 65,
       "intuition": 87,
       "courage": 82,
-      "swordsmanship": 75,
+      "swordplay": 75,
       "charm": 46,
       "luck": 67
     },
@@ -4259,7 +4259,7 @@
       "knowledge": 68,
       "intuition": 80,
       "courage": 74,
-      "swordsmanship": 70,
+      "swordplay": 70,
       "charm": 59,
       "luck": 81
     },
@@ -4296,7 +4296,7 @@
       "knowledge": 71,
       "intuition": 81,
       "courage": 52,
-      "swordsmanship": 76,
+      "swordplay": 76,
       "charm": 89,
       "luck": 66
     },
@@ -4334,7 +4334,7 @@
       "knowledge": 58,
       "intuition": 61,
       "courage": 78,
-      "swordsmanship": 70,
+      "swordplay": 70,
       "charm": 43,
       "luck": 11
     },
@@ -4371,7 +4371,7 @@
       "knowledge": 73,
       "intuition": 59,
       "courage": 81,
-      "swordsmanship": 72,
+      "swordplay": 72,
       "charm": 76,
       "luck": 72
     },
@@ -4408,7 +4408,7 @@
       "knowledge": 54,
       "intuition": 58,
       "courage": 62,
-      "swordsmanship": 79,
+      "swordplay": 79,
       "charm": 41,
       "luck": 88
     },
@@ -4446,7 +4446,7 @@
       "knowledge": 62,
       "intuition": 62,
       "courage": 73,
-      "swordsmanship": 89,
+      "swordplay": 89,
       "charm": 82,
       "luck": 86
     },
@@ -4484,7 +4484,7 @@
       "knowledge": 48,
       "intuition": 83,
       "courage": 87,
-      "swordsmanship": 67,
+      "swordplay": 67,
       "charm": 50,
       "luck": 75
     },

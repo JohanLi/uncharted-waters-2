@@ -87,7 +87,7 @@ const attributes = (
     ["Intuition", "intuition"],
     ["Courage", "courage"],
     ["Charm", "charm"],
-    ["Swordplay", "swordsmanship"],
+    ["Swordplay", "swordplay"],
   ] as const
 ).map(([name, key]) => [name, sailor.attributes[key]!] as const);
 // Every skill, in the game's order; the known ones are highlighted.

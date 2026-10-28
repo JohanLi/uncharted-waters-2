@@ -423,7 +423,7 @@ export const sailorStats = (sailor: Sailor) => ({
   intuition: sailor.attributes.intuition!,
   courage: sailor.attributes.courage!,
   charm: sailor.attributes.charm!,
-  swordplay: sailor.attributes.swordsmanship!,
+  swordplay: sailor.attributes.swordplay!,
   navigation: sailor.navigationLevel,
   battle: sailor.battleLevel,
 });
