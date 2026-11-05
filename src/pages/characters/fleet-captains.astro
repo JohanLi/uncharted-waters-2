@@ -110,18 +110,9 @@ const filters = [
     </p>
     <ul>
       <li>
-        <b>Merchant fleets</b> invest in ports and trade there. Their
-        investments spread their nation's
-        <a href={pageUrl("nations/sphere-of-influence")}>influence</a>.
-      </li>
-      <li>
-        <b>Convoys</b> guard their nation's ports against pirates, and
-        <b>voyaging fleets</b> escort its merchant fleets. When their nation
-        goes on the attack, both hunt enemy fleets.
-      </li>
-      <li>
-        The pirates' <b>buccaneers</b>, <b>corsairs</b>, and <b>privateers</b>
-        prey on other fleets.
+        Merchant fleets invest and trade, convoys and voyaging fleets guard and
+        hunt, and the pirates prey on other fleets; see{" "}
+        <a href={pageUrl("nations/other-fleets")}>Other fleets</a>.
       </li>
       <li>
         Sink or disable a fleet's flagship, or beat its captain in a duel, and
@@ -132,9 +123,11 @@ const filters = [
         <a href={pageUrl("characters/generated-sailors")}>generated sailors</a>.
       </li>
       <li>
-        A defeated fleet sails again once it has enough ships, under an
-        unemployed sailor of its nation (often its old captain, sometimes a
-        vagabond) or a brand-new one.
+        A defeated fleet is{" "}
+        <a href={pageUrl("nations/other-fleets", "fleet-regeneration")}>
+          rebuilt
+        </a>
+        at the start of a later month, sometimes under its old captain.
       </li>
       <li>
         Antonio Khan's pirate fleet belongs to the main characters' storylines,
