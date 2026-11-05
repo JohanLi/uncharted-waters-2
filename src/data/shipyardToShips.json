@@ -121,6 +121,10 @@
     {
       "shipId": "21",
       "industryRequirement": 600
+    },
+    {
+      "shipId": "10",
+      "industryRequirement": 800
     }
   ],
   "4": [
