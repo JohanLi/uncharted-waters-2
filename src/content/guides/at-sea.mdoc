@@ -41,11 +41,10 @@ drift.
 Your fleet sails at the speed of its **slowest ship**.{% sidenote %}The Spd figure on Crew → Assign Crew assumes a wind of strength 4 from a good angle, whatever the real wind, so it compares your ships and captains but not your course.{% /sidenote %}
 Each ship's speed depends on:
 
-- **the wind's angle** to the ship's heading, and how well its sail type
-  takes it: every ship sails well downwind and across the wind, and loses
-  speed beating into it, where its **Tacking** also counts;
-- **the wind's strength** and the ship's **Power**;
-- **crew**: below the ship's minimum crew on navigation, it slows;
+- **the wind's angle** to the ship's heading, and how well its sails take it ({% link page="ships" anchor="stats" %}Into wind{% /link %}): every ship sails well downwind and across the wind, and loses
+  speed beating into it, where its {% link page="ships" anchor="stats" %}**Tacking**{% /link %} also counts;
+- **the wind's strength** and the ship's {% link page="ships" anchor="stats" %}**Power**{% /link %};
+- **crew**: below the ship's {% link page="ships" anchor="stats" %}minimum crew{% /link %} on navigation, it slows;
 - **load**: an empty or lightly loaded ship sails faster than a full one;{% sidenote %}Except a big ship: past 327 units aboard, the game's arithmetic overflows and the load stops slowing it, so a Carrack three-quarters full sails faster than one half full. Every ship that holds 450 or more, from the Nao and Buss up, can carry that much.{% /sidenote %}
 - **its captain**: Navigation Level raises the speed, but only up to 15
   knots; Seamanship then scales it, 75 being the norm, and only Seamanship
@@ -187,7 +186,7 @@ the next day.
 
 {% event-picture name="storm" %}
 **Storm.** Every four hours each ship takes damage to its durability, and
-half as much to Tacking and Power, and its maximum durability falls by 1.
+half as much to Tacking and Power, and its maximum durability falls by 1 for good.
 The damage is greater the lower the captain's Seamanship and Navigation
 Level, and five times as great for
 {% link page="ships" anchor="storms" %}some ships{% /link %}. A ship at

@@ -6,6 +6,11 @@ import "./ShipTable.css";
 // the game's description and the shipyards that build it. Rendered on the
 // server too, so the full table is in the HTML without JavaScript.
 
+export interface PortLink {
+  name: string;
+  href: string;
+}
+
 export interface ShipRow {
   name: string;
   /** The model's picture, 128 × 96. */
@@ -22,8 +27,22 @@ export interface ShipRow {
   /** Speed straight into the wind, as a share of downwind speed. */
   intoTheWind: number;
   oars: boolean;
-  /** Where it's built, with the Industry each shipyard needs. */
-  builtAt: { ports: string; industry: number }[];
+  /** The Economy at which any Shipyard can offer it used; null if only the
+   * ports that build it can. */
+  usedEconomy: number | null;
+  /** The layout a used one comes with. Its bunks can exceed maximumCrew. */
+  used: {
+    durability: number;
+    bunks: number;
+    gunSpaces: number;
+    cargo: number;
+  };
+  /** The Industry a port needs before its Shipyard builds this ship. */
+  industry: number;
+  /** Ports that build it when a game starts. */
+  fromStart: PortLink[];
+  /** Ports that build it once their Industry is raised. */
+  afterInvesting: PortLink[];
 }
 
 type SortKey =
@@ -41,6 +60,25 @@ interface Sort {
 }
 
 const gold = (n: number) => n.toLocaleString("en");
+
+/** Where a ship can turn up used. The Balsa needs no Economy at all. */
+const usedAt = (economy: number | null) => {
+  if (economy === null)
+    return "Only the ports below, once they have the Industry.";
+  if (economy === 0) return "Any port.";
+  return `Any port with Economy ${gold(economy)} or more, and the ports below once they have the Industry.`;
+};
+
+const PortList = ({ ports }: { ports: PortLink[] }) => (
+  <>
+    {ports.map((port, index) => (
+      <>
+        {index > 0 && ", "}
+        <a href={port.href}>{port.name}</a>
+      </>
+    ))}
+  </>
+);
 
 /** A ship's row anchor, so pages can link to it: "Flemish Galleon" →
  * "flemish-galleon", as the site's slugs. */
@@ -158,15 +196,30 @@ export default function ShipTable({ rows }: { rows: ShipRow[] }) {
                     <tr class="details">
                       <td colSpan={9}>
                         <p class="description">“{row.description}”</p>
-                        <p class="built">Built at:</p>
-                        <ul>
-                          {row.builtAt.map((place) => (
-                            <li>
-                              {place.ports}, from Industry{" "}
-                              {gold(place.industry)}
-                            </li>
-                          ))}
-                        </ul>
+                        <p class="built">Used</p>
+                        <p>{usedAt(row.usedEconomy)}</p>
+                        <p>
+                          Comes with {row.used.durability} of {row.durability}{" "}
+                          durability, {gold(row.used.bunks)} crew bunks,{" "}
+                          {row.used.gunSpaces} gun spaces, and{" "}
+                          {gold(row.used.cargo)} cargo.
+                          {row.used.bunks > row.maximumCrew &&
+                            ` That's ${row.used.bunks - row.maximumCrew} more bunks than Load Capacity allows, and changing the layout loses them.`}
+                        </p>
+                        <p class="built">New</p>
+                        <p>Needs Industry {gold(row.industry)}.</p>
+                        {row.fromStart.length > 0 && (
+                          <p>
+                            <b>From the start:</b>{" "}
+                            <PortList ports={row.fromStart} />
+                          </p>
+                        )}
+                        {row.afterInvesting.length > 0 && (
+                          <p>
+                            <b>After investing:</b>{" "}
+                            <PortList ports={row.afterInvesting} />
+                          </p>
+                        )}
                       </td>
                     </tr>
                   )}

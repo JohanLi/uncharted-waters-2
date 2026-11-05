@@ -37,8 +37,7 @@
   background: var(--bg);
   white-space: normal;
 }
-.ship-table .details p,
-.ship-table .details ul {
+.ship-table .details p {
   margin: 0 0 0.4rem;
   max-width: var(--prose-width);
 }
@@ -48,7 +47,6 @@
 }
 .ship-table .built {
   font-weight: 600;
-}
-.ship-table .details ul {
-  padding-left: 1.2rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.15rem;
 }
