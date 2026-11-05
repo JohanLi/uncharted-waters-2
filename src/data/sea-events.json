@@ -1,0 +1,242 @@
+[
+  {
+    "x": 961,
+    "y": 148,
+    "event": "Ghost ship",
+    "queued": false
+  },
+  {
+    "x": 1020,
+    "y": 178,
+    "event": "Sirens",
+    "queued": false
+  },
+  {
+    "x": 819,
+    "y": 267,
+    "event": "St. Elmo's fire",
+    "queued": false
+  },
+  {
+    "x": 1044,
+    "y": 325,
+    "event": "Sirens",
+    "queued": false
+  },
+  {
+    "x": 893,
+    "y": 528,
+    "event": "Phoenix",
+    "queued": false
+  },
+  {
+    "x": 896,
+    "y": 601,
+    "event": "Manta ray",
+    "queued": false
+  },
+  {
+    "x": 980,
+    "y": 809,
+    "event": "St. Elmo's fire",
+    "queued": false
+  },
+  {
+    "x": 1156,
+    "y": 738,
+    "event": "Vanishing ship",
+    "queued": false
+  },
+  {
+    "x": 1145,
+    "y": 513,
+    "event": "Phoenix",
+    "queued": false
+  },
+  {
+    "x": 1334,
+    "y": 526,
+    "event": "Kraken",
+    "queued": false
+  },
+  {
+    "x": 331,
+    "y": 513,
+    "event": "Tornado",
+    "queued": true
+  },
+  {
+    "x": 465,
+    "y": 538,
+    "event": "Ghost ship",
+    "queued": true
+  },
+  {
+    "x": 513,
+    "y": 684,
+    "event": "Phoenix",
+    "queued": true
+  },
+  {
+    "x": 1434,
+    "y": 484,
+    "event": "Tornado",
+    "queued": true
+  },
+  {
+    "x": 457,
+    "y": 1011,
+    "event": "St. Elmo's fire",
+    "queued": true
+  },
+  {
+    "x": 1601,
+    "y": 647,
+    "event": "Vanishing ship",
+    "queued": true
+  },
+  {
+    "x": 403,
+    "y": 759,
+    "event": "Vanishing ship",
+    "queued": true
+  },
+  {
+    "x": 1808,
+    "y": 808,
+    "event": "Manta ray",
+    "queued": true
+  },
+  {
+    "x": 1955,
+    "y": 891,
+    "event": "Whales",
+    "queued": true
+  },
+  {
+    "x": 1713,
+    "y": 627,
+    "event": "Kraken",
+    "queued": true
+  },
+  {
+    "x": 1500,
+    "y": 21,
+    "event": "St. Elmo's fire",
+    "queued": true
+  },
+  {
+    "x": 2078,
+    "y": 205,
+    "event": "Whales",
+    "queued": true
+  },
+  {
+    "x": 2115,
+    "y": 492,
+    "event": "St. Elmo's fire",
+    "queued": true
+  },
+  {
+    "x": 1762,
+    "y": 537,
+    "event": "Tornado",
+    "queued": true
+  },
+  {
+    "x": 1670,
+    "y": 440,
+    "event": "Manta ray",
+    "queued": true
+  },
+  {
+    "x": 207,
+    "y": 81,
+    "event": "St. Elmo's fire",
+    "queued": true
+  },
+  {
+    "x": 531,
+    "y": 92,
+    "event": "Kraken",
+    "queued": true
+  },
+  {
+    "x": 515,
+    "y": 316,
+    "event": "Sirens",
+    "queued": true
+  },
+  {
+    "x": 304,
+    "y": 1060,
+    "event": "Ghost ship",
+    "queued": true
+  },
+  {
+    "x": 1386,
+    "y": 666,
+    "event": "Whales",
+    "queued": true
+  },
+  {
+    "x": 1283,
+    "y": 463,
+    "event": "Phoenix",
+    "queued": true
+  },
+  {
+    "x": 1208,
+    "y": 568,
+    "event": "St. Elmo's fire",
+    "queued": true
+  },
+  {
+    "x": 1941,
+    "y": 95,
+    "event": "Whales",
+    "queued": true
+  },
+  {
+    "x": 1903,
+    "y": 1067,
+    "event": "Whales",
+    "queued": true
+  },
+  {
+    "x": 398,
+    "y": 481,
+    "event": "Tornado",
+    "queued": true
+  },
+  {
+    "x": 404,
+    "y": 597,
+    "event": "Manta ray",
+    "queued": true
+  },
+  {
+    "x": 1784,
+    "y": 324,
+    "event": "Vanishing ship",
+    "queued": true
+  },
+  {
+    "x": 2047,
+    "y": 142,
+    "event": "Kraken",
+    "queued": true
+  },
+  {
+    "x": 194,
+    "y": 484,
+    "event": "Sirens",
+    "queued": true
+  },
+  {
+    "x": 62,
+    "y": 620,
+    "event": "Ghost ship",
+    "queued": true
+  }
+]

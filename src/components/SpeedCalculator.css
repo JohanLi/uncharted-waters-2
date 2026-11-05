@@ -1,0 +1,178 @@
+.speed-calculator {
+  /* Prose width, like the other tables, so sidenotes keep the margin. */
+  max-width: var(--prose-width);
+  margin: 1rem 0 1.5rem;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.speed-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 16px;
+}
+.speed-calculator fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.speed-calculator legend {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.speed-select select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.speed-slider {
+  display: block;
+  margin-bottom: 10px;
+}
+.speed-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.speed-label output {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+.speed-hint {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.speed-warning {
+  color: var(--warn);
+}
+.speed-slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+/* A patch of sea with your fleet in the middle and its speed on each
+   heading around it; the game's pictures at twice their size. */
+.sea-panel {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+/* The sea fills the panel's height beside the dials; the fleet and its
+   headings sit on a square in the middle. */
+.sea-view {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 256px;
+  min-height: 256px;
+  border-radius: 6px 0 0 6px;
+  background-size: 32px 32px;
+  image-rendering: pixelated;
+}
+.sea-rose {
+  position: relative;
+  width: 256px;
+  height: 256px;
+}
+.sea-fleet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+.sea-heading {
+  position: absolute;
+  min-width: 2.25rem;
+  padding: 2px 6px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.sea-heading.chosen {
+  border-color: var(--accent-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.sea-heading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The dials sit on the game panel's own colour (its palette entry 7), in
+   light and dark mode alike. */
+.sea-gauges {
+  display: grid;
+  gap: 10px;
+  min-width: 10rem;
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+  background: rgb(243 227 211);
+  color: #1b1f24;
+}
+.sea-gauges .sea-tiles {
+  color: #5b6370;
+}
+.sea-gauge {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.sea-gauge .speed-slider {
+  width: 100%;
+  margin-bottom: 0;
+}
+.sea-caption {
+  font-weight: 600;
+}
+.sea-dial {
+  width: 80px;
+  height: 80px;
+  max-width: none;
+}
+.sea-speed {
+  margin: 0;
+}
+.sea-speed strong {
+  font-size: 1.25rem;
+}
+.sea-tiles {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Too narrow for the two side by side: the dials go under the sea. */
+@media (max-width: 30rem) {
+  .sea-view,
+  .sea-gauges {
+    width: 100%;
+  }
+  .sea-view {
+    border-radius: 6px 6px 0 0;
+  }
+  .sea-gauges {
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+/* The line under the sea and dials. */
+.sea-panel + .speed-hint {
+  margin-top: 12px;
+}

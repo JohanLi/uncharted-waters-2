@@ -103,17 +103,42 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => ({
         its speed straight downwind. Square-rigged ships like the Buss and
         Galleon manage 40%, lateen-rigged ones like the Caravela Latina 80%.
       </dd>
-      <dt>Oars</dt>
-      <dd>
-        Ships with oars never stop: in a calm they still row, and in light wind
-        they go as if it were blowing harder.
-      </dd>
     </dl>
     <p>
       A fleet sails at the speed of its slowest ship. Wind, load, crew, and the
       captain's Navigation Level and Seamanship all count as well;{" "}
       <a href={pageUrl("at-sea")}>At sea</a> has the details.
     </p>
+    <dl>
+      <dt id="oars">Oars</dt>
+      <dd>
+        Ships with oars never stop: with no wind they still row, and in light
+        wind they go as if it were blowing harder. They are:
+        <ul>
+          <li>Light Galley</li>
+          <li>Flemish Galleon</li>
+          <li>Venetian Galeass</li>
+          <li>La Reale</li>
+          <li>Tekkousen</li>
+          <li>Atakabune</li>
+          <li>Kansen</li>
+        </ul>
+      </dd>
+      <dt id="storms">Storms</dt>
+      <dd>
+        Some ships take five times the damage in a storm:
+        <ul>
+          <li>Hansa Cog</li>
+          <li>Buss</li>
+          <li>Tallette</li>
+          <li>Light Galley</li>
+          <li>Flemish Galleon</li>
+          <li>Venetian Galeass</li>
+          <li>Atakabune</li>
+          <li>Kansen</li>
+        </ul>
+      </dd>
+    </dl>
 
     <h2 id="other-ways">Other ways to get a ship</h2>
     <ul>

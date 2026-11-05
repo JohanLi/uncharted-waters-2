@@ -1,0 +1,172 @@
+---
+import winds from "../../data/winds.json";
+
+// The game's winds and currents over the world map (WINDCUR.DAT, exported by
+// scripts/winds-current-anomalies): one arrow for each of the 30 × 15
+// regions of 72 × 72 tiles, pointing where the air or water moves, all the
+// same size and darker the stronger it is; a region with none has no arrow. A switch picks summer winds, winter winds, or currents, without
+// any script.
+type Region = [direction: number, strength: number];
+
+const REGION = 72;
+const COLUMNS = 30;
+const LAYERS = [
+  {
+    id: "summer",
+    label: "Summer winds",
+    regions: winds.summer as Region[],
+  },
+  {
+    id: "winter",
+    label: "Winter winds",
+    regions: winds.winter as Region[],
+  },
+  {
+    id: "current",
+    label: "Currents",
+    regions: winds.current as Region[],
+  },
+];
+
+const HALF = 22;
+const HEAD = 16;
+
+/** An arrow centred on the region, as a shaft and a head, or nothing when
+ * there's no wind or current there. */
+function arrow(index: number, [direction, strength]: Region) {
+  if (strength === 0) return undefined;
+  const cx = (index % COLUMNS) * REGION + REGION / 2;
+  const cy = Math.floor(index / COLUMNS) * REGION + REGION / 2;
+  const angle = (direction * Math.PI) / 4;
+  const dx = Math.sin(angle);
+  const dy = -Math.cos(angle);
+  const half = HALF;
+  const head = HEAD;
+  const tip = { x: cx + dx * half, y: cy + dy * half };
+  const base = { x: tip.x - dx * head, y: tip.y - dy * head };
+  const side = head * 0.6;
+  return {
+    shaft: `M${cx - dx * half} ${cy - dy * half}L${base.x} ${base.y}`,
+    head: `M${tip.x} ${tip.y}L${base.x - dy * side} ${base.y + dx * side}L${base.x + dy * side} ${base.y - dx * side}Z`,
+    // Strength 1 is faint, 7 solid.
+    opacity: 0.25 + (0.75 * (strength - 1)) / 6,
+  };
+}
+---
+
+<figure class="wind-map">
+  <div class="switch" role="radiogroup" aria-label="Map">
+    {LAYERS.map((layer, index) => (
+      <label>
+        <input
+          type="radio"
+          name="wind-map"
+          value={layer.id}
+          checked={index === 0}
+        />
+        <span>{layer.label}</span>
+      </label>
+    ))}
+  </div>
+  <svg
+    viewBox="0 0 2160 1080"
+    role="img"
+    aria-label="The world map with an arrow for each region's wind or current"
+  >
+    <image
+      class="backdrop"
+      href="/images/world-map.png"
+      width="2160"
+      height="1080"
+    />
+    {LAYERS.map((layer) => (
+      <g class={`layer ${layer.id}`}>
+        {layer.regions.map((region, index) => {
+          const shape = arrow(index, region);
+          return (
+            shape && (
+              <g opacity={shape.opacity}>
+                <path class="shaft" d={shape.shaft} />
+                <path class="head" d={shape.head} />
+              </g>
+            )
+          );
+        })}
+      </g>
+    ))}
+  </svg>
+  <figcaption>Darker arrows are stronger; a region without one has none.</figcaption>
+</figure>
+
+<style>
+  .wind-map {
+    max-width: var(--prose-width);
+    margin: 1rem 0 1.5rem;
+  }
+  .switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .switch span {
+    display: block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .switch input:checked + span {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .switch input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  /* A faded map under plain arrows in the text colour, light or dark. */
+  svg {
+    color: var(--text);
+  }
+  .backdrop {
+    opacity: 0.4;
+  }
+  .shaft {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .head {
+    fill: currentColor;
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .layer {
+    display: none;
+  }
+  /* The layer for the chosen map. */
+  .wind-map:has(input[value="summer"]:checked) .layer.summer,
+  .wind-map:has(input[value="winter"]:checked) .layer.winter,
+  .wind-map:has(input[value="current"]:checked) .layer.current {
+    display: inline;
+  }
+</style>

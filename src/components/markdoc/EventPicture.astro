@@ -1,0 +1,71 @@
+---
+// A paragraph with the picture the game shows when a storm begins, at
+// midnight when rats come aboard or scurvy breaks out, when the game ends at
+// sea, or when you lose a naval battle (scripts/sea-panel) beside it, or above
+// it on a narrow screen. The pictures are 240 × 160, the game-over one
+// 272 × 176 and the defeat one 192 × 128; all show 240 wide.
+const PICTURES = {
+  storm: {
+    alt: "A sailor shielding his face as waves break over the deck.",
+    height: 160,
+  },
+  rats: {
+    alt: "Two sailors in a ship's hold, surrounded by rats.",
+    height: 160,
+  },
+  scurvy: {
+    alt: "A sick sailor collapsed on deck while the crew looks on.",
+    height: 160,
+  },
+  "game-over": { alt: "A ship sinking among rocks.", height: 155 },
+  defeat: {
+    alt: "A skeleton with a sword, surrounded by flames.",
+    height: 160,
+  },
+};
+
+const { name } = Astro.props as { name: keyof typeof PICTURES };
+---
+
+<div class="event-picture">
+  <img
+    class="pixel"
+    src={`/images/sea/${name}.png`}
+    alt={PICTURES[name].alt}
+    width="240"
+    height={PICTURES[name].height}
+    loading="lazy"
+  />
+  <div class="text">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .event-picture {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: var(--prose-width);
+    margin: 1rem 0;
+  }
+  img {
+    flex: none;
+    width: 240px;
+    height: auto;
+    border-radius: 4px;
+  }
+  .text :global(p) {
+    margin: 0;
+  }
+  /* Too narrow to keep a readable column beside it. */
+  @media (max-width: 30rem) {
+    .event-picture {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    img {
+      width: 100%;
+    }
+  }
+</style>

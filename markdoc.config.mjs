@@ -71,6 +71,50 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Powers.astro"),
       selfClosing: true,
     },
+    // The summer and winter winds and the currents over the world map.
+    "wind-map": {
+      render: component("./src/components/markdoc/WindMap.astro"),
+      selfClosing: true,
+    },
+    // One ship's speed by ship, crew, load, captain, and wind.
+    "speed-calculator": {
+      render: component("./src/components/markdoc/SpeedCalculator.astro"),
+      selfClosing: true,
+    },
+    // A supply's icon, before its name in the Harbor's Supply table.
+    "supply-icon": {
+      render: component("./src/components/markdoc/SupplyIcon.astro"),
+      attributes: {
+        name: {
+          type: String,
+          required: true,
+          matches: ["water", "food", "lumber", "shot"],
+        },
+      },
+      selfClosing: true,
+    },
+    // The forty sea event tiles, named.
+    "sea-events": {
+      render: component("./src/components/markdoc/SeaEventMap.astro"),
+      selfClosing: true,
+    },
+    // The regions where Storm, No Wind, and Fog can begin.
+    "weather-map": {
+      render: component("./src/components/markdoc/WeatherMap.astro"),
+      selfClosing: true,
+    },
+    // A paragraph about a storm, rats, scurvy, a game over at sea, or a lost
+    // battle with the game's picture for it beside it.
+    "event-picture": {
+      render: component("./src/components/markdoc/EventPicture.astro"),
+      attributes: {
+        name: {
+          type: String,
+          required: true,
+          matches: ["storm", "rats", "scurvy", "game-over", "defeat"],
+        },
+      },
+    },
     // The Info menu's Chart at the start, as far as ships reach, and whole.
     "chart-states": {
       render: component("./src/components/markdoc/ChartStates.astro"),

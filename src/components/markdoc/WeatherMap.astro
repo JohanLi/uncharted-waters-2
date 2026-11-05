@@ -1,0 +1,144 @@
+---
+import winds from "../../data/winds.json";
+
+// Where Storm, No Wind, and Fog can begin (WINDCUR.DAT, exported by
+// scripts/winds-current-anomalies): each of the 30 × 15 regions of 72 × 72
+// tiles is shaded by its kind of weather, over the same faded map as the
+// wind map. The two Storm regions that can also take a ship are outlined.
+const REGION = 72;
+const COLUMNS = 30;
+const KINDS = [
+  { id: "storm", label: "Storm" },
+  { id: "calm", label: "No Wind" },
+  { id: "fog", label: "Fog" },
+];
+// The weather table's codes: 1 Storm, 2 No Wind, 3 Fog, 4 Storm and Missing
+// Ship.
+const KIND_OF = ["", "storm", "calm", "fog", "storm"];
+
+const regions = (winds.weather as number[])
+  .map((code, index) => ({
+    kind: KIND_OF[code]!,
+    missing: code === 4,
+    x: (index % COLUMNS) * REGION,
+    y: Math.floor(index / COLUMNS) * REGION,
+  }))
+  .filter((region) => region.kind);
+---
+
+<figure class="weather-map">
+  <svg
+    viewBox="0 0 2160 1080"
+    role="img"
+    aria-label="The world map with the regions where Storm, No Wind, and Fog can begin shaded"
+  >
+    <image
+      class="backdrop"
+      href="/images/world-map.png"
+      width="2160"
+      height="1080"
+    />
+    {regions.map((region) => (
+      <rect
+        class={`${region.kind}${region.missing ? " missing" : ""}`}
+        x={region.x}
+        y={region.y}
+        width={REGION}
+        height={REGION}
+      />
+    ))}
+  </svg>
+  <figcaption>
+    <ul class="legend">
+      {KINDS.map((kind) => (
+        <li>
+          <span class={`swatch ${kind.id}`} />
+          {kind.label}
+        </li>
+      ))}
+      <li>
+        <span class="swatch storm missing" />
+        Storm and Missing Ship
+      </li>
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .weather-map {
+    --storm: #6d28d9;
+    --calm: #d97706;
+    --fog: #64748b;
+    max-width: var(--prose-width);
+    margin: 1rem 0 1.5rem;
+    color: var(--text);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .weather-map {
+      --storm: #a78bfa;
+      --calm: #f0a94a;
+      --fog: #94a3b8;
+    }
+  }
+  :root[data-theme="dark"] .weather-map {
+    --storm: #a78bfa;
+    --calm: #f0a94a;
+    --fog: #94a3b8;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .backdrop {
+    opacity: 0.4;
+  }
+  rect {
+    fill-opacity: 0.6;
+  }
+  .storm {
+    fill: var(--storm);
+    background: var(--storm);
+  }
+  .calm {
+    fill: var(--calm);
+    background: var(--calm);
+  }
+  .fog {
+    fill: var(--fog);
+    background: var(--fog);
+  }
+  rect.missing {
+    stroke: currentColor;
+    stroke-width: 8;
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    opacity: 0.75;
+  }
+  .swatch.missing {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 title: At sea
-aliases: [Sailing, Voyage, Navigation, Weather, Storms, Food and water]
-summary: Sailing, navigation, supplies, weather, sea events, going ashore, and the other fleets you meet.
+aliases: [Sailing, Voyage, Navigation, Weather, Storms, Food and water, Rats, Scurvy, Repair, Sea events]
+summary: The sea menu, sailing and speed, food and water, going ashore, finding your way, weather, sea events, and the other fleets you meet.
 order: 1
 ---
 
@@ -9,111 +9,72 @@ At sea the game runs in **20-minute steps**, 72 a day. Every step your fleet
 moves; every four hours the wind changes and weather may begin; every
 midnight the crew eats and drinks, and rats and scurvy take their toll.
 
+## The sea menu {% #sea-menu %}
+
+| Command     | What it does                                                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| Auto Sail   | Sail to a port you know. Needs a First Mate with **Celestial Navigation**; your own skill doesn't count. |
+| Sail/Anchor | Get under way, or drop anchor.                                                                           |
+| Port Call   | Enter the port beside you.                                                                               |
+| Go Ashore   | Land a party ([Going ashore](#going-ashore)).                                                            |
+| View        | Look at another fleet ([Other fleets](#other-fleets)).                                                   |
+| Gossip      | Talk with a fleet beside you; one that's after you attacks at once.                                      |
+| Battle      | Attack a fleet beside you, from 5:00 AM to 7:40 PM ({% link page="battle" %}Battle{% /link %}).          |
+| Options     | Save, load, and settings.                                                                                |
+
 ## Sailing {% #sailing %}
 
 ### Wind and current {% #wind-and-current %}
 
-The world is divided into large regions, each with its own wind and ocean
-current. The wind has a summer pattern (April to September) and a winter one
-(October to March). Every four hours the wind is drawn again from its
-region's pattern: the same strength or one stronger, and now and then turned
-45° either way. The current never changes, and it always carries your fleet,
-whatever your heading. A fleet that has stopped doesn't drift.
+The sea is divided into regions, each with its own wind and ocean current:
+one arrow per region on the map below. The wind follows a summer pattern from
+April to September and a winter one from October to March. Every four hours
+it's drawn again from the pattern: the same strength or one stronger, and now
+and then turned 45° either way. The current never changes, and it always
+carries your fleet, whatever your heading. Only a fleet at anchor doesn't
+drift.
+
+{% wind-map /%}
 
 ### Speed {% #speed %}
 
-Your fleet sails at the speed of its **slowest ship**. Each ship's speed
-depends on:
+Your fleet sails at the speed of its **slowest ship**.{% sidenote %}The Spd figure on Crew → Assign Crew assumes a wind of strength 4 from a good angle, whatever the real wind, so it compares your ships and captains but not your course.{% /sidenote %}
+Each ship's speed depends on:
 
 - **the wind's angle** to the ship's heading, and how well its sail type
   takes it: every ship sails well downwind and across the wind, and loses
   speed beating into it, where its **Tacking** also counts;
 - **the wind's strength** and the ship's **Power**;
 - **crew**: below the ship's minimum crew on navigation, it slows;
-- **load**: an empty or lightly loaded ship sails faster than a full one;
-- **its captain**: Navigation Level raises the speed, and Seamanship scales
-  it, 75 being the norm.
+- **load**: an empty or lightly loaded ship sails faster than a full one;{% sidenote %}Except a big ship: past 327 units aboard, the game's arithmetic overflows and the load stops slowing it, so a Carrack three-quarters full sails faster than one half full. Every ship that holds 450 or more, from the Nao and Buss up, can carry that much.{% /sidenote %}
+- **its captain**: Navigation Level raises the speed, but only up to 15
+  knots; Seamanship then scales it, 75 being the norm, and only Seamanship
+  above 75 takes a ship past 15 knots, up to 20 at Seamanship 100.{% sidenote %}However slow its ships, a fleet under way makes at least 1 knot.{% /sidenote %}
 
-Speed is shown in knots, up to 20. At 20 knots a fleet covers 48 tiles a day
-along each axis it moves on; a diagonal heading moves that far on both axes.
+Try any ship, crew, captain, and wind:
 
-**Oared ships** (Light Galley, Flemish Galleon, Venetian Galeass, La Reale,
-Tekkousen, Atakabune, Kansen) always row as if in at least a moderate wind,
-so they keep moving in a calm. A fleet without one stops dead when the wind
-drops to nothing.
+{% speed-calculator /%}
 
-The {% link page="fleet/duties" %}Chief Navigator and First Mate{% /link %} don't change the fleet's speed; each ship's captain does.
+**Oared ships** always row as if in at least a moderate wind, so they keep
+moving when there's no wind
+({% link page="ships" anchor="oars" %}Ships{% /link %}).
 
-### Auto Sail {% #auto-sail %}
+## Food and water {% #supplies %}
 
-**Auto Sail** sails you to a port you know. It needs a First Mate with
-**Celestial Navigation**: your own skill, or any other mate's, doesn't count.
-
-### The sea menu {% #sea-menu %}
-
-| Command     | What it does                                              |
-| ----------- | --------------------------------------------------------- |
-| Auto Sail   | Sail to a known port (needs the First Mate's skill).      |
-| Sail/Anchor | Get under way, or drop anchor.                            |
-| Port Call   | Enter the port beside you.                                |
-| Go Ashore   | Land a party ([Going ashore](#going-ashore)).             |
-| View        | Look at another fleet ([Other fleets](#other-fleets)).    |
-| Gossip      | Talk with a fleet beside you.                             |
-| Battle      | Attack a fleet beside you ({% link page="battle" %}Battle{% /link %}). |
-| Options     | Save, load, and settings.                                 |
-
-## Navigation {% #navigation %}
-
-### The sea map {% #sea-map %}
-
-The sea view shows the area around your fleet. Each region you sail through
-is **charted** on your world map, which a cartographer will pay for
-({% link page="exploration/cartography" %}Cartography{% /link %}).
-
-### Latitude and longitude {% #latitude-and-longitude %}
-
-Use a **Quadrant**, **Sextant**, or **Theodolite** at sea to measure your
-position. It needs **Celestial Navigation**: yours, or a mate's chosen from
-a list. Without it you try anyway and get a wildly wrong answer. The reading
-is rounded down to 5° with a Quadrant, 2° with a Sextant, and 1° with a
-Theodolite, so only the Theodolite gives the exact degree. Instruments are
-never used up, and in port they only tell you to measure on the ship
-({% link page="items" %}Items{% /link %}).
-
-### Lookout {% #lookout %}
-
-Every step, the lookout can sight one new port or village:
-
-- anything within **2 tiles** of your fleet is found at once;
-- farther out, a port or village is found by chance: each step, as many
-  chances in 200 as the best **Intuition** among you and your mates. Only one
-  candidate is tried per step, the lowest-numbered first.
-
-A candidate must be within the **lookout range** and on screen. The range is
-the best single ship's share of crew on lookout duty times its crew, up to
-12 tiles, and twice that with a **Telescope**. Because nothing off screen can
-be sighted, the Telescope helps only behind or beside a fleet whose view has
-lagged, never ahead. In Fog only the 2-tile rule works.
-
-The **Scroll Range** option sets how far ahead you see: at the default (60%)
-a fleet sailing steadily sits about 6 tiles from the leading edge of the
-view; at 0% it stays near the middle.
-
-A sighted village is worth 50 Adventure Fame
-({% link page="exploration/discoveries" %}Discoveries{% /link %}).
-
-## Supplies {% #supplies %}
-
-### Food and water {% #food-and-water %}
+### Daily use and health {% #food-and-water %}
 
 Each ship carries its own water and food, in barrels. At midnight every ship
-uses some of each: its crew times the ration, divided by 100, in tenths of a
-barrel, plus a tenth. The **rations** are set for the whole fleet, up to 100%.
+uses some of each: a crew of 50 on full rations uses about 5 barrels of each a
+day, and a smaller ration less. The **rations** are set for the whole fleet, up
+to 100%.
 
-Each day's food and water also change the crew's **health**, twice. A short
-ration lowers it, a generous one raises it, and the captain's **Leadership**
-counts as extra ration: every 5 points of Leadership is worth one point of
-ration. Health only matters below 20: then the ship loses crew every day.
+You can't leave a Harbor without at least a tenth of a barrel of both per
+sailor ({% link page="buildings/harbor" %}Harbor{% /link %}).
+
+Food and water each change the crew's **health** every day. A short ration
+lowers it, a generous one raises it, and the captain's **Leadership**
+counts as extra ration. Health only matters below 20: then the ship loses crew
+every day.
 
 | Captain's Leadership | Rations that keep health steady | Health gained |
 | -------------------: | ------------------------------- | ------------- |
@@ -123,35 +84,93 @@ ration. Health only matters below 20: then the ship loses crew every day.
 
 The rations are shared, so the captain with the lowest Leadership decides
 the safe ration for the fleet. Health rises by at most 4 a day and doesn't
-recover in port, so keep it above 20 rather than letting it slide.
+recover in port.
 
-A ship that runs out takes from the lowest-numbered ship that still has
-some. When the whole fleet is out of food or water, every ship's health falls
-fast and crews start dying. You can't leave a Harbor without at least a tenth
-of a barrel of both per sailor
-({% link page="buildings/harbor" %}Harbor{% /link %}).
+A ship that runs out takes from the first ship in your fleet order that still
+has some.{% sidenote %}Moving supplies between ships yourself rounds every ship you open down to whole barrels, so the tenths are lost.{% /sidenote %} When the whole fleet is out of food or water, every ship's health falls
+fast and crews start dying.
 
-{% note kind="warning" %}
-Moving ships' supplies between ships rounds every ship you open down to whole
-barrels, so the tenths are lost.
-{% /note %}
+### Going ashore {% #going-ashore %}
+
+**Go Ashore** lands a party on a tile beside your fleet. Landing, searching,
+and loading water take no time.
+
+- **Plain land:** you can look for water. A spring is found with a chance
+  equal to your own Luck; the answer is settled when you land, so searching
+  again changes nothing, but landing again tries again.
+- **Desert:** you can land, but there's never water.
+- **A port** beside you: you enter it.
+- **A village:** you land at the village
+  ({% link page="exploration/discoveries" %}Discoveries{% /link %}).
+- Mountains, rivers, and the coast itself: you can't land.
+
+On plain land or desert, **Repair** mends a ship with the lumber you carry
+({% link page="buildings/harbor" %}Harbor{% /link %}): each piece restores 5
+points of its durability, Tacking, or Power, up to the maximum. A party that
+**Waits** ashore keeps the fleet at anchor, uses half the usual food and
+water, and is safe from storm damage.
 
 ### Rats and scurvy {% #rats-and-scurvy %}
 
-Both are cured as soon as you enter any port.
+{% event-picture name="rats" %}
+**Rats** can come aboard after 30 days at sea, unless you carry a
+{% link page="items" anchor="cat" %}**Cat**{% /link %}. Your Luck and
+Navigation Level keep them away. Rats eat a barrel of food a day on every
+ship; {% link page="items" anchor="rat-poison" %}**Rat Poison**{% /link %}
+gets rid of them.
+{% /event-picture %}
 
-- **Rats** can come aboard after 30 days at sea, unless you carry a **Cat**.
-  Your Luck and Navigation Level keep them away. Rats eat a barrel of food a
-  day on every ship; **Rat Poison** gets rid of them.
-- **Scurvy** can break out after 60 days at sea, against your Luck alone;
-  rations and health don't matter. Every day each ship loses crew, more the
-  lower its captain's **Knowledge**. **Lime Juice** cures it.
+{% event-picture name="scurvy" %}
+**Scurvy** can break out after 60 days at sea, against your Luck alone;
+rations and health don't matter. Every day each ship loses crew, more the
+lower its captain's **Knowledge**.
+{% link page="items" anchor="lime-juice" %}**Lime Juice**{% /link %} cures it.
+{% /event-picture %}
 
-The day count starts again when you sail from a Harbor.
+Entering any port gets rid of the rats and cures the scurvy, and the day
+count starts again when you sail from a Harbor.
+
+## Finding your way {% #navigation %}
+
+### Charting {% #sea-map %}
+
+The squares you sail through, and the eight around each, are **charted** on
+your world map, which a cartographer will pay for
+({% link page="exploration/cartography" %}Cartography{% /link %}).
+
+### Latitude and longitude {% #latitude-and-longitude %}
+
+Use a {% link page="items" anchor="quadrant" %}**Quadrant**{% /link %},
+{% link page="items" anchor="sextant" %}**Sextant**{% /link %}, or
+{% link page="items" anchor="theodolite" %}**Theodolite**{% /link %} at sea
+to measure your position. It needs **Celestial Navigation**: yours, or a
+mate's chosen from a list. Without it you try anyway and get a wildly wrong
+answer. The reading is rounded down to 5° with a Quadrant, 2° with a
+Sextant, and 1° with a Theodolite, so only the Theodolite gives the exact
+degree. Instruments are never used up.
+
+### Lookout {% #lookout %}
+
+Every step, the lookout can sight one new port or village:
+
+- anything within **2 tiles** of your fleet is found at once;
+- farther out, a port or village is found by chance: each step, as many
+  chances in 200 as the best **Intuition** among you and your mates.
+
+A port or village must be within the **lookout range** and on screen. The
+range grows with the crew you put on lookout duty, on whichever ship has the
+most, up to 12 tiles, and twice that with a {% link page="items" anchor="telescope" %}**Telescope**{% /link %}.{% sidenote %}Nothing off screen can be sighted, so the Telescope helps only behind or beside a fleet whose view has lagged, never ahead. The Scroll Range option sets how far ahead you see: at the default (60%) a fleet sailing steadily sits about 6 tiles from the leading edge of the view; at 0% it stays near the middle.{% /sidenote %}
+In Fog only the 2-tile rule works.
+
+A sighted village is worth 50 Adventure Fame
+({% link page="exploration/discoveries" %}Discoveries{% /link %}).
 
 ## Weather {% #weather %}
 
-Storms, calms, and fog only happen in certain regions of the world map.
+Storm, No Wind, and Fog only happen in certain regions of the world map.
+
+{% weather-map /%}
+
 Every four hours with no weather under way, the game checks for it:
 
 1. **Luck.** The best Luck among you, the First Mate, and the Chief
@@ -166,30 +185,38 @@ The First Mate or Chief Navigator with the better Intuition may warn you
 before it arrives. Weather begins at the next check and lasts at least until
 the next day.
 
-- **Storm.** Every four hours each ship takes damage to its durability, and
-  half as much to Tacking and Power, and its maximum durability falls by 1.
-  The damage is greater the lower the captain's Seamanship and Navigation
-  Level, and five times as great for the Hansa Cog, Buss, Tallette, Light
-  Galley, Flemish Galleon, Venetian Galeass, Atakabune, and Kansen. A ship at
-  durability 0 sinks; a named captain is rescued, a generic one is lost with
-  it. If your flagship sinks, the game is over. A storm lasts about 32 hours
-  on average, and ends sooner if you sail out of its region.
-- **No Wind.** The wind drops to nothing, so only fleets with an oared ship
-  move. It lasts about 80 hours, and leaving the region doesn't end it.
-- **Fog.** The wind freezes, other fleets disappear from view, and the
-  lookout sees only 2 tiles. It lasts about five days, less if you sail out.
+{% event-picture name="storm" %}
+**Storm.** Every four hours each ship takes damage to its durability, and
+half as much to Tacking and Power, and its maximum durability falls by 1.
+The damage is greater the lower the captain's Seamanship and Navigation
+Level, and five times as great for
+{% link page="ships" anchor="storms" %}some ships{% /link %}. A ship at
+durability 0 sinks. Its captain is rescued and stays with you as a mate,
+unless they're a
+{% link page="characters/generated-sailors" %}generated sailor{% /link %},
+who goes down with the ship. If your flagship sinks, the game is over. A
+storm lasts about 32 hours on average, and ends sooner if you sail out of its
+region. {% link page="items" anchor="balm" %}**Balm**{% /link %} ends a
+storm and keeps new ones away for 10 to 15 days, and going ashore keeps your
+ships safe from storm damage.
+{% /event-picture %}
 
-**Balm** ends a storm and keeps new storms away for 10 to 15 days. It does
-nothing against calms or fog. A landing party ashore keeps your ships safe
-from storm damage.
+**No Wind.** The wind drops to nothing, so only fleets with an oared ship
+make headway; the rest drift with the current. It lasts about 80 hours, and
+leaving the region doesn't end it.
+
+**Fog.** The wind stays as it is, other fleets disappear from view, and the
+lookout sees only 2 tiles. It lasts about five days, less if you sail out.
 
 ### Missing Ship {% #missing-ship %}
 
 Two storm regions, one in the western Atlantic and one in the western
 Pacific, can also take a ship. When the Luck and figurehead checks fail
-there, each ship captained by a **generic** sailor can vanish, against its
-captain's Luck: ship, crew, cargo, and all. Ships captained by named mates,
-and your own, are never lost this way. At most one ship goes per check.
+there, each ship captained by a
+{% link page="characters/generated-sailors" %}generated sailor{% /link %} can
+vanish, against its captain's Luck: ship, crew, cargo, and all. Ships with
+any other captain, and your own, are never lost this way. At most one ship
+goes per check.
 
 ## Sea events {% #sea-events %}
 
@@ -197,76 +224,32 @@ Forty fixed spots at sea hold one-time events. Ten are waiting at any time,
 and each one that happens is replaced by the next. Your fleet must sail onto
 the exact tile.
 
-| Event           | What happens                                                  |
-| --------------- | ------------------------------------------------------------- |
-| Sirens          | Every ship loses a quarter of its crew.                        |
-| Kraken          | You and every mate lose up to 10 Courage.                      |
-| Vanishing ship  | Your last ship not captained by you leaves with its crew and cargo; its captain stays with you. |
-| Manta ray       | Nothing.                                                       |
-| St. Elmo's fire | Every ship's crew health rises by up to 10.                    |
-| Phoenix         | Your last ship not captained by you loses half its Power.      |
-| Tornado         | Every ship loses all its cargo; supplies are kept.             |
-| Whales          | Your last ship not captained by you loses half its durability. |
-| Ghost ship      | You lose up to 30 Luck.                                        |
+{% sea-events /%}
 
-### Game over at sea {% #game-over %}
+Where an event strikes "your other ship", it's the last ship in your fleet
+order that you don't captain yourself; with no other ship, nothing happens.
 
-The game ends if your flagship sinks in a storm, if you're defeated in a
-naval battle, or if you lose your whole crew or every ship.
-
-## Going ashore {% #going-ashore %}
-
-**Go Ashore** lands a party on a tile beside your fleet. Landing, searching,
-and loading water take no time.
-
-- **Plain land:** you can look for water. A spring is found with a chance
-  equal to your own Luck; the answer is settled when you land, so searching
-  again changes nothing, but landing again tries again. Water from a spring
-  is free.
-- **Desert:** you can land, but there's never water.
-- **A port** beside you: you enter it.
-- **A village:** you land at the village
-  ({% link page="exploration/discoveries" %}Discoveries{% /link %}).
-- Mountains, rivers, and the coast itself: you can't land.
-
-At a village you can **Search** for its discovery, **Entertain** the people
-with 2 barrels of food to raise their friendship, or **Plunder** it for food
-at the cost of Luck, Charm, and perhaps crew. Searching succeeds when your
-Luck, Intuition, and the village's friendship together beat the discovery's
-difficulty; there's no chance involved. A party that **Waits** ashore keeps
-the fleet at anchor, uses half the usual food and water, and is safe from
-storms.
+| Event           | What happens                                                                |
+| --------------- | --------------------------------------------------------------------------- |
+| Sirens          | Every ship loses a quarter of its crew.                                     |
+| Kraken          | You and every mate lose up to 10 Courage.                                   |
+| Vanishing ship  | Your other ship leaves with its crew and cargo; its captain stays with you. |
+| Manta ray       | Nothing.                                                                    |
+| St. Elmo's fire | Every ship's crew health rises by up to 10.                                 |
+| Phoenix         | Your other ship loses half its Power.                                       |
+| Tornado         | Every ship loses all its cargo; supplies are kept.                          |
+| Whales          | Your other ship loses half its durability.                                  |
+| Ghost ship      | You lose up to 30 Luck.                                                     |
 
 ## Other fleets {% #other-fleets %}
 
-Each nation has nine fleets besides its main character's, and the pirates
-have nine of their own:
-
-| Fleets | A nation's    | The pirates' |
-| ------ | ------------- | ------------ |
-| 1–4    | Merchant fleet | Buccaneers  |
-| 5–6    | Convoy         | Corsairs    |
-| 7–9    | Voyaging fleet | Privateer   |
-
-Who commands each fleet is on {% link page="characters/fleet-captains" %}Fleet captains{% /link %}.
-
-### What they do {% #what-fleets-do %}
-
-A fleet sets out from its nation's capital with an aim and keeps it until it
-gets there: merchant fleets invest in ports or go to trade, convoys guard a
-port or chase another nation's fleets, and voyaging fleets escort or hunt
-fleets. What a nation's fleets do follows its plans for the month, such as
-going after a richer rival
-({% link page="nations/relations" %}Relations{% /link %}). The pirates never
-invest or trade, and only the two Corsair fleets actually hunt: the
-Buccaneers and Privateers sail back and forth near their home ports. A
-fleet's captain or a waitress can tell you where a fleet is headed and why.
-
-Computer fleets don't sail straight lines: they follow a network of sea
-routes, so a fleet bound from Lisbon to Pernambuco goes all the way around
-Africa first.
-
-### Fleet details and pirate disguises {% #pirate-disguises %}
+Each nation sends out nine fleets of its own, and the pirates nine more:
+merchant fleets, convoys, and voyaging fleets, which for the pirates are
+Buccaneers, Corsairs, and Privateers. What they're after, and how a defeated
+fleet comes back, is on
+{% link page="nations/other-fleets" %}Other fleets{% /link %}; who commands
+them is on
+{% link page="characters/fleet-captains" %}Fleet captains{% /link %}.
 
 **View** shows a fleet's captain, its kind, nation, heading and speed, and
 its ships. Pirate fleets fly false colors: each pirate captain shows a
@@ -274,62 +257,9 @@ fixed nation instead. Your mate with the best **Knowledge** may see through
 the disguise and warn you; with no mates, the disguise holds. Antonio
 Khan's fleet shows Portugal and is never unmasked.
 
-### Lost fleets come back {% #fleet-regeneration %}
+## Game over at sea {% #game-over %}
 
-A defeated fleet is gone only for a while. At the start of each month the
-game rebuilds every fleet that was defeated; one that got away keeps its
-losses until it's defeated.
-
-**Ships.** A rebuilt fleet gets ten new ships, each one of three models picked
-at random, depending on its nation, its kind, and its nation's Profit
-({% link page="nations/sphere-of-influence" %}Sphere of influence{% /link %}):
-the richer the nation, the better the ships (below). Merchant fleets and the
-Buccaneers get Culverin, Demiculverin, or Saker guns; the others Cannon,
-Demicannon, or Canon Pedrero guns.{% sidenote %}A poor nation that loses several merchant or convoy fleets in the same month may send some back with fewer than ten ships.{% /sidenote %}
-
-**Captain.** The fleet then gets a captain, on a coin flip: a sailor of its
-nation who's out of work, its old fleet captains first, or a brand-new
-generic sailor. The pirates draw instead on a few pirate captains of any
-nation
-({% link page="characters/fleet-captains" %}Fleet captains{% /link %}). If
-the side the coin picks has no one, the fleet waits another month; late in a
-game, once the game can't make any more sailors, that happens every other
-month on average.
-
-**Sailing again.** The fleet sets out from its nation's capital, which becomes
-its home port. For the pirates that's Algiers: a pirate fleet you defeat
-comes back based there, and from then on hunts like the Corsairs
-([What they do](#what-fleets-do)).
-
-#### What rebuilt fleets are made of {% #rebuilt-fleets %}
-
-Each ship is one of the three listed, at random: "Carrack ×2, Nao" means two
-Carracks for every Nao. The columns are the nation's Profit; the pirates' is
-the average of the six nations'.
-
-| Fleet               | Below 500                         | 500 to 999                              | 1,000 and up            |
-| ------------------- | --------------------------------- | --------------------------------------- | ----------------------- |
-| Portugal, merchant  | Nao, Brigantine, Caravela Latina  | Carrack, Nao, Brigantine                | Carrack ×2, Nao         |
-| Portugal, convoy    | Flemish Galleon ×2, Light Galley  | Venetian Galeass, La Reale, Flemish Galleon | Venetian Galeass    |
-| Portugal, voyaging  | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
-| Spain, merchant     | Nao, Brigantine ×2                | Carrack, Nao, Brigantine                | Carrack                 |
-| Spain, convoy       | Flemish Galleon ×2, Light Galley  | Venetian Galeass, La Reale, Flemish Galleon | Venetian Galeass    |
-| Spain, voyaging     | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
-| Turkey, merchant    | Nao, Caravela Latina ×2           | Carrack, Nao ×2                         | Xebec, Carrack ×2       |
-| Turkey, convoy      | Flemish Galleon, Light Galley ×2  | Venetian Galeass, Flemish Galleon ×2    | Venetian Galeass        |
-| Turkey, voyaging    | Carrack ×2, Nao                   | Xebec ×2, Carrack                       | Xebec                   |
-| England, merchant   | Pinnace, Caravela Latina ×2       | Carrack, Nao, Caravela Latina           | Carrack, Nao ×2         |
-| England, convoy     | Sloop, Carrack, Nao               | Galleon ×2, Carrack                     | Galleon                 |
-| England, voyaging   | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
-| Italy, merchant     | Buss, Tallette ×2                 | Buss ×2, Tallette                       | Carrack ×2, Buss        |
-| Italy, convoy       | La Reale ×2, Light Galley         | Venetian Galeass ×2, La Reale           | Venetian Galeass        |
-| Italy, voyaging     | Buss ×2, Nao                      | Carrack, Buss, Nao                      | Galleon ×2, Carrack     |
-| Holland, merchant   | Nao, Caravela Latina, Hansa Cog   | Carrack, Nao, Caravela Latina           | Carrack                 |
-| Holland, convoy     | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
-| Holland, voyaging   | Carrack ×2, Nao                   | Galleon ×2, Carrack                     | Galleon                 |
-| Pirates, Buccaneers | Nao ×2, Pinnace                   | Galleon, Carrack, Nao                   | Galleon, Carrack ×2     |
-| Pirates, Corsairs   | Flemish Galleon ×2, Light Galley  | Venetian Galeass ×2, Flemish Galleon    | Venetian Galeass        |
-| Pirates, Privateers | Nao, Pinnace ×2                   | Galleon ×2, Nao                         | Galleon                 |
-
-At the start, Portugal, Turkey, and the pirates are already at 1,000 and up,
-and the other four nations at 500 to 999.
+{% event-picture name="game-over" %}
+The game ends if your flagship sinks in a storm, or if you lose your whole
+crew or every ship.
+{% /event-picture %}

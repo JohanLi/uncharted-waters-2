@@ -1,0 +1,146 @@
+---
+import tiles from "../../data/sea-events.json";
+
+// The forty sea event tiles (scripts/sea-events), each labelled with its
+// event, over the same faded map as the wind map: filled for the ten waiting
+// in a new game, hollow for the thirty that take their places in turn.
+type Tile = { x: number; y: number; event: string; queued: boolean };
+
+// Labels go to the right of the dot, or to the left near the map's east
+// edge; a few crowded ones are placed by hand, by tile.
+const all = tiles as Tile[];
+const PLACED: Record<string, "left" | "above" | "below"> = {
+  "194,484": "left",
+  "331,513": "below",
+  "961,148": "left",
+  "1283,463": "above",
+  "1386,666": "left",
+  "1601,647": "below",
+};
+const label = (tile: Tile) => {
+  const side =
+    PLACED[`${tile.x},${tile.y}`] ?? (tile.x > 1850 ? "left" : "right");
+  if (side === "right") return { x: tile.x + 22, y: tile.y, anchor: "start" };
+  if (side === "left") return { x: tile.x - 22, y: tile.y, anchor: "end" };
+  return {
+    x: tile.x,
+    y: tile.y + (side === "above" ? -36 : 36),
+    anchor: "middle",
+  };
+};
+---
+
+<figure class="sea-event-map">
+  <svg
+    viewBox="0 0 2160 1080"
+    role="img"
+    aria-label="The world map with the forty sea event tiles marked and named"
+  >
+    <image
+      class="backdrop"
+      href="/images/world-map.png"
+      width="2160"
+      height="1080"
+    />
+    {all.map((tile) => (
+      <g>
+        <circle
+          class={tile.queued ? "queued" : "start"}
+          cx={tile.x}
+          cy={tile.y}
+          r="12"
+        />
+        <text
+          x={label(tile).x}
+          y={label(tile).y}
+          text-anchor={label(tile).anchor}
+          dominant-baseline="central"
+        >
+          {tile.event}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    <ul class="legend">
+      <li>
+        <span class="swatch start" />
+        Waiting in a new game
+      </li>
+      <li>
+        <span class="swatch queued" />
+        Takes the place of one that happens
+      </li>
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .sea-event-map {
+    max-width: var(--prose-width);
+    margin: 1rem 0 1.5rem;
+    color: var(--text);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .backdrop {
+    opacity: 0.4;
+  }
+  circle {
+    stroke: currentColor;
+    stroke-width: 6;
+  }
+  circle.start {
+    fill: currentColor;
+  }
+  circle.queued {
+    fill: var(--bg);
+  }
+  text {
+    fill: currentColor;
+    font-family: var(--font-body);
+    font-size: 34px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 8px;
+    stroke-linejoin: round;
+  }
+  /* Too small to read on a phone: only the dots are shown. */
+  @media (max-width: 30rem) {
+    text {
+      display: none;
+    }
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+  }
+  .swatch.start {
+    background: var(--text);
+  }
+</style>

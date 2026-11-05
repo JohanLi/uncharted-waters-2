@@ -1,0 +1,23 @@
+---
+import SpeedCalculator, {
+  type CalculatorShip,
+} from "../../components/SpeedCalculator";
+import { isOared, shipModels } from "../../lib/data";
+
+// The speed calculator, with every ship's sailing figures from the game data.
+const calculatorShips: CalculatorShip[] = Object.entries(shipModels).map(
+  ([id, ship]) => ({
+    id,
+    name: ship.name,
+    sailType: ship.sailType,
+    power: ship.power,
+    tacking: ship.tacking,
+    minimumCrew: ship.minimumCrew,
+    maximumCrew: ship.maximumCrew,
+    capacity: ship.capacity,
+    oared: isOared(Number(id)),
+  }),
+);
+---
+
+<SpeedCalculator client:visible ships={calculatorShips} />
