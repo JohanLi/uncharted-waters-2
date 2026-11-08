@@ -5,30 +5,34 @@ summary: How a duel starts, how its moves and damage work, and the story duels.
 order: 1
 ---
 
-A duel is a sword fight between two captains. It starts with a balance at
-the middle; each hit pushes it toward one side, and the duel ends when it
-reaches either end.
+A duel is a sword fight between two captains. Each starts with 100 points, and
+each hit moves points from one to the other. A duel ends when one has them all,
+or after ten turns each.
 
 {% duel-screens /%}
 
 ## Starting a duel {% #starting %}
 
-- **In a naval battle**, when your flagship attacks the enemy flagship, the
-  game offers you a duel with the enemy commodore. The challenge goes through
-  when your flagship's crew plus a roll of up to your Luck is at least the
-  enemy flagship's crew; otherwise the enemy's crew blocks it. With as much crew as the enemy, it always works. An enemy
-  commodore boarding your flagship can challenge you too, more likely the
-  better their Swordplay compared with yours, the higher their Luck, and the
-  fewer crew on your flagship.
+- **You challenge.** In a naval battle, when your flagship attacks the enemy
+  flagship, the game offers you a duel with the enemy commodore. The challenge
+  goes through when your flagship's crew plus a roll of up to your Luck is at
+  least the enemy flagship's crew; otherwise the enemy's crew blocks it. With as
+  much crew as the enemy, it always works.
+- **They challenge.** An enemy commodore boarding your flagship can challenge you
+  too. As with your own challenge, a crew can block it: the more sailors on your
+  flagship, the less likely it gets through.{% sidenote %}It's also more likely the better their Swordplay compared with yours and the higher their Luck.{% /sidenote %}
 - **In a storyline**, at a few fixed points (below).
 
 ## How a duel works {% #moves %}
 
-The two captains take turns. The attacker chooses **Thrust**, **Slash**, or
+The two captains take turns. Whoever issued the challenge attacks first, and the
+captains swap roles each exchange. The attacker chooses **Thrust**, **Slash**, or
 **Strike**, the defender **Parry**, **Block**, or **Dodge**. The game's tips
-pair them: Parry against Thrust, Block against Slash, Dodge against Strike, and
-Strike against Parry, Thrust against Block, Slash against Dodge. But the game
-never compares your move with your opponent's. What decides a hit:
+recommend defending with Parry against Thrust, Block against Slash, and Dodge
+against Strike, and attacking with Strike against Parry, Slash against Dodge, and
+Thrust against Block, as if each move countered another. But the game never
+compares your move with your opponent's, so following them gains you nothing.{% sidenote %}In most matchups, repeating Strike and Parry comes out furthest ahead. Slash and Parry is better with a good curved sword, and when you're badly outmatched, Thrust and Dodge loses the least.{% /sidenote %}
+What decides a hit:
 
 - **Your Swordplay and Battle Level**, which set the strength of your
   attacks.
@@ -39,15 +43,16 @@ never compares your move with your opponent's. What decides a hit:
   Thrust the weakest; without a weapon, Thrust does almost nothing.
 - **Your last defense**, which weakens your next attack: Parry not at all,
   Block by a quarter, Dodge by half.
-- **The defender's armor and Battle Level**, which take off part of each hit.
+- **The defender's armor and Battle Level**, which take off part of each hit.{% sidenote %}The game's arithmetic goes wrong with the heaviest armor, which turns some hits aside every time. With Errol's Plate, that's Parry after a Strike. With Crusader Armor, it's Parry after a Strike or a Slash, and Block after a Strike. Parry also leaves your next attack at full strength, so in either armor, repeating Strike and Parry leaves your opponent no way to hurt you after your first Strike.{% /sidenote %}
   Parry takes off the most, Dodge the least.
-- **Turning it aside.** The defender may turn a hit aside entirely. Dodge is the
-  likeliest to, and Parry the least, and it's likeliest after the defender
-  attacked with Thrust and least after Strike. Better armor normally lowers
-  the chance.{% sidenote %}The game's arithmetic goes wrong with the heaviest armor, which turns some hits aside every time: Errol's Plate with Parry after a Strike, and Crusader Armor with Parry after a Strike or Slash or Block after a Strike. Parry also leaves your next attack at full strength, so in either armor, repeating Strike and Parry leaves your opponent no way to hurt you once you've made your first Strike.{% /sidenote %}
+- **Turning it aside.** The defender may turn a hit aside entirely: most likely
+  with Dodge, least with Parry, and more likely after attacking with Thrust than
+  with Strike. Better armor normally lowers the chance.
 
-No hit does more than 50, plus a little at random from the attacker's Battle
-Level. A duel stops after ten turns each if neither side has reached the end.
+A hit does at most 50, plus a random amount up to half the attacker's Battle
+Level.
+
+### Weapons and armor {% #weapons %}
 
 | Weapons | Favored attack | From weakest to strongest |
 | --- | --- | --- |
@@ -58,23 +63,32 @@ Level. A duel stops after ten turns each if neither side has reached the end.
 
 Armor, from weakest to strongest: Leather Armor, Chain Mail, Half Plate,
 Plate Mail, Errol's Plate, Crusader Armor. Only what you have equipped counts
-({% link page="items" %}Items{% /link %}).
+({% link page="items" anchor="weapons-and-armor" %}Items{% /link %}).
 
 ### Your opponent {% #opponents %}
 
-A computer captain's sword and armor come from their levels: armor from
-Chain Mail to Plate Mail as their Navigation Level rises, and a Saber,
-Scimitar, or Basterd Sword as their Battle Level rises, up to a Flamberge,
-Claymore, or Blue Crescent from Battle Level 24. They Block 60% of the time,
-and attack most often with their sword's favored attack.
+A computer captain's sword and armor come from their levels:
+
+| Level      | Armor (by Navigation Level) | Sword (by Battle Level)               |
+| ---------- | --------------------------- | ------------------------------------- |
+| 0–7        | Chain Mail                  | Saber                                 |
+| 8–15       | Half Plate                  | Scimitar                              |
+| 16–23      | Plate Mail                  | Basterd Sword                         |
+| 24 or more | Plate Mail                  | Flamberge, Claymore, or Blue Crescent |
+
+At Battle Level 24 or more, the sword depends on the captain's Navigation Level.
+Computer captains Block 60% of the time, and attack most often with their sword's favored
+attack.
 
 ## What a duel decides {% #outcome %}
 
 In a naval battle, winning the duel wins the battle, and losing it ends the
-game. Against the commodore of a fleet that joined the enemy, the duel only
-leaves that ship without crew, whoever wins, and the battle goes on. A duel
-that stops undecided leaves the battle going too, and challenging the same
-commodore again picks up the balance where it stopped.
+game. A duel that stops undecided leaves the battle going, and challenging the
+same commodore again picks up the points where they stopped.
+
+Challenging the commodore of a fleet that joined the enemy is different: whoever
+wins, *their* ship loses its whole crew and the battle goes on, so you risk
+nothing by it, and the rest of that fleet then flees.{% sidenote %}This only applies when you challenge them. If that commodore challenges you, it's an ordinary duel, and losing it ends the game.{% /sidenote %}
 
 A duel in a naval battle also earns Battle experience: ten times the
 opponent's Battle Level for a win, three times otherwise. If it raised your
@@ -85,23 +99,26 @@ no experience.
 
 ## Story duels {% #story-duels %}
 
-Five duels belong to the main characters' storylines, three in João's, one in
-Catalina's, and one in Otto's; Ernst, Pietro, and Ali never duel in theirs.
+Some duels are part of the main characters' storylines. Before Otto even leaves
+London, he duels Matthew Loy in the London Pub: however it goes, Matthew joins
+him as First Mate.
 
-{% spoiler label="Show the story duels" %}
-| Storyline | When                                                   | Opponent                           |
-| -------- | ------------------------------------------------------ | ---------------------------------- |
-| João     | At a Shipyard, while looking for Domingo               | Antonio Khan                       |
-| João     | At the Franco home, before Duke Franco's trial         | Khan's pirate men (fought as Khan) |
-| João     | Rescuing Lucia in a South American Pub                 | Pirate Rudolph                     |
-| Catalina | Back at that South American Pub, looking for Lucia     | Pirate Rudolph                     |
-| Otto     | Meeting Matthew in the London Pub, early in his storyline | Matthew Loy                        |
+{% spoiler label="Show the other story duels" %}
+There are five story duels in all. Besides Otto's, three are in João's storyline
+and one in Catalina's; Ernst, Pietro, and Ali never duel in theirs. Losing a
+story duel never ends the game.
+
+| Storyline | When                                               | Opponent                           |
+| --------- | -------------------------------------------------- | ---------------------------------- |
+| João      | At a Shipyard, while looking for Domingo           | Antonio Khan                       |
+| João      | At the Franco home, before Duke Franco's trial     | Khan's pirate men (fought as Khan) |
+| João      | Rescuing Lucia in a South American Pub             | Pirate Rudolph                     |
+| Catalina  | Back at that South American Pub, looking for Lucia | Pirate Rudolph                     |
 
 Pirate Rudolph and Khan's men fight with Antonio Khan's own abilities, and
 Khan's levels keep pace with yours month by month, so these duels don't get
 easier as you grow.
 
-Losing a story duel never ends the game. At the Franco home, a duel that leaves
-the balance near the middle starts over, and a clear win raises João's Battle
-Level by 1.
+At the Franco home, a duel that leaves the balance near the middle starts over,
+and a clear win raises João's Battle Level by 1.
 {% /spoiler %}
