@@ -105,6 +105,10 @@ export default defineMarkdocConfig({
     },
     // A paragraph about a storm, rats, scurvy, a game over at sea, or a lost
     // battle with the game's picture for it beside it.
+    // Fleet Info's formation of ten ships.
+    "fleet-formation": {
+      render: component("./src/components/markdoc/FleetFormation.astro"),
+    },
     // The duel screen at sea and inside a building.
     "duel-screens": {
       render: component("./src/components/markdoc/DuelScreens.astro"),

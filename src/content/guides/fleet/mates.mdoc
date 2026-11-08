@@ -1,11 +1,11 @@
 ---
 title: Mates
 aliases: [Officers, Hiring, Loyalty, Wages]
-summary: Hiring named navigators, their wages and Loyalty, and why they leave.
+summary: Hiring mates, their wages and Loyalty, and why they leave.
 order: 2
 ---
 
-Mates are the named navigators who serve under you. They captain your other
+Mates are the sailors who serve under you. They captain your other
 ships and take on {% link page="fleet/duties" %}duties{% /link %}, and unlike crew they're paid every month. Up
 to 30 can serve you at once. Who can be hired, and where, is on {% link page="characters/vagabonds" %}Vagabonds{% /link %}.
 
@@ -13,33 +13,47 @@ to 30 can serve you at once. Who can be hired, and where, is on {% link page="ch
 
 Every sailor waits in one kind of building: some only at the {% link page="buildings/pub" anchor="meet" %}Pub{% /link %} (Meet), the others only at the {% link page="buildings/lodge" anchor="gossip" %}Lodge{% /link %} (Gossip). Choose them and ask them to join.
 
-A navigator joins only if you outclass them. Their score is their Navigation
-and Battle Levels added together, times their best ability (Leadership to
-Charm, not Luck). Yours is your own two levels times your score in that same
-ability, plus a tenth for each title you hold. If yours beats theirs by 20 or
-more, they always agree; if theirs is as high or higher, they never do; in
-between, the closer it is, the less likely. Raising your own levels is the
-surest way to hire stronger mates.
+A sailor joins only if you outclass them. The game compares two scores:
+
+- **Their score:** their Navigation Level plus Battle Level, times their best
+  ability (Leadership to Charm, not Luck).
+- **Your score:** your Navigation Level plus Battle Level, times your own value
+  in that same ability, plus 10% for each title you hold, up to 90% as a Duke.
+
+If your score is higher than theirs, they join; if it isn't, they never will.{% sidenote %}With a lead under 20 it's a roll: each point adds a 5% chance, so a lead of 1 is only 5%.{% /sidenote %}
 
 At the Pub, a sailor whose Loyalty toward you is 30 or below refuses
 outright, however you compare; the Lodge has no such rule. Treating a sailor
 at the Pub raises their Loyalty first.
 
+For example, Benito Gomez has levels 14 and 12 and a best ability of 88, a score
+of 2,288. With 80 in that ability, this is how many levels you need in total to
+be sure of the hire:{% sidenote %}The strongest of all is Pilly Reis, with levels 60 and 50 and an ability of 100, a score of 11,000. Even a Duke with 100 in that ability needs 58 levels in total, and with no title you'd need 111.{% /sidenote %}
+
+| Title    | Your two levels added together |
+| -------- | -----------------------------: |
+| No title |                             29 |
+| Knight   |                             23 |
+| Baron    |                             20 |
+| Duke     |                             16 |
+
 ## Wages {% #wages %}
 
-A mate asks a monthly wage when they agree: the stronger they are, the more,
+A mate asks a monthly wage when they agree: the higher their score, the more,
 in steps of 10 gold, up to 200.
 
 Wages are paid at the start of every month, wherever you are. If you can't
 pay, nothing is taken and nothing else happens that month, but their Loyalty
 is worked out as if you had paid.
 
+You can raise a mate's wage with the Crew tab's **Wages** command, up to 2,000
+gold. Their Loyalty rises by a fifth of the raise, but a mate with Loyalty 80 or
+more turns it down.
+
 ## Loyalty {% #loyalty %}
 
 Each mate's Loyalty toward you runs from 0 to 100. Most sailors start at 0,
-the companions of your own storyline at 100. Treating a sailor at the Pub raises it
-before you hire them, and hiring adds 10; once they've joined, you can't treat
-them.
+the companions of your own storyline at 100. Hiring adds 10, and once they've joined, you can't treat them.
 
 At the start of each month, every mate's Loyalty changes by:
 
@@ -54,16 +68,12 @@ where each mate stands.
 
 ## How mates leave {% #leaving %}
 
-- **Before a battle.** A mate with Loyalty below 40 who captains one of your
-  other ships may flee as the battle starts and leave your service, **taking
-  the ship and its cargo for good**.{% sidenote %}A mate who has left can be hired again where they turn up next, and keeps the Loyalty they left with.{% /sidenote %}
-- **At a Harbor.** A mate with Loyalty below 30 may ask to stay ashore in a
-  port allied with a nation that's blockading yours, at night. You can keep
-  them by agreeing to a 10-gold raise, which sets their Loyalty to 30
+- **In battle.** A mate with Loyalty below 40 who captains one of your other
+  ships leaves your service when you face a much stronger enemy, and after you
+  flee or surrender, **taking the ship and its cargo for good**.{% sidenote %}A mate who has left can be hired again where they turn up next, and keeps the Loyalty they left with.{% /sidenote %}
+- **At a Harbor.** A mate with Loyalty below 30 and no ship to captain may ask to
+  stay ashore when you enter a Harbor. You can keep them by agreeing to a 10-gold raise, which sets their Loyalty to 30
   ({% link page="buildings/harbor" anchor="mates-who-leave" %}Harbor{% /link %}).
-- **Lost at sea.** A captain lost with their ship in a storm or to the
-  Missing Ship may be gone for good; a captain whose ship sinks in battle
-  survives.
-
-Wages don't decide whether mates leave, only Loyalty does; but wages are the
-surest way to raise it.
+- **Lost at sea.** A {% link page="characters/generated-sailors" %}generated sailor{% /link %} captaining one of your ships is
+  lost with it in a storm or to the Missing Ship. Any other captain is rescued,
+  and a captain whose ship sinks in battle survives.
