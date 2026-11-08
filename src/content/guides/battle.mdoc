@@ -14,8 +14,8 @@ battle ends when one side's flagship is beaten, flees, or night falls.
 A battle starts in one of three ways:
 
 - **You attack.** The sea menu's **Battle** command attacks a fleet next to
-  yours, but only between 5:00 AM and 7:40 PM: "You can't attack someone at
-  night."
+  yours, but only between 5:00 AM and 7:40 PM. A merchant fleet may surrender
+  before the fight ({% link page="progression/fame" %}Piracy Fame{% /link %}).
 - **A fleet attacks you.** A fleet out to get you attacks only between
   6:00 AM and 5:40 PM.
 - **You gossip with a fleet that's after you.** A fleet waiting for you, or
@@ -28,31 +28,43 @@ you.
 - **Flee** gets away when your Luck plus your Navigation Level beats a roll
   of up to 150. Otherwise there's nowhere to run and you fight.
 - **Surrender** skips the battle. A nation's fleet takes a third of your gold
-  and of every load of goods. Pirates take all your goods; with less than
-  1,000 gold they give you 1,000, and with 10,000 or more they leave you
-  5,000. Water, food, lumber, and shot are never taken.
+  and of every load of goods. Pirates take all your goods.{% sidenote %}With less than 1,000 gold they give you 1,000, and with 10,000 or more they leave you 5,000.{% /sidenote %} Water, food, lumber, and shot are never taken.
 
-After you flee or surrender, any of your ships whose captain's Loyalty is
-below 40 sails off and is lost, captain and all
+Any of your ships whose captain's Loyalty is below 40 sails off and is lost,
+captain and all, after you flee or surrender, and at the start of a battle
+against a much stronger enemy
 ({% link page="fleet/mates" %}Mates{% /link %}).
-
-When you attack a merchant fleet, it may surrender before the fight; see {% link page="progression/fame" %}Piracy Fame{% /link %}.
 
 ### Fleets that join in
 
-One nearby fleet can join each side: the first warship fleet within two
-tiles that belongs to the defender's nation supports the defender, and one of
-the attacker's nation supports the attacker. Only the nation counts, so an
-ally's fleet never joins. No fleet ever joins you while you sail as a pirate,
-and merchant fleets never join a battle.
+One nearby fleet can join each side: the first
+{% link page="nations/other-fleets" %}convoy or voyaging fleet{% /link %}
+within two tiles that belongs to the defender's nation supports the defender,
+and one of the attacker's nation supports the attacker.{% sidenote %}Only the nation counts, so a Portuguese fleet never joins a Spanish one, or the other way around, despite {% link page="nations/relations" anchor="alliances" %}their alliance{% /link %}.{% /sidenote %} No fleet joins either side while you
+{% link page="nations" anchor="pirates" %}sail as a pirate{% /link %}, and
+merchant fleets never join a battle.
 
 ## The battlefield {% #battlefield %}
 
-The map is drawn from the coast around your fleet, so land can hem a battle
-in. Each turn every side moves one ship at a time, flagships first, and
-advances the clock 20 minutes. In its turn a ship can move and then attack
-once. You plot your flagship's course, up to ten steps, then choose **Move**
-or **Attack**.
+The battlefield is based on the world map around the fleets, so the sides close
+to land have land tiles.
+
+Each turn takes 20 minutes. The fleets act in turn, one ship at a time,
+flagships first. A ship can move and then attack once, and it can't enter
+another ship's hex, even a ship without crew.
+
+You command your flagship from the battle menu:
+
+| Command | What it does                                                                  |
+| ------- | ----------------------------------------------------------------------------- |
+| Move    | Plot a course of up to ten steps, sail it, and then attack if you can.        |
+| Attack  | Attack without moving.                                                        |
+| Info    | Look at the fleets, mates, and ships in the battle, and your ships' orders.   |
+| Plan    | Set orders for all your other ships ([Orders](#tactics)).                     |
+| Order   | Set orders for one of your other ships.                                       |
+| Wait    | End the turn.                                                                 |
+| Item    | Use or equip an item.                                                         |
+| Escape  | Leave the battle, from a hex on the map's edge ([How a battle ends](#ending)). |
 
 ### Wind and movement
 
@@ -63,67 +75,83 @@ the further it heads into the wind: sailing with the wind costs least,
 against it most. A higher **Power** gives more points but makes each
 straight step cost more; a higher **Tacking** makes turning into the wind cheaper.
 
-A ship can only go straight ahead or turn 60° a step, and needs to build up
-its turn rate first, from its Tacking and its captain's Seamanship and
-Navigation Level. A ship with a high turn rate can turn on every step.
+A ship can only go straight ahead or turn 60° a step, and after a turn it must
+sail straight until it's ready to turn again. The higher its Tacking and its
+captain's Seamanship and Navigation Level, the sooner; with enough, it can turn
+on every step.
 
 ## Cannon fire {% #cannon-fire %}
 
 A ship fires its guns at a ship 2 or more hexes away, within its guns'
 range, and only **broadside**: the target must be in the 60° arc square to
 either side of the ship. Nothing straight ahead or behind can be hit, and an
-adjacent ship can only be boarded. Each volley uses one shot.
+adjacent ship can only be boarded. Each volley uses one shot
+({% link page="buildings/harbor" %}Harbor{% /link %}). You buy guns at the
+{% link page="buildings/shipyard" anchor="guns" %}Shipyard{% /link %}.
 
-| Guns          | Range | Strength at distance 2 |
-| ------------- | ----: | ---------------------: |
-| Cannon        |     3 |                    200 |
-| Demicannon    |     2 |                    140 |
-| Canon Pedrero |     2 |                    100 |
-| Culverin      |     5 |                    100 |
-| Demiculverin  |     5 |                     40 |
-| Saker         |     2 |                     40 |
-| Carronade     |     5 |                    200 |
+Each gun's strength at each distance:
 
-Guns lose a tenth of their strength for each hex beyond 2. Half the guns fire
-in a volley, limited by half the crew assigned to fighting. The damage also
-grows with the Leadership and Battle Level of your best officer aboard the
-flagship (you, the First Mate, or the Chief Navigator), and roughly doubles
-with **Gunnery**. The target's captain, hull, and crew make no difference.
+| Guns          | 2 hexes | 3 hexes | 4 hexes | 5 hexes |
+| ------------- | ------: | ------: | ------: | ------: |
+| Cannon        |     200 |     180 |       – |       – |
+| Demicannon    |     140 |       – |       – |       – |
+| Canon Pedrero |     100 |       – |       – |       – |
+| Culverin      |     100 |      90 |      80 |      70 |
+| Demiculverin  |      40 |      36 |      32 |      28 |
+| Saker         |      40 |       – |       – |       – |
+| Carronade     |     200 |     180 |     160 |     140 |
 
-A volley knocks off durability and kills about half as many crew. Heavier
-volleys can also damage the target's maximum durability, Power, and Tacking.
-Guns are never destroyed.
+A volley fires half a ship's guns, and each gun needs two sailors of its
+**fighting crew**: those not on navigation or lookout
+({% link page="fleet/crew" %}Crew{% /link %}). 100 guns fire 50 with 100 or more
+fighting crew, but only 30 with 60. The damage also
+grows with Leadership, Battle Level, and Swordplay: on your flagship the best
+of you, the First Mate, and the Chief Navigator, on other ships the captain's
+own. It roughly doubles with **Gunnery**. The target's captain, hull, and crew make
+no difference.
+
+A captain with Leadership 100, Swordplay 100, and Battle Level 30, firing Cannons
+or Carronades at 2 hexes, does 10 to 19 damage with 50 guns aboard and 30 to 59
+with 150; without Gunnery, about half that.{% sidenote %}A volley always does at least 1, and at most 50 plus a random amount up to half the captain's Battle Level.{% /sidenote %}
+
+A volley knocks off durability and kills about half as many crew. A volley of 10 or more damage also
+lowers the target's maximum durability, Power, or Tacking, at random; from 20 at
+least two of them, and from 40 all three. A smaller volley has a one-in-five
+chance. Maximum durability falls by 1, and Power and Tacking by about half the
+damage; guns are never destroyed.
 
 ## Boarding {% #boarding %}
 
-Attacking an adjacent ship boards it: both crews fight, the attacker first.
+Attacking an adjacent ship boards it, from any side: both crews fight, the attacker first.
 Each side kills between 1 and 50 of the other's crew, more with more fighting
 crew and with its captain's Swordplay and Battle Level. Boarding never
-damages the ship itself. Fighting crew is what's left after the lookouts and
-navigators; set the shares on the Fleet screen
-({% link page="fleet/crew" %}Crew{% /link %}).
+damages the ship itself.
 
 Attacking the enemy flagship with yours offers a duel with its commodore
 instead ({% link page="battle/duels" %}Duels{% /link %}).
 
-A ship whose durability reaches 0 sinks. One whose crew reaches 0 drifts
-helpless for the rest of the battle; your own stays in your fleet, and you
-can move crew to it afterward. Hits, boarding, and finishing off a ship all
-earn Battle experience ({% link page="progression/levels" %}Levels{% /link %}).
+## Lost ships {% #lost-ships %}
+
+A ship whose durability reaches 0 sinks; if it's yours, its captain survives
+and stays with you as a mate ({% link page="fleet" %}Fleet{% /link %}). One
+whose crew reaches 0 stays where it is for the rest of the battle, unable to
+move or attack; your own stays
+in your fleet, and you can move crew to it afterward. Hits, boarding, finishing
+off a ship, and winning all earn Battle experience ({% link page="progression/levels" %}Levels{% /link %}).
 
 ## How a battle ends {% #ending %}
 
 - **Victory**: the enemy flagship sinks, loses its crew, or its commodore
   loses a duel to you. You earn Piracy Fame and the spoils.
-- **The enemy flagship flees** off the map's edge: you still earn the fixed
-  200 Piracy Fame, but only a third of the part that grows with the enemy's
-  Battle Level, and no spoils.
+- **The enemy flagship flees** off the map's edge: you earn less Piracy Fame and no
+  spoils.{% sidenote %}You still earn the fixed 200 Piracy Fame, but only a third of the part that grows with the enemy's Battle Level.{% /sidenote %}
 - **Night falls**: the battle ends after the turn that reaches 9:00 PM.
-- **You flee** with **Escape** from a hex on the map's edge, or surrender.
+- **You flee** with **Escape** from a hex on the map's edge.
+- **Defeat**: your flagship sinks or loses its crew, or you lose a duel. The
+  game is over.
 
-{% event-picture name="defeat" %}
-**Defeat**: your flagship sinks or loses its crew, or you lose a duel. The
-game is over.
+{% event-picture name="defeat" stacked=true %}
+The picture the game shows when you lose.
 {% /event-picture %}
 
 A victory, or the enemy fleeing, worsens Relations between your nation and
@@ -132,7 +160,10 @@ the enemy's and changes your Friendship with them
 and surrender change neither.
 
 A captain whose flagship sank or lost its crew, or who lost a duel to you,
-loses their fleet and waits in a port as a vagabond
+loses their fleet and waits in a
+port as a vagabond, though a
+{% link page="characters/generated-sailors" %}generated sailor{% /link %} may
+soon be gone for good
 ({% link page="characters/fleet-captains" %}Fleet captains{% /link %}).
 
 ## Spoils {% #spoils %}
@@ -140,40 +171,40 @@ loses their fleet and waits in a port as a vagabond
 After a victory you take:
 
 - **Gold** from the enemy fleet's treasury, which grows with its nation's
-  wealth.
-- **An item**, if the fleet carries one and you have room: a gift or a piece
-  of jewelry, which a fleet may pick up each time it returns home.
+  wealth.{% sidenote %}Once one nation's Profit passes 32,767, the game's arithmetic overflows, and that nation's fleets and every pirate fleet carry over 6 million gold.{% /sidenote %}
+- **An item**, if the fleet carries one and you have room: {% link page="items" anchor="gifts-and-treasures" %}a gift or a piece of jewelry{% /link %}.{% sidenote %}A fleet may pick one up each time it returns home.{% /sidenote %}
 - **Ships**: any of the defeated fleet's ships still afloat and on screen,
-  as many as you have free captains and places in your fleet. A captured
-  ship keeps its condition and guns, and a tenth of its crew.
+  crewless ones too, as many as you have free captains and places in your fleet.
+  Ships of a fleet that joined it can't be captured. A captured ship keeps its
+  current durability, Tacking, Power, and guns, and a tenth of its crew.
 - **Cargo**: water, food, lumber, and shot from every enemy ship on screen,
-  and a share of any goods the fleet carried. Merchant fleets often carry
-  food or valuables.
+  and a share of any
+  {% link page="buildings/market" anchor="kinds-of-goods" %}goods{% /link %} the
+  fleet carried. A merchant fleet may have goods from a trading run, and a
+  waitress can tell you. One with none, or a Buccaneer fleet, still has a
+  one-in-two chance of some.{% sidenote %}Usually Sugar, Cheese, Fish, Grain, Olive Oil, or Wine, and one time in ten Coral, Amber, Ivory, Pearl, Tortoise Shell, Gold, or Silver.{% /sidenote %}
 
-Only the defeated fleet's own ships can be captured, not those of a fleet
-that joined it.
+## Orders and computer ships {% #tactics %}
 
-## Enemy tactics {% #tactics %}
+Your other ships follow orders. **Plan** sets all of them at once; **Order**
+sets one ship's Tactic, Method, and Target.{% sidenote %}Info's Order List calls these settings by other names: Fanout is "Pack" there, and Pack is "Fight Back".{% /sidenote %}
 
-Each ship follows orders, which you can change for your own ships on the
-**Order** screen:
+| Setting                  | What each choice does                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Fight or Flee            | **Fight** stays in the battle. **Flee** heads for the map's edge and leaves.                           |
+| Fanout or Pack           | **Fanout** goes for its target, or else the enemy flagship. **Pack** stays with your flagship.         |
+| Chase or Defend (Tactic) | **Chase** (Attack) closes in to attack. **Defend** (Escape) keeps to the hex least exposed to enemy fire and boarding. |
+| Method                   | **Fire** fires when it can, otherwise boards. **Rush** boards when it can, otherwise fires.            |
+| Target                   | **Delegate** picks its own target, or choose a ship for it to go after.                                |
 
-| Order    | Choices                   |
-| -------- | ------------------------- |
-| Strategy | Flee, Fight Back, or Pack |
-| Tactic   | Attack or Escape          |
-| Chase    | Chase or Defend           |
-| Method   | Fire or Rush              |
-
-Computer ships start on Pack and Attack: they close on your flagship.
+Computer ships fight on Fanout and Attack: they close on your flagship.
 Merchant escorts flee from the first turn, while the merchant flagship stays
-and fights. A ship with shot starts on **Fire**, firing when it can and
-otherwise boarding; a flagship always starts on **Rush**, boarding when it
-can.
+and fights.{% sidenote %}A sailing ship with shot starts on Fire; an oared ship and a flagship always start on Rush.{% /sidenote %}
 
-A computer ship judges where to go by your ships' strengths, not its own: it
-heads for the hexes where your guns or boarders would do the most, so a
-captain strong at boarding draws boarders, and a ship with no guns is only
-ever boarded. When a fleet's flagship is down to 40% of its crew
+Computer ships pick their position in an odd way: they score each hex by what
+*your* ship could do there, not by what they could do themselves. So rather than
+keeping their distance and firing at a ship with no guns, they come alongside
+and board it, and a captain of yours strong at boarding draws boarders rather
+than cannon fire. When a fleet's flagship is down to 40% of its crew
 or durability, or has left, the rest of that fleet flees. This holds for your
 own ships too.

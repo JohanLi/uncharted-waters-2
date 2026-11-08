@@ -9,6 +9,8 @@ A duel is a sword fight between two captains. It starts with a balance at
 the middle; each hit pushes it toward one side, and the duel ends when it
 reaches either end.
 
+{% duel-screens /%}
+
 ## Starting a duel {% #starting %}
 
 - **In a naval battle**, when your flagship attacks the enemy flagship, the
@@ -16,25 +18,17 @@ reaches either end.
   when your flagship's crew plus a roll of up to your Luck is at least the
   enemy flagship's crew; otherwise the enemy's crew blocks it. With as much crew as the enemy, it always works. An enemy
   commodore boarding your flagship can challenge you too, more likely the
-  better their Swordplay compared with yours and the higher their Luck.
+  better their Swordplay compared with yours, the higher their Luck, and the
+  fewer crew on your flagship.
 - **In a storyline**, at a few fixed points (below).
 
 ## How a duel works {% #moves %}
 
 The two captains take turns. The attacker chooses **Thrust**, **Slash**, or
-**Strike**, the defender **Parry**, **Block**, or **Dodge**. The game's own
-advice:
-
-| Against   | Defend with | Attack with  |
-| --------- | ----------- | ------------ |
-| Thrust    | Parry       |              |
-| Slash     | Block       |              |
-| Strike    | Dodge       |              |
-| Parry     |             | Strike       |
-| Block     |             | Thrust       |
-| Dodge     |             | Slash        |
-
-The match-up is not a simple multiplier, though. What decides the damage:
+**Strike**, the defender **Parry**, **Block**, or **Dodge**. The game's tips
+pair them: Parry against Thrust, Block against Slash, Dodge against Strike, and
+Strike against Parry, Thrust against Block, Slash against Dodge. But the game
+never compares your move with your opponent's. What decides a hit:
 
 - **Your Swordplay and Battle Level**, which set the strength of your
   attacks.
@@ -42,15 +36,18 @@ The match-up is not a simple multiplier, though. What decides the damage:
   rating adds to the blow. Each kind of sword adds its rating again to one
   attack: fencing swords to Thrust, curved swords to Slash, heavy swords to
   Strike. Straight swords favor none. Strike is the strongest attack and
-  Thrust the weakest.
+  Thrust the weakest; without a weapon, Thrust does almost nothing.
+- **Your last defense**, which weakens your next attack: Parry not at all,
+  Block by a quarter, Dodge by half.
 - **The defender's armor and Battle Level**, which take off part of each hit.
-  Parry protects best, Dodge least.
-- **The moves before.** Your previous move weakens your next attack, and the
-  defender's previous attack changes how likely your hit is to be turned
-  aside entirely.
+  Parry takes off the most, Dodge the least.
+- **Turning it aside.** The defender may turn a hit aside entirely. Dodge is the
+  likeliest to, and Parry the least, and it's likeliest after the defender
+  attacked with Thrust and least after Strike. Better armor normally lowers
+  the chance.{% sidenote %}The game's arithmetic goes wrong with the heaviest armor, which turns some hits aside every time: Errol's Plate with Parry after a Strike, and Crusader Armor with Parry after a Strike or Slash or Block after a Strike. Parry also leaves your next attack at full strength, so in either armor, repeating Strike and Parry leaves your opponent no way to hurt you once you've made your first Strike.{% /sidenote %}
 
 No hit does more than 50, plus a little at random from the attacker's Battle
-Level.
+Level. A duel stops after ten turns each if neither side has reached the end.
 
 | Weapons | Favored attack | From weakest to strongest |
 | --- | --- | --- |
@@ -75,14 +72,16 @@ and attack most often with their sword's favored attack.
 
 In a naval battle, winning the duel wins the battle, and losing it ends the
 game. Against the commodore of a fleet that joined the enemy, the duel only
-leaves that ship without crew, whoever wins, and the battle goes on.
+leaves that ship without crew, whoever wins, and the battle goes on. A duel
+that stops undecided leaves the battle going too, and challenging the same
+commodore again picks up the balance where it stopped.
 
 A duel in a naval battle also earns Battle experience: ten times the
-opponent's Battle Level for a win, three times for a loss. If it raised your
+opponent's Battle Level for a win, three times otherwise. If it raised your
 Battle Level, or the opponent's Swordplay was at least yours, your
 Swordplay and Courage each rise by up to 2
 ({% link page="progression/levels" %}Levels{% /link %}). Story duels give
-no experience and raise nothing.
+no experience.
 
 ## Story duels {% #story-duels %}
 
@@ -101,4 +100,8 @@ Catalina's, and one in Otto's; Ernst, Pietro, and Ali never duel in theirs.
 Pirate Rudolph and Khan's men fight with Antonio Khan's own abilities, and
 Khan's levels keep pace with yours month by month, so these duels don't get
 easier as you grow.
+
+Losing a story duel never ends the game. At the Franco home, a duel that leaves
+the balance near the middle starts over, and a clear win raises João's Battle
+Level by 1.
 {% /spoiler %}

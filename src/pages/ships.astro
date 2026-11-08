@@ -145,13 +145,15 @@ const rows: ShipRow[] = Object.entries(shipModels).map(([id, ship]) => {
       <dt>Power</dt>
       <dd>
         How much speed the ship gets from the wind. In{" "}
-        <a href={pageUrl("battle")}>Battle</a> it also sets how the ship moves.
+        <a href={pageUrl("battle", "wind-and-movement")}>Battle</a> it also sets
+        how the ship moves.
       </dd>
       <dt>Tacking</dt>
       <dd>
         How well it keeps that speed when sailing against the wind, from 45° off
-        the wind to straight into it. In <a href={pageUrl("battle")}>Battle</a>{" "}
-        it also sets how the ship turns.
+        the wind to straight into it. In{" "}
+        <a href={pageUrl("battle", "wind-and-movement")}>Battle</a> it also sets
+        how the ship turns.
       </dd>
       <dt>Into wind</dt>
       <dd>

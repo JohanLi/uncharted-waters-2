@@ -105,6 +105,10 @@ export default defineMarkdocConfig({
     },
     // A paragraph about a storm, rats, scurvy, a game over at sea, or a lost
     // battle with the game's picture for it beside it.
+    // The duel screen at sea and inside a building.
+    "duel-screens": {
+      render: component("./src/components/markdoc/DuelScreens.astro"),
+    },
     "event-picture": {
       render: component("./src/components/markdoc/EventPicture.astro"),
       attributes: {
@@ -113,6 +117,8 @@ export default defineMarkdocConfig({
           required: true,
           matches: ["storm", "rats", "scurvy", "game-over", "defeat"],
         },
+        // The picture alone, with its text as a caption below.
+        stacked: { type: Boolean },
       },
     },
     // The Info menu's Chart at the start, as far as ships reach, and whole.
