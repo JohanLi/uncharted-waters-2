@@ -9,7 +9,7 @@ type Tile = { x: number; y: number; event: string; queued: boolean };
 // Labels go to the right of the dot, or to the left near the map's east
 // edge; a few crowded ones are placed by hand, by tile.
 const all = tiles as Tile[];
-const PLACED: Record<string, "left" | "above" | "below"> = {
+const PLACED: Partial<Record<string, "left" | "above" | "below">> = {
   "194,484": "left",
   "331,513": "below",
   "961,148": "left",
