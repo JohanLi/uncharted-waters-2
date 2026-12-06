@@ -95,20 +95,22 @@ const foundIn = everyPort
   <h1>{data.title}</h1>
 
   <div class="intro">
-    {vendors.map((vendor, index) => (
-      <figure class="vendor">
-        <img
-          class="pixel"
-          src={vendorUrl(vendor.image)}
-          alt={`The ${vendor.label}'s vendor`}
-          width="136"
-          height="112"
-        />
-        {data.greetings[index] && (
-          <figcaption>“{data.greetings[index]}”</figcaption>
-        )}
-      </figure>
-    ))}
+    <div class="vendors">
+      {vendors.map((vendor, index) => (
+        <figure class="vendor">
+          <img
+            class="pixel"
+            src={vendorUrl(vendor.image)}
+            alt={`The ${vendor.label}'s vendor`}
+            width="136"
+            height="112"
+          />
+          {data.greetings[index] && (
+            <figcaption>“{data.greetings[index]}”</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
     <dl class="facts">
       <div>
         <dt>Open</dt>
@@ -185,12 +187,19 @@ const foundIn = everyPort
     gap: 16px 28px;
     margin-bottom: 1rem;
   }
+  /* A fixed-width column, so the facts beside it start at the same place on
+     every building page, whatever the greeting's length. */
+  .vendors {
+    flex: 0 1 30rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
   .vendor {
     display: flex;
     gap: 14px;
     align-items: center;
     margin: 0;
-    max-width: 30rem;
   }
   .vendor img {
     flex: none;
