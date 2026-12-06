@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import {
-  ITEM_CATEGORIES,
   REGULAR_PORTS,
   itemById,
   itemImageUrl,
@@ -10,24 +9,47 @@ import {
 } from "../lib/data";
 import { pageUrl } from "../lib/site";
 
-// Every item worth having, grouped by what it's for, with the game's own
-// category as a column. Story items and items that do nothing are left
-// out: the Royal Crown, the Medallion Map and Gold Medallion, the Map of
-// Staff and Poseidon's Staff, the second Telescope, the Old Map, and the
-// Treasure Chest.
+// Every item worth having, grouped by what it's for. Story items and items
+// that do nothing are left out: the Royal Crown, the Medallion Map and Gold
+// Medallion, the Map of Staff and Poseidon's Staff, the second Telescope, the
+// Old Map, and the Treasure Chest.
 
 type Place = { name: string; href: string };
 type Row = {
   id: string;
   name: string;
+  image: string;
   price: number;
-  category: string;
-  effect: string;
-  link?: { page: string; anchor?: string; label: string };
+  /** The table's number column, such as a weapon's rating. */
+  value?: number;
+  effect?: string;
+  /** A small note under the effect. */
+  note?: string;
   shops: Place[];
   secret: Place[];
   /** Where it comes from when no shop sells it. */
   source?: string;
+};
+type Table = {
+  id?: string;
+  title?: string;
+  text?: string;
+  valueLabel?: string;
+  /** Same column widths as the other aligned tables of its shape. */
+  aligned?: boolean;
+  /** An empty column in the value column's place, for tables with no value. */
+  spacer?: boolean;
+  rows: Row[];
+};
+type PageLink = { page: string; anchor?: string; label: string };
+type Section = {
+  id: string;
+  title: string;
+  /** Prose with {0}, {1} where the links go. */
+  text: string;
+  links?: PageLink[];
+  tables?: Table[];
+  pairs?: { map: Row; treasure: Row }[];
 };
 
 // Which Item Shops sell each item, by day and in the 2:00–3:00 AM hour.
@@ -50,11 +72,15 @@ const shopsFor = (id: string) => {
   return { shops, secret };
 };
 
-const FAVORS = ["balanced", "favors Thrust", "favors Slash", "favors Strike"];
 const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, index) => String(from + index));
 
 // What each item does, by item ID.
+// A detail players can see in the game, shown small under an item's effect.
+const NOTES: Record<string, string> = {
+  "23": "Its minutes are wrong: it shows only :00, :30, and :60, and reads mornings from 8:00 as PM.",
+};
+
 const EFFECTS: Record<string, string> = {
   "20": "Measures latitude and longitude to the nearest 5°.",
   "21": "Measures latitude and longitude to the nearest 2°.",
@@ -62,136 +88,162 @@ const EFFECTS: Record<string, string> = {
   "23": "Shows the time of day.",
   "24": "Doubles your lookout's range while you carry it.",
   "25": "Keeps rats off your ships while you carry it.",
-  "41": "Gets rid of rats. Used up when you use it.",
-  "42": "Ends a storm and keeps new storms away for 10 to 15 days. Used up.",
-  "43": "Cures scurvy. Used up when you use it.",
+  "41": "Gets rid of rats.",
+  "42": "Ends a storm and keeps new storms away for 10 to 15 days.",
+  "43": "Cures scurvy.",
 };
 
 const row = (
   id: string,
-  effect: string,
-  link?: Row["link"],
-  source?: string,
+  extra: Partial<
+    Pick<Row, "name" | "value" | "effect" | "note" | "source">
+  > = {},
 ): Row => {
   const item = itemById[id]!;
   return {
     id,
     name: item.name,
+    image: itemImageUrl(item),
     price: item.price,
-    category: ITEM_CATEGORIES[Number(item.categoryId)]!,
-    effect,
-    ...(link ? { link } : {}),
-    ...(source ? { source } : {}),
+    ...extra,
     ...shopsFor(id),
   };
 };
 
-const weapon = (id: string) => {
-  const item = itemById[id]!;
-  const category = Number(item.categoryId);
-  return category === 6
-    ? `Armor rating ${item.rating}.`
-    : `Weapon rating ${item.rating}, ${FAVORS[category]}.`;
-};
-const duels = { page: "battle/duels", label: "Duels" };
-const atSea = { page: "at-sea", label: "At sea" };
+// Swords of one kind, or the armor, weakest first.
+const byCategory = (category: number): Row[] =>
+  [...range(0, 15), "26", ...range(73, 78), ...range(16, 19)]
+    .filter((id) => Number(itemById[id]!.categoryId) === category)
+    .sort((a, b) => itemById[a]!.rating - itemById[b]!.rating)
+    .map((id) => row(id, { value: itemById[id]!.rating }));
 
-const GROUPS: { id: string; title: string; text: string; rows: Row[] }[] = [
+const withEffects = (ids: string[]) =>
+  ids.map((id) =>
+    row(id, {
+      effect: EFFECTS[id]!,
+      ...(NOTES[id] ? { note: NOTES[id] } : {}),
+    }),
+  );
+
+const SECTIONS: Section[] = [
   {
     id: "weapons-and-armor",
     title: "Weapons and armor",
-    text: "Equip a sword and armor for duels. A sword's family decides which attack it's best at; its rating, and the armor's, decide how hard you hit and how much you take.",
-    rows: [...range(0, 15), "26", ...range(73, 78), ...range(16, 19)]
-      .sort(
-        (a, b) =>
-          Number(itemById[a]!.categoryId) - Number(itemById[b]!.categoryId) ||
-          itemById[a]!.rating - itemById[b]!.rating,
-      )
-      .map((id) => row(id, weapon(id), duels)),
+    text: "Equip a sword and armor for {0}. A sword's kind decides which attack it's best at; its rating, and the armor's, decide how hard you hit and how much you take.",
+    links: [{ page: "battle/duels", anchor: "weapons", label: "duels" }],
+    tables: [
+      {
+        id: "straight-swords",
+        title: "Straight swords",
+        text: "No favored attack.",
+        aligned: true,
+        valueLabel: "Rating",
+        rows: byCategory(0),
+      },
+      {
+        id: "fencing-swords",
+        title: "Fencing swords",
+        text: "Favor Thrust.",
+        aligned: true,
+        valueLabel: "Rating",
+        rows: byCategory(1),
+      },
+      {
+        id: "curved-swords",
+        title: "Curved swords",
+        text: "Favor Slash.",
+        aligned: true,
+        valueLabel: "Rating",
+        rows: byCategory(2),
+      },
+      {
+        id: "heavy-swords",
+        title: "Heavy swords",
+        text: "Favor Strike.",
+        aligned: true,
+        valueLabel: "Rating",
+        rows: byCategory(3),
+      },
+      {
+        id: "armor",
+        title: "Armor",
+        aligned: true,
+        valueLabel: "Rating",
+        rows: byCategory(6),
+      },
+    ],
   },
   {
     id: "navigation",
     title: "Navigation",
-    text: "Instruments need Celestial Navigation, your own or a mate's; without it the reading is far off. They only work at sea, and aren't used up.",
-    rows: ["20", "21", "22", "24", "23"].map((id) =>
-      row(id, EFFECTS[id]!, atSea),
-    ),
+    text: "Instruments need Celestial Navigation, your own or a mate's; without it the reading is far off. They only work {0}, and aren't used up.",
+    links: [{ page: "at-sea", anchor: "navigation", label: "at sea" }],
+    tables: [
+      { aligned: true, rows: withEffects(["20", "21", "22", "24", "23"]) },
+    ],
   },
   {
     id: "supplies",
     title: "Supplies",
-    text: "For the hazards of long voyages: rats eat your food, scurvy kills your crew, storms damage your ships.",
-    rows: ["41", "43", "42", "25"].map((id) => row(id, EFFECTS[id]!, atSea)),
+    text: "For the hazards of {0}: rats eat your food, scurvy kills your crew, storms damage your ships. Rat Poison, Lime Juice, and Balm are used up when you use them, even with nothing to cure.",
+    links: [
+      { page: "at-sea", anchor: "rats-and-scurvy", label: "long voyages" },
+    ],
+    tables: [{ aligned: true, rows: withEffects(["41", "43", "42", "25"]) }],
   },
   {
     id: "documents",
     title: "Documents",
-    text: "Papers from a nation's ruler. Item Shops don't buy them back.",
-    rows: [
-      ...range(29, 34).map((id) =>
-        row(
-          id,
-          "Your nation's permission to attack other nations' fleets on its behalf.",
-          {
-            page: "buildings/palace",
-            anchor: "letter-of-marque",
-            label: "Palace",
-          },
-          "The nation's ruler, at the Palace",
-        ),
-      ),
-      ...range(35, 40).map((id) =>
-        row(
-          id,
-          "No 20% markup at the Market in ports allied with the nation, until the end of March or September.",
-          {
-            page: "buildings/palace",
-            anchor: "tax-free-permit",
-            label: "Palace",
-          },
-          "The nation's ruler, at the Palace",
-        ),
-      ),
+    text: "Papers from a nation's ruler. Item Shops don't buy them back. A {0}, one for each nation, is your nation's permission to attack other nations' fleets on its behalf. A {1}, from the ruler or an Item Shop, means no 20% markup at the Market in ports allied with the nation, until the end of March or September.",
+    links: [
+      { page: "buildings/palace", anchor: "letter-of-marque", label: "Marque" },
+      {
+        page: "buildings/palace",
+        anchor: "tax-free-permit",
+        label: "Tax Permit",
+      },
+    ],
+    tables: [
+      {
+        aligned: true,
+        spacer: true,
+        rows: [
+          row("29", {
+            name: "Marque",
+            source: "The nation's ruler, at the Palace",
+          }),
+          ...range(35, 40).map((id) => row(id)),
+        ],
+      },
     ],
   },
   {
     id: "gifts-and-treasures",
     title: "Gifts and treasures",
-    text: "Give them to a waitress to win her favor, or sell them. Any of them can also be taken from a defeated fleet.",
-    rows: range(50, 69).map((id) =>
-      row(
-        id,
-        `A gift; appeal ${itemById[id]!.rating}.`,
-        { page: "characters/waitresses", label: "Waitresses" },
-        "Taken from a defeated fleet",
-      ),
-    ),
-  },
-  {
-    id: "maps",
-    title: "Maps",
-    text: "Treasure maps for the ruler's special search, sold for 1,000 gold by the sailor the Guild names. Using one shows the area around the treasure; a cartographer's Locate gives its latitude and longitude.",
-    rows: range(80, 86).map((id) =>
-      row(
-        id,
-        "Shows where a royal treasure is buried.",
-        { page: "nations/royal-missions", label: "Royal missions" },
-        "The sailor who knows of the treasure, in a Pub",
-      ),
-    ),
+    text: "Give them to a {0} to win her favor, or sell them. Any of them can also be taken from a defeated fleet. Appeal counts only up to 10.",
+    links: [{ page: "characters/waitresses", label: "waitress" }],
+    tables: [
+      {
+        aligned: true,
+        valueLabel: "Appeal",
+        rows: range(50, 69).map((id) => {
+          const gift = row(id, { value: itemById[id]!.rating });
+          return gift.shops.length + gift.secret.length > 0
+            ? gift
+            : { ...gift, source: "Only from a defeated fleet" };
+        }),
+      },
+    ],
   },
   {
     id: "royal-treasures",
-    title: "Royal treasures",
-    text: "The artifacts a ruler sends you to find. Dig one up with its map, and take it to the ruler for 100,000 gold and your next title.",
-    rows: range(90, 96).map((id) =>
-      row(
-        id,
-        "A lost artifact for the ruler's special search.",
-        { page: "nations/royal-missions", label: "Royal missions" },
-        "Buried ashore; search the site with its map",
-      ),
-    ),
+    title: "Maps and royal treasures",
+    text: "The artifacts a ruler sends you to find in the {0}. The sailor the Guild names sells each map for 1,000 gold, in a Pub. Using it shows the area around the treasure, and a cartographer's Locate gives its latitude and longitude.\n\nDig the treasure up ashore, and take it to the ruler for 100,000 gold and your next title.",
+    links: [{ page: "nations/royal-missions", label: "special search" }],
+    pairs: range(80, 86).map((id, index) => ({
+      map: row(id),
+      treasure: row(String(90 + index)),
+    })),
   },
 ];
 
@@ -205,94 +257,149 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
   <div class="intro">
     <h1>Items</h1>
     <p>
-      Every item worth having, grouped by what it's for. You can carry 20. For
-      buying and selling, see{" "}
+      Every item worth having, grouped by what it's for. You can carry 20. A
+      port listed under "Secret item" only sells it from 2:00 to 3:00 AM. For
+      buying, selling, and secret items, see{" "}
       <a href={pageUrl("buildings/item-shop")}>Item Shop</a>.
     </p>
-    <ul class="toc">
-      {GROUPS.map((group) => (
-        <li>
-          <a href={`#${group.id}`}>{group.title}</a>
-        </li>
-      ))}
-    </ul>
   </div>
 
-  {GROUPS.map((group) => (
-    <section aria-labelledby={group.id}>
-      <h2 id={group.id}>{group.title}</h2>
-      <p class="group-text">{group.text}</p>
-      <div class="scroll">
-        <table class="items">
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col" class="num">
-                Price
-              </th>
-              <th scope="col">Category</th>
-              <th scope="col">What it does</th>
-              <th scope="col">Where to get it</th>
-            </tr>
-          </thead>
-          <tbody>
-            {group.rows.map((item) => (
-              <tr id={slug(item.name)}>
-                <th scope="row">
-                  <span class="item-name">
-                    <img
-                      class="pixel"
-                      src={itemImageUrl(item)}
-                      alt=""
-                      width="48"
-                      height="48"
-                      loading="lazy"
-                    />
-                    {item.name}
-                  </span>
-                </th>
-                <td class="num">{gold(item.price)}</td>
-                <td class="muted">{item.category}</td>
-                <td class="effect">
-                  {item.effect}
-                  {item.link && (
-                    <a
-                      class="more"
-                      href={pageUrl(item.link.page, item.link.anchor)}
-                    >
-                      {item.link.label}
-                    </a>
-                  )}
-                </td>
-                <td class="where">
-                  {item.shops.length > 0 && (
-                    <ul class="places">
-                      {item.shops.map((place) => (
-                        <li>
-                          <a href={place.href}>{place.name}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {item.secret.length > 0 && (
-                    <span class="secret">
-                      2–3 AM:{" "}
-                      <ul class="places">
-                        {item.secret.map((place) => (
-                          <li>
-                            <a href={place.href}>{place.name}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </span>
-                  )}
-                  {item.source && <span class="source">{item.source}</span>}
-                </td>
+  {SECTIONS.map((section) => (
+    <section aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
+      {section.text.split("\n\n").map((paragraph) => (
+        <p class="group-text">
+          {paragraph.split(/\{(\d)\}/).map((part, index) => {
+            const link = index % 2 ? section.links![Number(part)]! : undefined;
+            return link ? (
+              <a href={pageUrl(link.page, link.anchor)}>{link.label}</a>
+            ) : (
+              part
+            );
+          })}
+        </p>
+      ))}
+      {section.pairs && (
+        <div class="scroll">
+          <table class="items">
+            <thead>
+              <tr>
+                <th scope="col">Map</th>
+                <th scope="col">Treasure</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {section.pairs.map(({ map, treasure }) => (
+                <tr>
+                  {[map, treasure].map((item) => (
+                    <td id={slug(item.name)} class="pair">
+                      <span class="item-name">
+                        <img
+                          class="pixel"
+                          src={item.image}
+                          alt=""
+                          width="48"
+                          height="48"
+                          loading="lazy"
+                        />
+                        {item.name}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {section.tables?.map((table) => {
+        const hasEffect = table.rows.some((item) => item.effect);
+        return (
+          <>
+            {table.title && <h3 id={table.id}>{table.title}</h3>}
+            {table.text && <p class="group-text">{table.text}</p>}
+            <div class="scroll">
+              <table
+                class:list={[
+                  "items",
+                  { wide: hasEffect, aligned: table.aligned },
+                ]}
+              >
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col" class="num">
+                      Price
+                    </th>
+                    {table.valueLabel && (
+                      <th scope="col" class="num">
+                        {table.valueLabel}
+                      </th>
+                    )}
+                    {table.spacer && <th aria-hidden="true" />}
+                    {hasEffect && <th scope="col">What it does</th>}
+                    <th scope="col">Where to get it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((item) => (
+                    <tr id={slug(item.name)}>
+                      <th scope="row">
+                        <span class="item-name">
+                          <img
+                            class="pixel"
+                            src={item.image}
+                            alt=""
+                            width="48"
+                            height="48"
+                            loading="lazy"
+                          />
+                          {item.name}
+                        </span>
+                      </th>
+                      <td class="num">{gold(item.price)}</td>
+                      {table.valueLabel && <td class="num">{item.value}</td>}
+                      {table.spacer && <td aria-hidden="true" />}
+                      {hasEffect && (
+                        <td class="effect">
+                          {item.effect}
+                          {item.note && <span class="note">{item.note}</span>}
+                        </td>
+                      )}
+                      <td class="where">
+                        {item.shops.length > 0 && (
+                          <ul class="places">
+                            {item.shops.map((place) => (
+                              <li>
+                                <a href={place.href}>{place.name}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.secret.length > 0 && (
+                          <span class="secret">
+                            Secret item:{" "}
+                            <ul class="places">
+                              {item.secret.map((place) => (
+                                <li>
+                                  <a href={place.href}>{place.name}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </span>
+                        )}
+                        {item.source && (
+                          <span class="source">{item.source}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        );
+      })}
     </section>
   ))}
 </Base>
@@ -301,13 +408,6 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
   .intro {
     max-width: var(--prose-width);
     margin-bottom: 1rem;
-  }
-  .toc {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    padding: 0;
-    list-style: none;
   }
   .group-text {
     max-width: var(--prose-width);
@@ -331,7 +431,26 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
   }
   .items {
     width: 100%;
+    min-width: 30rem;
+  }
+  .items.wide {
     min-width: 46rem;
+  }
+  /* Fixed widths, so a run of separate tables lines up as you scroll. */
+  .items.aligned {
+    table-layout: fixed;
+  }
+  .items.aligned thead th:nth-child(1) {
+    width: 15rem;
+  }
+  .items.aligned thead th:nth-child(2) {
+    width: 6rem;
+  }
+  .items.aligned:not(.wide) thead th:nth-child(3) {
+    width: 6rem;
+  }
+  .items.wide.aligned thead th:nth-child(3) {
+    width: 22rem;
   }
   .items th[scope="row"] {
     font-weight: 600;
@@ -346,17 +465,8 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .muted {
-    color: var(--muted);
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
   .effect {
     max-width: 22rem;
-  }
-  .more {
-    margin-left: 6px;
-    font-size: 0.8rem;
   }
   .where {
     max-width: 22rem;
@@ -368,6 +478,12 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
   }
   .source {
     color: var(--muted);
+  }
+  .note {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.85rem;
   }
   /* A comma-separated line of ports; the comma sits inside the link, before
      the whitespace the markup leaves, and outside its underline. */
