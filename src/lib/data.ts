@@ -192,7 +192,7 @@ export const BUILDING_HOURS = [
   "4:00 AM to 8:00 PM",
   "Always open",
   "4:00 AM to 8:00 PM",
-  "2:00 AM to 3:00 AM, and 8:00 AM to 8:00 PM",
+  "8:00 AM to 8:00 PM, and 2:00 AM to 3:00 AM",
   "4:00 AM to midnight",
   "4:00 PM to midnight",
 ];
