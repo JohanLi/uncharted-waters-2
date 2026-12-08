@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import {
   HOUSE_OF_FORTUNE,
@@ -52,6 +53,7 @@ const gold = (n: number) => n.toLocaleString("en");
   description="The 29 waitresses in the game's Pubs: where they are, what they like, how to win their favor, and what it gets you."
 >
   <h1>Waitresses</h1>
+  <SearchAliases words={["Romance", "Love", "Hostess"]} />
   <p>
     Twenty-nine Pubs have a waitress. Choose <b>Waitress</b> at the Pub and tip
     her 10 gold to tell her a story, give her a gift, ask her to investigate a

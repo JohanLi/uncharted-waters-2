@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../components/SearchAliases.astro";
 import Base from "../layouts/Base.astro";
 import {
   REGULAR_PORTS,
@@ -256,6 +257,7 @@ const gold = (n: number) => (n > 0 ? n.toLocaleString("en") : "—");
 >
   <div class="intro">
     <h1>Items</h1>
+    <SearchAliases words={["Equipment", "Gear", "Weapons", "Swords", "Armor", "Best sword", "Instruments", "Telescope"]} />
     <p>
       Every item worth having, grouped by what it's for. You can carry 20. A
       port listed under "Secret item" only sells it from 2:00 to 3:00 AM. For

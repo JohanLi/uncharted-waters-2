@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import {
   characterPortraitUrl,
@@ -51,6 +52,7 @@ const reportingUrl = pageUrl("exploration/cartography", "reporting");
   description="The collectors who buy your discoveries, the cartographers who buy your charts and teach Cartography, and the teachers of Celestial Navigation and Gunnery."
 >
   <h1>Scholars and collectors</h1>
+  <SearchAliases words={["Scholars", "Collectors", "Cartographers", "Lessons", "Teachers"]} />
   <p>
     Twelve people live in the ports'{" "}
     <a href={pageUrl("buildings/residences")}>residences</a> and buy what you

@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Spoilers from "../../components/Spoilers.astro";
@@ -27,7 +28,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+// The page's other sections, the ones no command in the menu points to.
+const menuAnchors = new Set(
+  data.menu.filter((item) => !item.page).map((item) => item.anchor),
+);
+const otherSections = headings.filter(
+  (heading) => heading.depth === 2 && !menuAnchors.has(heading.slug),
+);
 const id = data.ids[0]!;
 
 // Vendor portraits by building ID; the religious building has two.
@@ -93,6 +101,7 @@ const foundIn = everyPort
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
   <h1>{data.title}</h1>
+  <SearchAliases words={data.aliases} />
 
   <div class="intro">
     <div class="vendors">
@@ -140,6 +149,20 @@ const foundIn = everyPort
                   ) : (
                     item.command
                   )}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+      {otherSections.length > 0 && (
+        <div>
+          <dt>Also on this page</dt>
+          <dd>
+            <ul class="commands">
+              {otherSections.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text.trim()}</a>
                 </li>
               ))}
             </ul>

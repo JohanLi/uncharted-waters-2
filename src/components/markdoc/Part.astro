@@ -68,10 +68,15 @@ const hrefOf = (sailor: number | undefined) => {
 <section class="part spoiler-scope" data-part={index}>
   <h3>
     <span class="number">Part {index + 1}</span>
-    <span class:list={{ spoiler }}>{part.title}</span>
+    <span class:list={{ spoiler }} data-pagefind-ignore={spoiler || undefined}>
+      {part.title}
+    </span>
     {part.gate && <span class="gate">{part.gate}</span>}
   </h3>
-  <div class:list={["body", { spoiler }]}>
+  <div
+    class:list={["body", { spoiler }]}
+    data-pagefind-ignore={spoiler || undefined}
+  >
     <div class="text">
       <slot />
     </div>

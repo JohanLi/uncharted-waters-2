@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import MainCharacterGrid from "../../components/MainCharacterGrid.astro";
 import {
@@ -139,6 +140,7 @@ const groups: {
   description="Everyone you meet in the game: the six main characters, the rulers, vagabonds to hire, scholars and collectors, fleet captains, and waitresses."
 >
   <h1>Characters</h1>
+  <SearchAliases words={["People", "NPCs", "Main characters"]} />
   <p>Everyone you meet in the game, by what they mean to you.</p>
 
   <section aria-labelledby="main-characters">

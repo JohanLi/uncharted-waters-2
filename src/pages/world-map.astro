@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../components/SearchAliases.astro";
 import Base from "../layouts/Base.astro";
 import WorldMapExplorer from "../components/WorldMapExplorer";
 import {
@@ -18,6 +19,7 @@ import { pageUrl } from "../lib/site";
   description="The game's world map, drawn from its own tiles, with every port and supply port."
 >
   <h1>World map</h1>
+  <SearchAliases words={["Map", "Atlas", "Port locations", "Coordinates"]} />
   <p class="intro">
     A new game's Chart shows only Europe and the Mediterranean, and only a few
     of its ports. As you sail, the Chart grows, and you learn of more ports,

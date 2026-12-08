@@ -1,0 +1,20 @@
+---
+// Every Markdoc table, in a wrapper that scrolls sideways when the table is
+// wider than a narrow screen, rather than widening the whole page. Where the
+// margin holds sidenotes (66rem and up) nothing is clipped, so a sidenote
+// in a cell can still float out into it.
+---
+
+<div class="table-scroll"><table><slot /></table></div>
+
+<style>
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  @media (min-width: 66rem) {
+    .table-scroll {
+      overflow-x: visible;
+    }
+  }
+</style>

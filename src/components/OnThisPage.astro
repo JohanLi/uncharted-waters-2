@@ -1,0 +1,51 @@
+---
+// A compact list of a long guide page's sections, under its title: the
+// page's H2s as links, on one or two lines.
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const sections = Astro.props.headings.filter((heading) => heading.depth === 2);
+---
+
+{
+  sections.length >= 4 && (
+    <nav class="on-this-page" aria-label="On this page" data-pagefind-ignore>
+      <span class="label">On this page</span>
+      <ul>
+        {sections.map((heading) => (
+          <li>
+            <a href={`#${heading.slug}`}>{heading.text.trim()}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .on-this-page {
+    max-width: var(--prose-width);
+    margin: -0.25rem 0 1.25rem;
+    font-size: 0.875rem;
+  }
+  .label {
+    margin-right: 0.5rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  ul {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline;
+  }
+  li + li::before {
+    content: "·";
+    margin: 0 0.45rem;
+    color: var(--muted);
+  }
+</style>

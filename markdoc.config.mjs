@@ -4,6 +4,12 @@ import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
 // Every tag declares its attributes, so an unknown tag or a bad attribute
 // fails the build.
 export default defineMarkdocConfig({
+  nodes: {
+    // Tables scroll sideways on a narrow screen (see the component).
+    table: {
+      render: component("./src/components/markdoc/Table.astro"),
+    },
+  },
   tags: {
     // One story part, the unit of spoilers: what happens, then a
     // walkthrough tag with the steps. `events` picks the story's event art

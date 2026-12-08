@@ -1,0 +1,15 @@
+---
+// Other words a player might search for a page by (its frontmatter aliases).
+// Hidden from readers and screen readers; Pagefind still indexes the text,
+// weighted like a heading so a match ranks the page near the top. A search
+// result's excerpt can show these words.
+const { words = [] } = Astro.props as { words?: string[] };
+---
+
+{
+  words.length > 0 && (
+    <p class="visually-hidden" aria-hidden="true" data-pagefind-weight="7">
+      {words.join(", ")}.
+    </p>
+  )
+}

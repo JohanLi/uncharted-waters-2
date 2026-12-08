@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { EVERY_PORT_BUILDINGS, portsWith, vendorUrl } from "../../lib/data";
@@ -42,6 +43,7 @@ const cards = entries.map((entry) => {
   description="Every building in the game's ports: what you can do there, and which ports have it."
 >
   <h1>Buildings</h1>
+  <SearchAliases words={["Town", "Shops", "Town map"]} />
   <h2 id="every-port">In every port</h2>
   <ul class="cards">
     {cards

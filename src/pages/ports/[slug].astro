@@ -113,6 +113,22 @@ const PLACES = [
   ["start", "below"],
   ["end", "below"],
 ] as const;
+// Each building's page, by the name the town map shows.
+const BUILDING_PAGE: Record<string, string> = {
+  Market: "market",
+  Pub: "pub",
+  Shipyard: "shipyard",
+  Harbor: "harbor",
+  Lodge: "lodge",
+  Palace: "palace",
+  Guild: "guild",
+  Residence: "residences",
+  Bank: "bank",
+  "Item Shop": "item-shop",
+  Church: "church-and-mosque",
+  Mosque: "church-and-mosque",
+  "House of Fortune": "house-of-fortune",
+};
 const entrances = Object.values(port.buildings ?? {}).map((at, index) => {
   const name = buildings[index]!;
   const width = labelWidth(name);
@@ -137,6 +153,7 @@ const entrances = Object.values(port.buildings ?? {}).map((at, index) => {
   const percent = (tiles: number) => `${(tiles / TOWN_TILES) * 100}%`;
   return {
     name,
+    href: pageUrl(`buildings/${BUILDING_PAGE[name]}`),
     // The label's centre and top; a numbered pin sits on the door instead.
     style: [
       `--label-x: ${percent((box.left + box.right) / 2)}`,
@@ -234,7 +251,9 @@ const gold = (n: number) => n.toLocaleString("en");
   description={`${port.name} as a new game starts: its Market, Shipyard, Item Shop, and the people you meet there.`}
 >
   <Spoilers slot="head" />
-  <span class="kicker">Port · {region}</span>
+  <span class="kicker">
+    <a href={pageUrl("ports")}>Ports</a> · {region}
+  </span>
   <h1>{port.name}</h1>
   {/* Said once for the whole page: every figure, list, and person here is as
       a new game starts. */}
@@ -304,15 +323,19 @@ const gold = (n: number) => n.toLocaleString("en");
             />
           </a>
           {entrances.map((entrance, index) => (
-            <span class="entrance" style={entrance.style} aria-hidden="true">
+            <a class="entrance" href={entrance.href} style={entrance.style}>
               <span class="label">{entrance.name}</span>
-              <span class="number">{index + 1}</span>
-            </span>
+              <span class="number" aria-label={entrance.name}>
+                {index + 1}
+              </span>
+            </a>
           ))}
         </div>
-        <ol class="key" aria-hidden="true">
+        <ol class="key">
           {entrances.map((entrance) => (
-            <li>{entrance.name}</li>
+            <li>
+              <a href={entrance.href}>{entrance.name}</a>
+            </li>
           ))}
         </ol>
         <figcaption>
@@ -495,7 +518,7 @@ const gold = (n: number) => n.toLocaleString("en");
   {storyVisits.length > 0 && (
     <section class="spoiler-scope">
       <h2 id="storylines">Storylines</h2>
-      <div class="spoiler">
+      <div class="spoiler" data-pagefind-ignore>
         <p>Storylines with story events here:</p>
         <ul>
           {storyVisits.map((visit) => (
@@ -623,7 +646,11 @@ const gold = (n: number) => n.toLocaleString("en");
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
-    pointer-events: none;
+    text-decoration: none;
+  }
+  .entrance:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
   /* Where names would overlap, numbered pins and a key below the map. */
   .number,

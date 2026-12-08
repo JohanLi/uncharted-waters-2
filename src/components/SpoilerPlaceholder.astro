@@ -3,7 +3,8 @@
 // short blurred filler text (nonsense, so it gives nothing away even
 // unblurred) or a given message, and a button that shows the spoilers of
 // the enclosing `.spoiler-scope` only. The real content stays in the HTML,
-// so search engines index it, but isn't displayed.
+// so search engines index it, but isn't displayed. The site's own search
+// (Pagefind) skips it, and the filler, so excerpts never give it away.
 interface Props {
   as?: "div" | "li";
   /** The button's label, e.g. "Show part 3". */
@@ -24,7 +25,7 @@ const filler =
       <slot />
     </span>
   ) : (
-    <p class="filler" aria-hidden="true">
+    <p class="filler" aria-hidden="true" data-pagefind-ignore>
       {filler}
     </p>
   )}

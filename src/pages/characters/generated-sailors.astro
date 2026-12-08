@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import SailorGenerator from "../../components/SailorGenerator";
 import generatedNames from "../../data/generated-names.json";
@@ -16,6 +17,7 @@ const count = (role: string) =>
   description="Sailors whose faces and names the game builds from parts: what happens to them, what new ones are like, and a generator to roll your own."
 >
   <h1>Generated sailors</h1>
+  <SearchAliases words={["Random sailors", "New sailors"]} />
   <p>
     Most sailors are drawn by hand. Generated sailors aren't: the game builds
     each one's face from parts and picks the name from a list for their nation.

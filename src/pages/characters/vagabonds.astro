@@ -1,4 +1,5 @@
 ---
+import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import SailorTable, {
   type SailorGroup,
@@ -87,6 +88,7 @@ const filters = [
 >
   <div class="intro">
     <h1>Vagabonds</h1>
+    <SearchAliases words={["Hire mates", "Mates for hire", "Recruitable sailors"]} />
     <p>
       Vagabonds are sailors without a ship. They wait in the Pub or Lodge of a
       port, and you can hire them as <a href={pageUrl("fleet/mates")}>mates</a>.

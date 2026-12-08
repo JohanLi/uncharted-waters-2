@@ -1,4 +1,6 @@
 ---
+import SearchAliases from "../components/SearchAliases.astro";
+import OnThisPage from "../components/OnThisPage.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Spoilers from "../components/Spoilers.astro";
@@ -17,7 +19,7 @@ export async function getStaticPaths() {
 
 const { entry, entries } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 
 const children = entries
   .filter(
@@ -34,6 +36,8 @@ const children = entries
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
   <h1>{data.title}</h1>
+  <SearchAliases words={data.aliases} />
+  <OnThisPage headings={headings} />
 
   <Content />
 

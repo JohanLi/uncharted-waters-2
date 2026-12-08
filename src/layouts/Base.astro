@@ -71,6 +71,13 @@ const sectionPages = section
           {SITE_NAME}
         </a>
         <nav class="groups" aria-label="Main">
+          <a
+            class:list={["start", { active: path === "/getting-started" }]}
+            href="/getting-started"
+            aria-current={path === "/getting-started" ? "page" : undefined}
+          >
+            Getting started
+          </a>
           {groups.map((group) => (
             <details class="group">
               <summary
@@ -269,6 +276,26 @@ const sectionPages = section
   .group summary:hover {
     color: var(--accent);
   }
+  /* The one plain link among the menus: where a new player begins. */
+  .start {
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .start:hover,
+  .start.active {
+    color: var(--accent);
+  }
+  /* On a phone the four menus fill the line; the home page's Getting
+     started button stands in for the link. */
+  @media (max-width: 499px) {
+    .start {
+      display: none;
+    }
+  }
   /* The current group is marked by colour alone, so the section bar's
      underline is the one strong mark of where you are; an open menu gets a
      background. */
@@ -446,7 +473,8 @@ const sectionPages = section
       margin-left: -7px;
       font-size: 0.875rem;
     }
-    .group summary {
+    .group summary,
+    .start {
       padding: 5px 7px;
     }
     .bar {

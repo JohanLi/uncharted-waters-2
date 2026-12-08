@@ -102,10 +102,14 @@ export async function navigation(): Promise<NavGroup[]> {
       ],
     },
     {
-      title: "World",
+      // The pages to look things up in, as on the home page.
+      title: "Reference",
       sections: [
         page("World map", "/world-map"),
         page("Ports", "/ports"),
+        page("Ships", "/ships"),
+        page("Items", "/items"),
+        page("Discoveries", "/exploration/discoveries"),
         {
           title: "Buildings",
           href: "/buildings",
@@ -125,26 +129,20 @@ export async function navigation(): Promise<NavGroup[]> {
             },
           ],
         },
-        guide("nations"),
-        guide("exploration"),
       ],
     },
     {
+      // The guides, grouped as in the home page's Learn section.
       title: "Sailing",
-      sections: [
-        guide("at-sea"),
-        guide("battle"),
-        guide("fleet"),
-        page("Ships", "/ships"),
-      ],
+      sections: [guide("at-sea"), guide("battle"), guide("fleet")],
     },
     {
       title: "Getting ahead",
       sections: [
-        guide("getting-started"),
         guide("trade"),
+        guide("nations"),
         guide("progression"),
-        page("Items", "/items"),
+        guide("exploration"),
       ],
     },
   ];
