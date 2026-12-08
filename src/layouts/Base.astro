@@ -419,6 +419,8 @@ const sectionPages = section
     max-width: var(--page-width);
     margin: 0 auto;
     padding: 24px 16px 48px;
+    /* Keeps a margin sidenote at the end of a page above the footer. */
+    display: flow-root;
   }
   main
     :global(:where(p, h1, h2, h3, h4, li, dt, dd, blockquote, details, aside)) {

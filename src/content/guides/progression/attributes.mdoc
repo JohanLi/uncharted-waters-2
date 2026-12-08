@@ -21,70 +21,80 @@ otherwise, the game reads your own.
 | Courage    | Battle level-ups (0–2 for each level); a duel during a naval battle (0–2)           |
 | Swordplay  | Battle level-ups (0–1 for each level); a duel during a naval battle (0–2)           |
 | Charm      | Nothing                                                                             |
-| Luck       | Praying (0–1, once a visit) or a large donation at a Church or Mosque (1–10) |
+| Luck       | {% link page="buildings/church-and-mosque" anchor="pray" %}Praying{% /link %} (0–1, once a visit) or a {% link page="buildings/church-and-mosque" anchor="donate" %}large donation{% /link %} at a Church or Mosque (1–10) |
 
-A gain comes once per award, however many levels it brings, except where it says "for each level". A duel during a battle raises Courage and Swordplay only if it brings you a
+A gain comes once per award, however many levels it brings, except where it
+says "for each level".
+
+A duel during a battle raises Courage and Swordplay only if it brings you a
 Battle Level or your opponent's Swordplay is at least yours
-({% link page="progression/levels" anchor="battle-experience" %}Levels{% /link %}, {% link page="buildings/church-and-mosque" %}Church and Mosque{% /link %}).
+({% link page="progression/levels" anchor="battle-experience" %}Levels{% /link %}).
 
 **Charm never rises**, so the Charm you start with is the Charm you keep.
-**Luck** starts at random, anywhere from 0 to 100, in every new game. At the
-start of João's storyline, choosing Donate when the Lisbon Church offers him
-1,000 gold sets his Luck to 100.
+**Your Luck** starts at random, anywhere from 0 to 100, in every new game.{% sidenote %}At the start of João's storyline, choosing Donate when the Lisbon Church offers him 1,000 gold sets his Luck to 100.{% /sidenote %}
 
 ## How they fall {% #how-they-fall %}
 
-- **Plundering a village** costs 2 Charm and up to 2 Luck.
-- **The Ghost Ship** at sea costs up to 30 Luck.
-- **The Kraken** at sea costs you and every mate up to 10 Courage.
-
-See {% link page="at-sea" %}At sea{% /link %}.
+- **{% link page="exploration/discoveries" anchor="searching" %}Plundering a village{% /link %}** costs 2 Charm and up to 2 Luck.
+- **{% link page="at-sea" anchor="sea-events" %}The Ghost Ship{% /link %}** at sea costs up to 30 Luck.
+- **{% link page="at-sea" anchor="sea-events" %}The Kraken{% /link %}** at sea costs you and every mate up to 10 Courage.
 
 ## What each one does {% #what-each-does %}
 
 ### Leadership
 
-- With Battle Level, sets the damage of the ship's cannon.
+- Raises a ship's
+  {% link page="battle" anchor="cannon-fire" %}cannon damage{% /link %}.
 - The Commodore's Leadership raises every mate's Loyalty each month
-  ({% link page="fleet/mates" %}Mates{% /link %}).
-- Slows the crew's loss of health on short rations.
-- Needed for the Gunnery lesson (75).
+  ({% link page="fleet/mates" anchor="loyalty" %}Mates{% /link %}).
+- Slows the crew's loss of health on
+  {% link page="at-sea" anchor="food-and-water" %}short rations{% /link %}.
+- Needed for the Gunnery lesson (75)
+  ({% link page="progression/skills" anchor="learning" %}Skills{% /link %}).
 
 ### Seamanship
 
-- Each ship's speed at sea, and its movement and turning in battle, use its
-  captain's Seamanship.
-- Reduces storm damage to the captain's ship.
+- Each ship's {% link page="at-sea" anchor="speed" %}speed at sea{% /link %},
+  and its {% link page="battle" anchor="battlefield" %}movement and turning in battle{% /link %},
+  use its captain's Seamanship.
+- Reduces {% link page="at-sea" anchor="weather" %}storm damage{% /link %} to
+  the captain's ship.
 - Needed for the Cartography (75) and Celestial Navigation (80) lessons.
 
 ### Knowledge
 
-- Reduces crew lost to scurvy on the captain's ship.
+- Reduces crew lost to
+  {% link page="at-sea" anchor="rats-and-scurvy" %}scurvy{% /link %} on the
+  captain's ship.
 - Needed for the Cartography (75), Celestial Navigation (70), and Gunnery
   (65) lessons.
 
 ### Intuition
 
-- The best Intuition among you and your mates sets the lookout's chance of
+- The best Intuition among you and your mates sets the
+  {% link page="at-sea" anchor="lookout" %}lookout's{% /link %} chance of
   sighting things.
 - The better of the First Mate's and Chief Navigator's Intuition decides
-  whether a storm or other anomaly is seen coming.
-- Helps a village search.
+  whether a {% link page="at-sea" anchor="weather" %}storm or other anomaly{% /link %}
+  is seen coming.
+- Helps a {% link page="exploration/discoveries" anchor="searching" %}village search{% /link %}.
 - Needed for the Cartography (75) and Celestial Navigation (70) lessons.
 
 ### Courage
 
-- In battle it makes no practical difference.
-- Needed for the Gunnery lesson (80).
+Courage does very little: it has no practical effect in battle, and only
+counts toward the Gunnery lesson (80).
 
 ### Swordplay
 
-- With Battle Level, decides duels and a ship's boarding strength
-  ({% link page="battle/duels" %}Duels{% /link %}).
-- Adds to cannon damage.
+- With Battle Level, decides duels
+  ({% link page="battle/duels" %}Duels{% /link %}) and a ship's
+  {% link page="battle" anchor="boarding" %}boarding strength{% /link %}.
+- Adds to {% link page="battle" anchor="cannon-fire" %}cannon damage{% /link %}.
 - With Battle Level, decides whether you get away when you're confronted in the
   ports of a nation that dislikes you ({% link page="nations/friendship" anchor="hostile-ports" %}Friendship{% /link %}).
-- Limits the crew lost to a village's monster or counterattack.
+- Limits the crew lost to a
+  {% link page="exploration/discoveries" anchor="searching" %}village's monster or counterattack{% /link %}.
 
 ### Charm
 
@@ -93,7 +103,7 @@ See {% link page="at-sea" %}At sea{% /link %}.
 - Lowers the price the Shipyard will accept
   ({% link page="buildings/shipyard" anchor="haggling" %}Shipyard{% /link %}).
 - Raises an Item Shop's better offer when you turn down its first
-  ({% link page="buildings/item-shop" %}Item Shop{% /link %}).
+  ({% link page="buildings/item-shop" anchor="selling" %}Item Shop{% /link %}).
 - Lowers the price of lessons
   ({% link page="progression/skills" anchor="learning" %}Skills{% /link %}).
 
@@ -102,22 +112,35 @@ See {% link page="at-sea" %}At sea{% /link %}.
 At sea:
 
 - The best Luck among you, your First Mate, and your Chief Navigator helps
-  you avoid storms and other anomalies.
-- Each captain's Luck guards their ship against the Missing Ship.
-- Guards against rats and scurvy.
-- Your Luck is your chance, in percent, of finding water ashore, and helps a
-  village search.
-- With your Navigation Level, decides whether you can flee before a battle.
-- Helps a duel challenge reach the enemy commodore, and helps an enemy
-  commodore challenge you.
+  you avoid {% link page="at-sea" anchor="weather" %}storms and other anomalies{% /link %}.
+- Each captain's Luck guards their ship against the
+  {% link page="at-sea" anchor="missing-ship" %}Missing Ship{% /link %}.
+- Your Luck guards against
+  {% link page="at-sea" anchor="rats-and-scurvy" %}rats and scurvy{% /link %}.
+- Your Luck is your chance, in percent, of
+  {% link page="at-sea" anchor="going-ashore" %}finding water ashore{% /link %},
+  and helps a
+  {% link page="exploration/discoveries" anchor="searching" %}village search{% /link %}.
+- With your Navigation Level, decides whether you can
+  {% link page="battle" anchor="starting" %}flee before a battle{% /link %}.
+- Your Luck helps your
+  {% link page="battle/duels" anchor="starting" %}duel challenge{% /link %} get
+  through to the enemy commodore, and an enemy commodore's own Luck helps them
+  challenge you.
 
 In port:
 
 - Unlocks the rare Angel and Goddess figureheads and the Carronade
   ({% link page="buildings/shipyard" anchor="remodel" %}Shipyard{% /link %}).
-- Decides whether an Item Shop raises its offer.
-- Keeps a debtor from slipping away in the Guild's Collect Debt job.
+- Decides whether an
+  {% link page="buildings/item-shop" anchor="selling" %}Item Shop{% /link %}
+  raises its offer.
+- Keeps a debtor from slipping away in the Guild's
+  {% link page="buildings/guild" anchor="job-assignment" %}Collect Debt{% /link %}
+  job.
 - Makes a collector's Rumor more likely to be true
   ({% link page="characters/scholars-and-collectors" anchor="collectors" %}Collectors{% /link %}).
-- Read by the House of Fortune's Life and Mates readings
-  ({% link page="buildings/house-of-fortune" %}House of Fortune{% /link %}).
+- Read by the House of Fortune's
+  {% link page="buildings/house-of-fortune" anchor="life" %}Life{% /link %} and
+  {% link page="buildings/house-of-fortune" anchor="mates" %}Mates{% /link %}
+  readings.
