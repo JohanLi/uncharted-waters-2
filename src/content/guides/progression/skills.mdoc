@@ -5,10 +5,10 @@ summary: The five skills, whose skill the game checks for each use, and where to
 order: 4
 ---
 
-A sailor either has a skill or doesn't; there are no degrees. There are five:
+There are five skills:
 **Negotiation**, **Accounting**, **Gunnery**, **Cartography**, and
-**Celestial Navigation**. Each main character starts with some of them, and
-so does every sailor you can hire
+**Celestial Navigation**. Each main character starts with some of them, and so do most
+sailors you can hire
 ({% link page="characters/vagabonds" %}Vagabonds{% /link %}).
 
 ## Whose skill counts {% #whose-skill-counts %}
@@ -19,19 +19,14 @@ particular duty, not you
 
 | Skill                | Use                                                    | Whose skill counts                                                                                     |
 | -------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Negotiation          | Haggling at the Market                                 | Yours; without it, your Bookkeeper's Accounting does the same                                          |
-| Accounting           | Haggling at the Market                                 | Your Bookkeeper's, if you don't have Negotiation                                                       |
-| Accounting           | The Shipyard's suggested offer                         | Your Bookkeeper's only: exact with Accounting, a guess without                                         |
-| Accounting           | Log of Goods (where a good you carry sells best)       | Yours; otherwise your Bookkeeper's                                                                     |
-| Gunnery              | Cannon damage in battle, roughly doubled               | Each ship's captain; on your flagship, yours, your First Mate's, or your Chief Navigator's             |
-| Cartography          | A contract with a cartographer                         | Yours                                                                                                  |
-| Celestial Navigation | Auto Sail                                              | Your First Mate's only                                                                                 |
-| Celestial Navigation | Measuring latitude and longitude with an instrument    | Yours, or a mate's you choose; without it the reading can be far off                                   |
-
-How each use works is on its own page: haggling on the {% link page="buildings/market" anchor="haggling" %}Market{% /link %},
-the suggested offer on the {% link page="buildings/shipyard" anchor="haggling" %}Shipyard{% /link %},
-Gunnery in {% link page="battle" %}Battle{% /link %}, and Auto Sail and
-instruments {% link page="at-sea" %}At sea{% /link %}.
+| Negotiation          | {% link page="buildings/market" anchor="haggling" %}Haggling at the Market{% /link %}                                 | Yours; without it, your Bookkeeper's Accounting does the same                                          |
+| Accounting           | {% link page="buildings/market" anchor="haggling" %}Haggling at the Market{% /link %}                                 | Your Bookkeeper's, if you don't have Negotiation                                                       |
+| Accounting           | {% link page="buildings/shipyard" anchor="haggling" %}The Shipyard's suggested offer{% /link %}                         | Your Bookkeeper's only: exact with Accounting, a guess without                                         |
+| Accounting           | {% link page="fleet/duties" anchor="bookkeeper" %}Log of Goods{% /link %} (where a good you carry sells best)       | Yours; otherwise your Bookkeeper's                                                                     |
+| Gunnery              | {% link page="battle" anchor="cannon-fire" %}Cannon damage{% /link %} in battle, roughly doubled               | Each ship's captain; on your flagship, yours, your First Mate's, or your Chief Navigator's             |
+| Cartography          | {% link page="exploration/cartography" %}A contract with a cartographer{% /link %}                         | Yours                                                                                                  |
+| Celestial Navigation | {% link page="at-sea" anchor="sea-menu" %}Auto Sail{% /link %}                                              | Your First Mate's only                                                                                 |
+| Celestial Navigation | {% link page="at-sea" anchor="latitude-and-longitude" %}Measuring latitude and longitude{% /link %} with an instrument    | Yours, or a mate's you choose; without it the reading can be far off                                   |
 
 ## Learning skills {% #learning %}
 
@@ -40,9 +35,9 @@ attributes are high enough:
 
 | Skill                | Taught by                                | You need                                  |
 | -------------------- | ---------------------------------------- | ----------------------------------------- |
-| Cartography          | Any of the five cartographers            | Seamanship 75, Knowledge 75, Intuition 75 |
-| Celestial Navigation | Professor Juliano, in Naples             | Seamanship 80, Knowledge 70, Intuition 70 |
-| Gunnery              | Dr. Wolf, in Hamburg                     | Leadership 75, Knowledge 65, Courage 80   |
+| Cartography          | {% link page="characters/scholars-and-collectors" anchor="cartographers" %}Any of the five cartographers{% /link %}            | Seamanship 75, Knowledge 75, Intuition 75 |
+| Celestial Navigation | {% link page="characters/scholars-and-collectors" anchor="skill-teachers" %}Professor Juliano{% /link %}, in {% link page="ports/naples" %}Naples{% /link %}             | Seamanship 80, Knowledge 70, Intuition 70 |
+| Gunnery              | {% link page="characters/scholars-and-collectors" anchor="skill-teachers" %}Dr. Wolf{% /link %}, in {% link page="ports/hamburg" %}Hamburg{% /link %}                     | Leadership 75, Knowledge 65, Courage 80   |
 
 Every lesson costs the same, and less the higher your Charm: 60,000 gold
 below Charm 60, down to 43,800 at Charm 100

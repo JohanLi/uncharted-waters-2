@@ -3,9 +3,12 @@ import Base from "../../layouts/Base.astro";
 import {
   characterPortraitUrl,
   namedCharacters,
+  slug,
   type NamedCharacter,
 } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
+
+const portUrl = (name: string) => pageUrl(`ports/${slug(name)}`);
 
 // The people in each port's residence who buy discoveries and charts,
 // teach skills, and read treasure maps, as they are when a game starts.
@@ -24,13 +27,6 @@ const cartographers = byRole("cartographer").sort((a, b) =>
 const teachers = byRole("skill teacher").sort((a, b) =>
   a.portName!.localeCompare(b.portName!),
 );
-
-// Ability requirements for each lesson.
-const REQUIREMENTS: Record<string, string> = {
-  Cartography: "Seamanship 75, Knowledge 75, Intuition 75",
-  "Celestial Navigation": "Seamanship 80, Knowledge 70, Intuition 70",
-  Gunnery: "Leadership 75, Knowledge 65, Courage 80",
-};
 
 // Every lesson costs the same, by Charm:
 // min(60,000, 100 × (floor(5,000 / (floor(Charm / 5) + 1)) + 200)).
@@ -98,7 +94,9 @@ const reportingUrl = pageUrl("exploration/cartography", "reporting");
         />
         <span>
           <b>{character.name}</b>
-          <span class="where">{character.portName}</span>
+          <a class="where" href={portUrl(character.portName!)}>
+            {character.portName}
+          </a>
           <span class="detail">
             {character.goldPercent === 100
               ? "Pays full price"
@@ -153,7 +151,9 @@ const reportingUrl = pageUrl("exploration/cartography", "reporting");
         />
         <span>
           <b>{character.name}</b>
-          <span class="where">{character.portName}</span>
+          <a class="where" href={portUrl(character.portName!)}>
+            {character.portName}
+          </a>
         </span>
       </li>
     ))}
@@ -180,7 +180,9 @@ const reportingUrl = pageUrl("exploration/cartography", "reporting");
         />
         <span>
           <b>{character.name}</b>
-          <span class="where">{character.portName}</span>
+          <a class="where" href={portUrl(character.portName!)}>
+            {character.portName}
+          </a>
           <span class="detail">Teaches {character.skill}</span>
         </span>
       </li>
@@ -188,32 +190,10 @@ const reportingUrl = pageUrl("exploration/cartography", "reporting");
   </ul>
 
   <h3 id="lessons">Lessons</h3>
-  <p>You need three abilities at or above the skill's requirements:</p>
-  <table class="requirements">
-    <thead>
-      <tr>
-        <th scope="col">Skill</th>
-        <th scope="col">Taught by</th>
-        <th scope="col">Needs</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Cartography</th>
-        <td>Any cartographer</td>
-        <td>{REQUIREMENTS.Cartography}</td>
-      </tr>
-      {teachers.map((character) => (
-        <tr>
-          <th scope="row">{character.skill}</th>
-          <td>
-            {character.name}, {character.portName}
-          </td>
-          <td>{REQUIREMENTS[character.skill!]}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <p>
+    Each skill needs three attributes at a certain level; see{" "}
+    <a href={pageUrl("progression/skills", "learning")}>Skills</a>.
+  </p>
   <p>Every lesson costs the same, and less the higher your Charm:</p>
   <table class="prices">
     <thead>
