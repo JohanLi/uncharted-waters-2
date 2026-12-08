@@ -21,6 +21,37 @@ const { entry, entries } = Astro.props;
 const { data } = entry;
 const { Content, headings } = await render(entry);
 
+// See also: each related page's title, from its collection or, for a
+// generated page, from this list.
+const buildingEntries = await getCollection("buildings");
+const GENERATED: Record<string, string> = {
+  ships: "Ships",
+  items: "Items",
+  ports: "Ports",
+  "world-map": "World map",
+  characters: "Characters",
+  "characters/fleet-captains": "Fleet captains",
+  "characters/generated-sailors": "Generated sailors",
+  "characters/scholars-and-collectors": "Scholars and collectors",
+  "characters/vagabonds": "Vagabonds",
+  "characters/waitresses": "Waitresses",
+};
+const titleOf = (path: string) => {
+  const guide = entries.find((other) => other.id === path);
+  if (guide) return guide.data.title;
+  const building = buildingEntries.find(
+    (other) => `buildings/${other.id}` === path,
+  );
+  if (building) return building.data.title;
+  const title = GENERATED[path];
+  if (!title) throw new Error(`${entry.id}: no related page ${path}`);
+  return title;
+};
+const related = data.related.map((path) => ({
+  title: titleOf(path),
+  href: pageUrl(path),
+}));
+
 const children = entries
   .filter(
     (other) =>
@@ -41,6 +72,19 @@ const children = entries
 
   <Content />
 
+  {related.length > 0 && (
+    <section class="see-also" aria-labelledby="see-also">
+      <h2 id="see-also">See also</h2>
+      <ul>
+        {related.map((page) => (
+          <li>
+            <a href={page.href}>{page.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {children.length > 0 && (
     <section aria-labelledby="in-this-section">
       <h2 id="in-this-section">In this section</h2>
@@ -57,6 +101,13 @@ const children = entries
 </Base>
 
 <style>
+  .see-also ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 0;
+    list-style: none;
+  }
   .children {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

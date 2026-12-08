@@ -89,6 +89,9 @@ const guides = defineCollection({
     summary: z.string(),
     /** Position among the section's pages. */
     order: z.number().int().default(0),
+    /** Pages in other sections that cover the same ground, by path
+     * ("nations/royal-missions", "ships"), listed under See also. */
+    related: z.array(z.string()).default([]),
   }),
 });
 

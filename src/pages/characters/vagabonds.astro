@@ -16,6 +16,7 @@ import {
   sailorSkills,
   sailorStats,
   sailors,
+  slug,
   type Sailor,
 } from "../../lib/data";
 import { pageUrl } from "../../lib/site";
@@ -43,6 +44,9 @@ const row = (sailor: Sailor): SailorRow => {
       // The port, with the building and any wandering under it.
       found: {
         text: sailor.portName ?? "",
+        ...(sailor.portName
+          ? { href: pageUrl(`ports/${slug(sailor.portName)}`) }
+          : {}),
         sub: sailor.foundIn ?? "",
         ...(sailor.staysInPort ? {} : { tag: "wanders" }),
       },

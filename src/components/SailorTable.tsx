@@ -35,6 +35,8 @@ export interface TextColumn {
 /** A text cell: a main line, and an optional smaller line and tag under it. */
 export interface Cell {
   text: string;
+  /** Where the main line links to, e.g. a port's page. */
+  href?: string;
   sub?: string;
   tag?: string;
 }
@@ -163,7 +165,9 @@ export default function SailorTable({
       >
         {cell && (
           <>
-            <span class="main">{cell.text}</span>
+            <span class="main">
+              {cell.href ? <a href={cell.href}>{cell.text}</a> : cell.text}
+            </span>
             {(cell.sub || cell.tag) && (
               <span class="sub">
                 {cell.sub}

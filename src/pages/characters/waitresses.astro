@@ -6,6 +6,7 @@ import {
   REGIONS,
   items,
   ports,
+  slug,
   waitressPortraitUrl,
   waitresses,
 } from "../../lib/data";
@@ -100,7 +101,11 @@ const gold = (n: number) => n.toLocaleString("en");
               <span>{waitress.name}</span>
               {!waitress.waitress && <span class="tag">unavailable</span>}
             </th>
-            <td>{waitress.portName}</td>
+            <td>
+              <a href={pageUrl(`ports/${slug(waitress.portName)}`)}>
+                {waitress.portName}
+              </a>
+            </td>
             <td>{waitress.preference}</td>
             <td class="num">{waitress.investigationFavor} favor</td>
             <td>{hasHouse(waitress.port) ? "Yes" : "No"}</td>

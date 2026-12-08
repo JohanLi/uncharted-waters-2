@@ -1,11 +1,72 @@
 ---
 import Base from "../layouts/Base.astro";
+import { pageUrl } from "../lib/site";
+
+// A page that doesn't exist: search for it, or start from one of the pages
+// most people come for.
+const popular = [
+  { title: "Getting started", href: pageUrl("getting-started") },
+  { title: "Ports", href: pageUrl("ports") },
+  { title: "Ships", href: pageUrl("ships") },
+  { title: "Items", href: pageUrl("items") },
+  { title: "World map", href: pageUrl("world-map") },
+  { title: "Characters", href: pageUrl("characters") },
+];
 ---
 
 <Base title="Page not found">
   <h1>Page not found</h1>
-  <p>
-    This page doesn't exist, or hasn't been written yet.{" "}
-    <a href="/">Back to the start</a>.
-  </p>
+  <p>This page doesn't exist, or hasn't been written yet.</p>
+  <form class="find" action="/search" role="search">
+    <input
+      type="search"
+      name="q"
+      placeholder="Search the guide…"
+      aria-label="Search the guide"
+    />
+    <button type="submit">Search</button>
+  </form>
+  <p>Or try one of these:</p>
+  <ul class="popular">
+    {popular.map((page) => (
+      <li>
+        <a href={page.href}>{page.title}</a>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/">Back to the start</a></p>
 </Base>
+
+<style>
+  .find {
+    display: flex;
+    gap: 8px;
+    max-width: 28rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .find input {
+    flex: 1;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font: inherit;
+  }
+  .find button {
+    padding: 7px 14px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .popular {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 0;
+    list-style: none;
+  }
+</style>

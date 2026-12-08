@@ -41,6 +41,19 @@ const columns = (group: (typeof groups)[number]) => {
   return [...(single.length ? [single] : []), ...listed];
 };
 const isSearch = path === "/search";
+// The footer's site map: each group's sections as plain links; a section
+// that shares its group's overview page (Characters) lists its pages.
+const siteMap = groups.map((group) => ({
+  title: group.title,
+  links: [
+    ...(group.overview ? [group.overview] : []),
+    ...group.sections.flatMap((section) =>
+      section.href === group.overview?.href
+        ? section.pages
+        : [{ title: section.title, href: section.href }],
+    ),
+  ],
+}));
 // The section bar: the current section's own page, then its pages, the
 // current one marked. None outside a section with pages to list.
 const section = sectionOf(groups, path || "/");
@@ -170,7 +183,28 @@ const sectionPages = section
       <slot />
     </main>
     <footer class="site-footer">
-      A guide to how {SITE_SUBTITLE} really works.
+      <nav class="site-map" aria-label="Site map">
+        <div>
+          <span class="site-map-title">Start</span>
+          <ul>
+            <li><a href="/getting-started">Getting started</a></li>
+            <li><a href="/search">Search</a></li>
+          </ul>
+        </div>
+        {siteMap.map((group) => (
+          <div>
+            <span class="site-map-title">{group.title}</span>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <p class="tagline">A guide to how {SITE_SUBTITLE} really works.</p>
     </footer>
     <script>
       // The group menus: opening one closes the others, and a click outside
@@ -455,9 +489,41 @@ const sectionPages = section
   }
   .site-footer {
     border-top: 1px solid var(--line);
-    padding: 16px;
+    padding: 24px 16px 16px;
     color: var(--muted);
     font-size: 0.85rem;
+  }
+  .site-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 16px 24px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+  .site-map-title {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .site-map ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-map li {
+    margin: 2px 0;
+  }
+  .site-map a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-map a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .tagline {
+    margin: 20px 0 0;
     text-align: center;
   }
   @media (max-width: 820px) {
