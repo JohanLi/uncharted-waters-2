@@ -1,11 +1,12 @@
 ---
 // A duel in each of its two settings, at its start and mid-attack (scripts/duel-screen),
-// side by side, or one above the other on a narrow screen.
+// one above the other at the game's own 640 × 400, shrinking only on a narrow screen.
 ---
 
 <figure class="duel-screens">
   <div class="pictures">
     <img
+      class="pixel"
       src="/images/duels/duel-at-sea.png"
       alt="Two fencers on a plank between ships, with crews looking on from both sides."
       width="640"
@@ -13,6 +14,7 @@
       loading="lazy"
     />
     <img
+      class="pixel"
       src="/images/duels/duel-in-port.png"
       alt="Two fencers exchanging blows in a torchlit stone room."
       width="640"
@@ -29,11 +31,10 @@
   }
   .pictures {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   img {
-    width: 100%;
+    max-width: 100%;
     height: auto;
     border-radius: 4px;
   }
@@ -41,10 +42,5 @@
     margin-top: 0.4rem;
     color: var(--muted);
     font-size: 0.9rem;
-  }
-  @media (max-width: 40rem) {
-    .pictures {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

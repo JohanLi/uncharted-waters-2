@@ -48,7 +48,7 @@ const cards = entries.map((entry) => {
       .filter((card) => card.everyPort)
       .map((card) => (
         <li>
-          <img src={vendorUrl(card.image)} alt="" width="68" height="56" />
+          <img class="pixel" src={vendorUrl(card.image)} alt="" width="136" height="112" />
           <span>
             <a href={card.href}>{card.title}</a>
             <span class="summary">{card.summary}</span>
@@ -63,7 +63,7 @@ const cards = entries.map((entry) => {
       .filter((card) => !card.everyPort)
       .map((card) => (
         <li>
-          <img src={vendorUrl(card.image)} alt="" width="68" height="56" />
+          <img class="pixel" src={vendorUrl(card.image)} alt="" width="136" height="112" />
           <span>
             <a href={card.href}>{card.title}</a>
             <span class="summary">{card.summary}</span>
@@ -104,7 +104,6 @@ const cards = entries.map((entry) => {
     border-radius: var(--radius);
     background: var(--surface);
   }
-  /* Half size, smoothed: hard pixels would break up at this scale. */
   .cards img {
     flex: none;
     max-width: none;
