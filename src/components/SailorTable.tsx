@@ -32,6 +32,16 @@ export interface TextColumn {
   muted?: boolean;
 }
 
+/** A row's anchor, as the site slugs names: "Luka Ullman" → "luka-ullman"
+ * (lib/data's slug, kept here so the client bundle doesn't import the data). */
+const anchorOf = (name: string): string =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 /** A text cell: a main line, and an optional smaller line and tag under it. */
 export interface Cell {
   text: string;
@@ -265,7 +275,7 @@ export default function SailorTable({
                       </tr>
                     )}
                     {section.rows.map((row) => (
-                      <tr>
+                      <tr id={anchorOf(row.name)}>
                         <td class="portrait-col">
                           <img
                             class="pixel"
