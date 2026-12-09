@@ -15,7 +15,18 @@ import { url } from "../lib/site";
   <script is:inline src={url("/pagefind/pagefind-ui.js")}></script>
   <script is:inline>
     if (window.PagefindUI) {
-      const ui = new PagefindUI({ element: "#search", showSubResults: true });
+      // Pages are built as .html files, but the site's links leave the
+      // extension off, so results do too.
+      const clean = (url) => url.replace(/\.html(?=$|[#?])/, "");
+      const ui = new PagefindUI({
+        element: "#search",
+        showSubResults: true,
+        processResult: (result) => {
+          result.url = clean(result.url);
+          for (const sub of result.sub_results ?? []) sub.url = clean(sub.url);
+          return result;
+        },
+      });
       // The search field in the navigation bar submits ?q=…
       const query = new URLSearchParams(location.search).get("q");
       if (query) ui.triggerSearch(query);
