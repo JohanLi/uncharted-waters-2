@@ -139,6 +139,7 @@ export async function navigation(): Promise<NavGroup[]> {
     {
       title: "Getting ahead",
       sections: [
+        guide("strategy"),
         guide("trade"),
         guide("nations"),
         guide("progression"),
