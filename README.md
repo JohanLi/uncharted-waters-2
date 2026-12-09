@@ -1,8 +1,25 @@
-# Uncharted Waters 2 wiki
+# Uncharted Waters 2
 
-A player-facing guide to Uncharted Waters 2 (Uncharted Waters: New Horizons,
-DOS). Built with [Astro](https://astro.build) as a fully static site and
-served by Cloudflare Workers as static assets.
+A player-facing guide to the PC version of
+[Uncharted Waters: New Horizons](https://en.wikipedia.org/wiki/Uncharted_Waters#Uncharted_Waters:_New_Horizons)
+(大航海時代II). It's an open-world RPG and simulation game from 1994, set
+during the Age of Exploration.
+
+Built with [Astro](https://astro.build) and served by Cloudflare Workers.
+
+<p align="center">
+  <img src=".github/readme/uncharted-waters-2.png" alt="Uncharted Waters: New Horizons">
+  Screenshots of the original game
+</p>
+
+## Where's the remake of the original game?
+
+This repo used to hold a partial remake of the game. You can still find that
+code in the many forks of this repo.
+
+Since then I've researched the game in depth with the help of frontier
+models, and built a full browser-based remake. I'm keeping that one private
+because of copyright risk.
 
 ## Commands
 
@@ -17,16 +34,15 @@ served by Cloudflare Workers as static assets.
 
 ## Layout
 
-- `src/content/main-characters/*.mdoc`: prose pages in
-  [Markdoc](https://markdoc.dev). Frontmatter is validated by
-  `src/content.config.ts`; the tags (`part`, `event`, `link`, `note`, `main`)
-  are declared in `markdoc.config.mjs`, so an unknown tag or attribute fails
-  the build.
+- `src/content/`: prose pages in [Markdoc](https://markdoc.dev), in
+  `guides/`, `buildings/`, and `main-characters/`. Frontmatter is validated
+  by `src/content.config.ts`; the tags are declared in `markdoc.config.mjs`,
+  so an unknown tag or attribute fails the build.
 - `src/pages/`: routes. Data pages are Astro templates.
 - `src/components/markdoc/`: the components behind the Markdoc tags.
 - `src/data/` and `public/images/`: **a generated snapshot** of game data and
-  art. Don't edit them by hand; they're overwritten by the research repo's
-  `pnpm sync-site` (run its exporters first with `pnpm extract-all`).
+  art, exported from a separate research repo. Don't edit them by hand;
+  they're overwritten on each export.
 - Interactive tools are [Preact](https://preactjs.com) islands.
 
 ## Conventions
