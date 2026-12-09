@@ -26,6 +26,13 @@
   max-width: none;
   border-radius: 4px;
 }
+/* On a phone, half size, so the stats beside it stay in view. */
+@media (max-width: 600px) {
+  .ship-table .thumb {
+    width: 64px;
+    height: 48px;
+  }
+}
 .ship-table .caret {
   color: var(--muted);
   font-size: 0.8em;
