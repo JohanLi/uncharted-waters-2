@@ -7,13 +7,16 @@ import { pageUrl } from "./site";
 
 const known = new Set(newGameMap.knownPorts);
 
-/** Every port for the world map; regular ports link to their pages. */
+/** Every port for the world map; regular ports link to their pages, supply
+ * ports to the Ports page's section on them. */
 export const mapPorts: MapPort[] = ports.map((port, id) => ({
   name: port.name,
   x: port.position.x,
   y: port.position.y,
   knownAtStart: known.has(id),
-  ...(id < REGULAR_PORTS ? { href: pageUrl(`ports/${slug(port.name)}`) } : {}),
+  ...(id < REGULAR_PORTS
+    ? { href: pageUrl(`ports/${slug(port.name)}`) }
+    : { link: pageUrl("ports", "supply-ports") }),
 }));
 
 /** The 98 villages, each named for the discovery it holds. A discovery's

@@ -17,6 +17,8 @@ export interface MapPort {
   y: number;
   /** A regular port's page; supply ports have none. */
   href?: string;
+  /** Where a click goes for a port without a page of its own. */
+  link?: string;
   /** Whether a new game's Chart shows the port. */
   knownAtStart?: boolean;
   /** A village rather than a port, named for its discovery. */
@@ -739,7 +741,8 @@ export default function WorldMap({
       if (!previous) {
         const spot =
           event.pointerType === "mouse" ? portAt(point.x, point.y) : null;
-        canvas.style.cursor = spot?.port.href ? "pointer" : "";
+        canvas.style.cursor =
+          spot?.port.href || spot?.port.link ? "pointer" : "";
         setHover(spot);
         return;
       }
@@ -783,7 +786,8 @@ export default function WorldMap({
       const spot = portAt(point.x, point.y);
       if (event.pointerType !== "mouse")
         setPosition(positionAt(point.x, point.y));
-      if (spot?.port.href) window.location.href = spot.port.href;
+      const target = spot?.port.href ?? spot?.port.link;
+      if (target) window.location.href = target;
       else if (spot) setHover(spot);
     };
     const onPointerLeave = (event: PointerEvent) => {
