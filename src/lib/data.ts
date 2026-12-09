@@ -1,5 +1,5 @@
-// Typed access to the data snapshot in src/data, which the research repo's
-// `pnpm sync-site` writes. Never edit those files by hand.
+// Typed access to the data snapshot in src/data, exported from a separate
+// research repo. Never edit those files by hand.
 import sailorsJson from "../data/sailors.json";
 import storiesJson from "../data/stories.json";
 import portsJson from "../data/ports.json";

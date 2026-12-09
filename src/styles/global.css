@@ -1,4 +1,4 @@
-/* Clean Wiki style (see the research repo's wiki-structure/clean-wiki-style.md).
+/* The site's look: light, plain, and readable, like a clean wiki.
    Dark mode follows the system unless a page sets data-theme on <html>. */
 :root {
   --bg: #f7f8fa;

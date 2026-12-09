@@ -1,8 +1,8 @@
 import sailWind from "../data/sail-wind.json";
 
-// A ship's speed at sea, as MAIN.EXE 0x36FFB works it out
-// (game-details/at-sea.md#fleet-speed). The speed is in half-knots: the game
-// shows (speed + 1) / 2 knots, and a fleet covers 1.2 tiles a day per point.
+// A ship's speed at sea, as MAIN.EXE 0x36FFB works it out. The speed is in
+// half-knots: the game shows (speed + 1) / 2 knots, and a fleet covers 1.2
+// tiles a day per point.
 
 /** The sailing table from MAIN.EXE (DS:0x08DA), by wind angle, then sail type. */
 const SAIL_WIND = sailWind as number[][];
@@ -81,10 +81,10 @@ export function shipSpeed(input: SpeedInputs): number {
 }
 
 /**
- * The Spd figure on Crew > Assign Crew (MAIN.EXE FC4:0xC0DC,
- * game-details/fleet-info.md#assign-crew): wind strength 4, the sailing
- * table read at entry number `shipType` instead of by angle and sail type,
- * and no Tacking or oared minimum. Returned in half-knots like shipSpeed.
+ * The Spd figure on Crew > Assign Crew (MAIN.EXE FC4:0xC0DC): wind strength
+ * 4, the sailing table read at entry number `shipType` instead of by angle
+ * and sail type, and no Tacking or oared minimum. Returned in half-knots like
+ * shipSpeed.
  */
 export function assignCrewSpeed(
   input: Omit<
