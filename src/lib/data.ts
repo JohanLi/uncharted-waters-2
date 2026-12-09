@@ -1,5 +1,7 @@
 // Typed access to the data snapshot in src/data, exported from a separate
 // research repo. Never edit those files by hand.
+
+import { url } from "./site";
 import sailorsJson from "../data/sailors.json";
 import storiesJson from "../data/stories.json";
 import portsJson from "../data/ports.json";
@@ -213,7 +215,7 @@ export const portsWith = (building: number): number[] =>
 
 /** A building's vendor portrait, by its image name (e.g. "market"). */
 export const vendorUrl = (name: string): string =>
-  `/images/buildings/${name}.png`;
+  url(`/images/buildings/${name}.png`);
 
 /** A port's building names; a Middle Eastern town has a Mosque. */
 export const buildingsOf = (port: Port): string[] =>
@@ -445,42 +447,46 @@ export const slug = (name: string): string =>
 
 /** Any sailor's portrait, generated faces included. */
 export const sailorPortraitUrl = (sailor: { name: string }): string =>
-  `/images/characters/${slug(sailor.name)}.png`;
+  url(`/images/characters/${slug(sailor.name)}.png`);
 
 /** A port's town map; the supply ports share one. */
 export const townMapUrl = (port: { name: string }, id: number): string =>
-  `/images/towns/${id >= REGULAR_PORTS ? "supply-port" : slug(port.name)}.png`;
+  url(
+    `/images/towns/${id >= REGULAR_PORTS ? "supply-port" : slug(port.name)}.png`,
+  );
 
 /** A ship model's picture, 128 × 96, by its name. */
 export const shipImageUrl = (ship: { name: string }): string =>
-  `/images/ships/${slug(ship.name)}.png`;
+  url(`/images/ships/${slug(ship.name)}.png`);
 
 /** A discovery's picture, 48 × 48, by its name. */
 export const discoveryImageUrl = (discovery: { name: string }): string =>
-  `/images/discoveries/${slug(discovery.name)}.png`;
+  url(`/images/discoveries/${slug(discovery.name)}.png`);
 
 /** An item's picture, by its name (the two Telescopes share one). */
 export const itemImageUrl = (item: { name: string }): string =>
-  `/images/items/${slug(item.name)}.png`;
+  url(`/images/items/${slug(item.name)}.png`);
 
 /** A waitress's portrait. */
 export const waitressPortraitUrl = (waitress: { name: string }): string =>
-  `/images/characters/${slug(waitress.name)}.png`;
+  url(`/images/characters/${slug(waitress.name)}.png`);
 
 /** A named character's portrait; a repeated name gets the nation added. */
 export const characterPortraitUrl = (character: NamedCharacter): string =>
-  `/images/characters/${
-    namedCharacters.filter((other) => other.name === character.name).length >
-      1 && character.nation
-      ? slug(`${character.name} ${character.nation}`)
-      : slug(character.name)
-  }.png`;
+  url(
+    `/images/characters/${
+      namedCharacters.filter((other) => other.name === character.name).length >
+        1 && character.nation
+        ? slug(`${character.name} ${character.nation}`)
+        : slug(character.name)
+    }.png`,
+  );
 
 /** The portrait with picture number `kao`, the number stories use. */
 export const portraitUrl = (kao: number): string => {
   const file = (portraitFilesJson as Record<string, string>)[String(kao)];
   if (!file) throw new Error(`No portrait file for picture ${kao}`);
-  return `/images/characters/${file}.png`;
+  return url(`/images/characters/${file}.png`);
 };
 
 /** The event art a story shows as image `image`, or undefined. */
@@ -489,5 +495,5 @@ export const eventArtUrl = (
   image: number,
 ): string | undefined => {
   const art = story.eventArt.find((entry) => entry.image === image);
-  return art && `/images/event-art/${art.file.split("/").pop()}`;
+  return art && url(`/images/event-art/${art.file.split("/").pop()}`);
 };

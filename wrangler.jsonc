@@ -2,10 +2,23 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "uncharted-waters-2",
   "compatibility_date": "2026-10-01",
-  // Static assets only: no Worker script runs.
+  // Static assets only: no Worker script runs. dist/ holds a single folder,
+  // uncharted-waters-2/ (see astro.config.mjs).
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash",
   },
+  /*
+    Only paths that start with /uncharted-waters-2 are served here. The rest
+    of johan.li belongs to the johan-li Worker, which has the domain as a
+    custom domain; a route takes precedence over that.
+   */
+  "routes": [
+    { "pattern": "johan.li/uncharted-waters-2*", "zone_name": "johan.li" },
+  ],
+  // Not also at uncharted-waters-2.<account>.workers.dev or on preview URLs,
+  // where the paths would be the same but the links to johan.li wrong.
+  "workers_dev": false,
+  "preview_urls": false,
 }

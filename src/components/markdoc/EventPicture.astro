@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/site";
 // A paragraph with the picture the game shows when a storm begins, at
 // midnight when rats come aboard or scurvy breaks out, when the game ends at
 // sea, or when you lose a naval battle (scripts/sea-panel) beside it, or above
@@ -37,7 +38,7 @@ const { name, stacked } = Astro.props as {
 <div class:list={["event-picture", { stacked }]}>
   <img
     class="pixel"
-    src={`/images/sea/${name}.png`}
+    src={url(`/images/sea/${name}.png`)}
     alt={PICTURES[name].alt}
     width={PICTURES[name].width}
     height={PICTURES[name].height}

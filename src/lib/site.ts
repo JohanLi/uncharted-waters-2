@@ -10,6 +10,14 @@ export const FAME_NAMES = {
   piracy: "Piracy Fame",
 } as const;
 
+// The site is served under a path of its domain (`base` in
+// astro.config.mjs), which every URL within the site starts with.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+/** The URL of a path within the site, e.g. "/images/world-map.png". */
+export const url = (path: string): string =>
+  path === "/" ? BASE || "/" : `${BASE}${path}`;
+
 /** Internal links take a page path without a leading slash. */
 export const pageUrl = (page: string, anchor?: string): string =>
-  `/${page}${anchor ? `#${anchor}` : ""}`;
+  `${url(`/${page}`)}${anchor ? `#${anchor}` : ""}`;

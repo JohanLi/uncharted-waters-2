@@ -1,17 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
+import { url } from "../lib/site";
 ---
 
 <Base title="Search">
   <Fragment slot="head">
-    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <link href={url("/pagefind/pagefind-ui.css")} rel="stylesheet" />
   </Fragment>
   <h1>Search</h1>
   <div id="search" data-pagefind-ignore></div>
   <noscript>Search needs JavaScript.</noscript>
   <!-- Pagefind builds its index into dist/pagefind after astro build, so
        search only works in a production build (pnpm build, then preview). -->
-  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline src={url("/pagefind/pagefind-ui.js")}></script>
   <script is:inline>
     if (window.PagefindUI) {
       const ui = new PagefindUI({ element: "#search", showSubResults: true });

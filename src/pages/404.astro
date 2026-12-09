@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { pageUrl } from "../lib/site";
+import { pageUrl, url } from "../lib/site";
 
 // A page that doesn't exist: search for it, or start from one of the pages
 // most people come for.
@@ -17,7 +17,7 @@ const popular = [
 <Base title="Page not found">
   <h1>Page not found</h1>
   <p>This page doesn't exist, or hasn't been written yet.</p>
-  <form class="find" action="/search" role="search">
+  <form class="find" action={url("/search")} role="search">
     <input
       type="search"
       name="q"
@@ -34,7 +34,9 @@ const popular = [
       </li>
     ))}
   </ul>
-  <p><a href="/">Back to the start</a></p>
+  <p>
+    <a href={url("/")}>Back to the start</a>
+  </p>
 </Base>
 
 <style>

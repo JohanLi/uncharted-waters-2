@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { ComponentType } from "preact";
 import type { MapPort, Target } from "./WorldMap";
 import "./MapSheet.css";
+import { pageUrl } from "../lib/site";
 
 // The world map in a sheet beside the page. A click on a link to the world
 // map page (/world-map?port=…, ?village=…, ?at=…) opens it here instead,
@@ -55,7 +56,10 @@ export default function MapSheet({
       const anchor = (event.target as Element).closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const url = new URL(anchor.href);
-      if (url.origin !== location.origin || url.pathname !== "/world-map")
+      if (
+        url.origin !== location.origin ||
+        url.pathname !== pageUrl("world-map")
+      )
         return;
       if (!url.search || anchor.closest(".map-sheet")) return;
       event.preventDefault();

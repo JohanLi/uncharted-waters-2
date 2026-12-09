@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { EVERY_PORT_BUILDINGS, byNationThenName, sailors } from "./data";
+import { pageUrl, url } from "./site";
 
 // The site's navigation: four groups of sections, each section with its
 // pages. The header's group menus list them all; a page's section pages are
@@ -41,7 +42,7 @@ export async function navigation(): Promise<NavGroup[]> {
     if (!entry) throw new Error(`No guide page ${id}`);
     return {
       title: entry.data.title,
-      href: `/${id}`,
+      href: pageUrl(id),
       tabs: true,
       pages: guides
         .filter(
@@ -50,12 +51,12 @@ export async function navigation(): Promise<NavGroup[]> {
             !other.id.slice(id.length + 1).includes("/"),
         )
         .sort((a, b) => a.data.order - b.data.order)
-        .map((page) => ({ title: page.data.title, href: `/${page.id}` })),
+        .map((page) => ({ title: page.data.title, href: pageUrl(page.id) })),
     };
   };
   const buildingPage = (entry: (typeof buildings)[number]): NavPage => ({
     title: entry.data.title,
-    href: `/buildings/${entry.id}`,
+    href: url(`/buildings/${entry.id}`),
   });
   const inEveryPort = (entry: (typeof buildings)[number]) =>
     EVERY_PORT_BUILDINGS.includes(entry.data.ids[0]!);
@@ -69,34 +70,37 @@ export async function navigation(): Promise<NavGroup[]> {
   return [
     {
       title: "Characters",
-      overview: { title: "All characters", href: "/characters" },
+      overview: { title: "All characters", href: url("/characters") },
       sections: [
         {
           title: "Main characters",
-          href: "/characters",
+          href: url("/characters"),
           tabs: true,
           pages: mains.map((entry) => ({
             title: entry.data.title,
-            href: `/characters/${entry.id}`,
+            href: url(`/characters/${entry.id}`),
           })),
         },
         {
           title: "Everyone else",
-          href: "/characters",
+          href: url("/characters"),
           tabs: true,
           // Alphabetical, as on the Characters page.
           pages: [
-            { title: "Fleet captains", href: "/characters/fleet-captains" },
+            {
+              title: "Fleet captains",
+              href: url("/characters/fleet-captains"),
+            },
             {
               title: "Generated sailors",
-              href: "/characters/generated-sailors",
+              href: url("/characters/generated-sailors"),
             },
             {
               title: "Scholars and collectors",
-              href: "/characters/scholars-and-collectors",
+              href: url("/characters/scholars-and-collectors"),
             },
-            { title: "Vagabonds", href: "/characters/vagabonds" },
-            { title: "Waitresses", href: "/characters/waitresses" },
+            { title: "Vagabonds", href: url("/characters/vagabonds") },
+            { title: "Waitresses", href: url("/characters/waitresses") },
           ],
         },
       ],
@@ -105,14 +109,14 @@ export async function navigation(): Promise<NavGroup[]> {
       // The pages to look things up in, as on the home page.
       title: "Reference",
       sections: [
-        page("World map", "/world-map"),
-        page("Ports", "/ports"),
-        page("Ships", "/ships"),
-        page("Items", "/items"),
-        page("Discoveries", "/exploration/discoveries"),
+        page("World map", url("/world-map")),
+        page("Ports", url("/ports")),
+        page("Ships", url("/ships")),
+        page("Items", url("/items")),
+        page("Discoveries", url("/exploration/discoveries")),
         {
           title: "Buildings",
-          href: "/buildings",
+          href: url("/buildings"),
           tabs: true,
           pages: buildings.map(buildingPage),
           // Split as on the Buildings page.

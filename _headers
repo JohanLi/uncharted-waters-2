@@ -1,0 +1,9 @@
+# https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Cloudflare only reads this file from the root of dist/, so the build copies
+# it there (see package.json). Everything else gets Cloudflare's default of
+# "public, max-age=0, must-revalidate" along with an ETag.
+
+# Astro's build output: JS and CSS with hashed file names
+/uncharted-waters-2/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

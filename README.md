@@ -5,7 +5,8 @@ A player-facing guide to the PC version of
 (大航海時代II). It's an open-world RPG and simulation game from 1994, set
 during the Age of Exploration.
 
-Built with [Astro](https://astro.build) and served by Cloudflare Workers.
+Built with [Astro](https://astro.build) and served by Cloudflare Workers at
+[johan.li/uncharted-waters-2](https://johan.li/uncharted-waters-2).
 
 <p align="center">
   <img src=".github/readme/uncharted-waters-2.png" alt="Uncharted Waters: New Horizons">
@@ -23,14 +24,14 @@ because of copyright risk.
 
 ## Commands
 
-| Command        | What it does                                                 |
-| -------------- | ------------------------------------------------------------ |
-| `pnpm dev`     | Local dev server (search isn't available here)               |
-| `pnpm build`   | Builds `dist/`, then indexes it for search with Pagefind     |
-| `pnpm preview` | Serves `dist/` with Wrangler, as Cloudflare would            |
-| `pnpm deploy`  | Builds and deploys to Cloudflare Workers                     |
-| `pnpm check`   | Type-checks the Astro project, including content frontmatter |
-| `pnpm format`  | Formats everything with Prettier                             |
+| Command        | What it does                                                  |
+| -------------- | ------------------------------------------------------------- |
+| `pnpm dev`     | Local dev server (search isn't available here)                |
+| `pnpm build`   | Builds into `dist/`, then indexes it for search with Pagefind |
+| `pnpm preview` | Serves `dist/` with Wrangler, as Cloudflare would             |
+| `pnpm deploy`  | Builds and deploys to Cloudflare Workers                      |
+| `pnpm check`   | Type-checks the Astro project, including content frontmatter  |
+| `pnpm format`  | Formats everything with Prettier                              |
 
 ## Layout
 
@@ -47,6 +48,10 @@ because of copyright risk.
 
 ## Conventions
 
+- The site lives under `/uncharted-waters-2` (`base` in `astro.config.mjs`).
+  URLs within the site go through `url` or `pageUrl` in `src/lib/site.ts`,
+  which add that prefix; a hard-coded `/images/...` or `/ports` would point
+  outside the site.
 - IDs are zero-based, the game's own numbering; the wiki never shows them.
 - Values are as at the start of a new game.
 - Spoilers stay in the HTML (so they're indexed) but aren't displayed: a

@@ -11,8 +11,7 @@ import {
   ports,
   ships,
 } from "../lib/data";
-import { pageUrl } from "../lib/site";
-import { SITE_SUBTITLE } from "../lib/site";
+import { SITE_SUBTITLE, pageUrl, url } from "../lib/site";
 
 // The home page, in the order a player's needs change: choose a main
 // character, look things up, then learn how the game works.
@@ -29,19 +28,19 @@ const lookups = [
     title: "World map",
     href: pageUrl("world-map"),
     text: "Every port, supply port, and village, and the map as a new game starts.",
-    cover: "/images/world-map.png",
+    cover: url("/images/world-map.png"),
   },
   {
     title: "Ports",
     href: pageUrl("ports"),
     text: `All ${REGULAR_PORTS} ports: markets, shipyards, towns, and who they're allied with.`,
-    cover: "/images/towns/lisbon.png",
+    cover: url("/images/towns/lisbon.png"),
   },
   {
     title: "Ships",
     href: pageUrl("ships"),
     text: `All ${Object.keys(ships).length} ships, their figures, and where each is built.`,
-    sprites: ["/images/ships/galleon.png"],
+    sprites: [url("/images/ships/galleon.png")],
     spriteSize: [128, 96],
   },
   {
@@ -62,7 +61,7 @@ const lookups = [
     title: "Buildings",
     href: pageUrl("buildings"),
     text: "What you can do in each building, and when it's open.",
-    sprites: ["/images/buildings/market.png"],
+    sprites: [url("/images/buildings/market.png")],
     spriteSize: [136, 112],
   },
 ];
@@ -72,7 +71,11 @@ const guides = await getCollection("guides");
 const guide = (id: string) => {
   const entry = guides.find((other) => other.id === id);
   if (!entry) throw new Error(`No guide page ${id}`);
-  return { title: entry.data.title, text: entry.data.summary, href: `/${id}` };
+  return {
+    title: entry.data.title,
+    text: entry.data.summary,
+    href: pageUrl(id),
+  };
 };
 const learn = [
   { title: "Sailing", pages: ["at-sea", "battle", "fleet"].map(guide) },
@@ -108,7 +111,7 @@ const supplyPorts = ports.length - REGULAR_PORTS;
     <div class="art">
       <img
         class="pixel"
-        src="/images/event-art/event0-00-192x144.png"
+        src={url("/images/event-art/event0-00-192x144.png")}
         alt=""
         width="384"
         height="288"

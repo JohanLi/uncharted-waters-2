@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist/uncharted-waters-2 && cp _headers dist/_headers",
     "preview": "wrangler dev",
     "deploy": "pnpm build && wrangler deploy",
     "check": "astro check",

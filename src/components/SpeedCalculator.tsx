@@ -9,6 +9,7 @@ import {
   type WindAngle,
 } from "../lib/ship-speed";
 import "./SpeedCalculator.css";
+import { url } from "../lib/site";
 
 // One ship's speed under the game's own rule (src/lib/ship-speed.ts), with
 // the ship, its crew and load, its captain, and the wind to play with. A
@@ -59,7 +60,7 @@ const poseOf = (heading: number): string =>
         ? "east"
         : "west";
 
-const image = (name: string) => `/images/sea/${name}.png`;
+const image = (name: string) => url(`/images/sea/${name}.png`);
 
 // The wind always blows toward the south: only its angle to the heading
 // matters, and the eight headings cover every angle.

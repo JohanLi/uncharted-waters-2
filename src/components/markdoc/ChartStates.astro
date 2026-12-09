@@ -1,23 +1,24 @@
 ---
+import { url } from "../../lib/site";
 // The Info menu's Chart in three states, drawn from the game's files by
 // scripts/chart: a switch picks which one shows, without any script.
 const STATES = [
   {
     id: "start",
     label: "At the start",
-    src: "/images/chart/chart-start.png",
+    src: url("/images/chart/chart-start.png"),
     alt: "The Chart with only Europe drawn and the rest of the world blank.",
   },
   {
     id: "chartable",
     label: "Every square ships can reach",
-    src: "/images/chart/chart-chartable.png",
+    src: url("/images/chart/chart-chartable.png"),
     alt: "The Chart with the seas and coasts drawn, and blank squares left deep inland in Asia, North America, Greenland, Africa, Brazil, and Australia.",
   },
   {
     id: "complete",
     label: "Filled in past 3,300",
-    src: "/images/chart/chart-complete.png",
+    src: url("/images/chart/chart-complete.png"),
     alt: "The Chart with the whole world drawn.",
   },
 ];

@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/site";
 import winds from "../../data/winds.json";
 
 // Where Storm, No Wind, and Fog can begin (WINDCUR.DAT, exported by
@@ -34,7 +35,7 @@ const regions = (winds.weather as number[])
   >
     <image
       class="backdrop"
-      href="/images/world-map.png"
+      href={url("/images/world-map.png")}
       width="2160"
       height="1080"
     />

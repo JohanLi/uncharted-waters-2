@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { SITE_NAME, SITE_SUBTITLE } from "../lib/site";
+import { SITE_NAME, SITE_SUBTITLE, url } from "../lib/site";
 import { groupOf, navigation, sectionOf } from "../lib/navigation";
 
 interface Props {
@@ -40,7 +40,7 @@ const columns = (group: (typeof groups)[number]) => {
   }
   return [...(single.length ? [single] : []), ...listed];
 };
-const isSearch = path === "/search";
+const isSearch = path === url("/search");
 // The footer's site map: each group's sections as plain links; a section
 // that shares its group's overview page (Characters) lists its pages.
 const siteMap = groups.map((group) => ({
@@ -80,14 +80,14 @@ const sectionPages = section
   <body>
     <header class="site-header">
       <div class="bar">
-        <a class="site-name" href="/">
+        <a class="site-name" href={url("/")}>
           {SITE_NAME}
         </a>
         <nav class="groups" aria-label="Main">
           <a
-            class:list={["start", { active: path === "/getting-started" }]}
-            href="/getting-started"
-            aria-current={path === "/getting-started" ? "page" : undefined}
+            class:list={["start", { active: path === url("/getting-started") }]}
+            href={url("/getting-started")}
+            aria-current={path === url("/getting-started") ? "page" : undefined}
           >
             Getting started
           </a>
@@ -153,7 +153,7 @@ const sectionPages = section
           ))}
         </nav>
         {!isSearch && (
-          <form class="search" action="/search" role="search">
+          <form class="search" action={url("/search")} role="search">
             <input
               type="search"
               name="q"
@@ -187,8 +187,12 @@ const sectionPages = section
         <div>
           <span class="site-map-title">Start</span>
           <ul>
-            <li><a href="/getting-started">Getting started</a></li>
-            <li><a href="/search">Search</a></li>
+            <li>
+              <a href={url("/getting-started")}>Getting started</a>
+            </li>
+            <li>
+              <a href={url("/search")}>Search</a>
+            </li>
           </ul>
         </div>
         {siteMap.map((group) => (
@@ -218,7 +222,8 @@ const sectionPages = section
         const panel = menu.querySelector<HTMLElement>(".menu");
         if (!panel) return;
         panel.style.translate = "";
-        const overflow = panel.getBoundingClientRect().right - (innerWidth - 16);
+        const overflow =
+          panel.getBoundingClientRect().right - (innerWidth - 16);
         if (overflow > 0) panel.style.translate = `${-overflow}px`;
       };
       for (const menu of menus)

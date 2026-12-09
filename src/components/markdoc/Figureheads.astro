@@ -1,6 +1,6 @@
 ---
 import { slug } from "../../lib/data";
-import { pageUrl } from "../../lib/site";
+import { pageUrl, url } from "../../lib/site";
 
 // The ten figureheads in the Shipyard's order, each with its picture from
 // the Ship card. The n-th costs 500 × n² gold; the first eight need 100 more
@@ -19,7 +19,7 @@ const NAMES = [
 ];
 const rows = NAMES.map((name, index) => ({
   name,
-  image: `/images/figureheads/${slug(name)}.png`,
+  image: url(`/images/figureheads/${slug(name)}.png`),
   economy: index < 8 ? (index * 100).toLocaleString("en") : null,
   price: (500 * (index + 1) ** 2).toLocaleString("en"),
 }));

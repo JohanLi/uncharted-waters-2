@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import "./SailorGenerator.css";
+import { url } from "../lib/site";
 
 // Rolls a new generated sailor for each of the seven nations, the way the
 // game builds one: a face composed from the nation's portrait parts, a name
@@ -137,7 +138,7 @@ export default function SailorGenerator({ names }: { names: Names }) {
   const [sailors, setSailors] = useState(() => roll(names));
 
   useEffect(() => {
-    fetch("/data/generated-faces.bin")
+    fetch(url("/data/generated-faces.bin"))
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.arrayBuffer();

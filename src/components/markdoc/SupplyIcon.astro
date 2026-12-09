@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/site";
 // A supply's icon from the ship card (scripts/sea-panel), shown at its own
 // size before the supply's name.
 const { name } = Astro.props as {
@@ -8,7 +9,7 @@ const { name } = Astro.props as {
 
 <img
   class="pixel supply-icon"
-  src={`/images/sea/supply-${name}.png`}
+  src={url(`/images/sea/supply-${name}.png`)}
   alt=""
   width="16"
   height="32"

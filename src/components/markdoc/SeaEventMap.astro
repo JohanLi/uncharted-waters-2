@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/site";
 import tiles from "../../data/sea-events.json";
 
 // The forty sea event tiles (scripts/sea-events), each labelled with its
@@ -38,7 +39,7 @@ const label = (tile: Tile) => {
   >
     <image
       class="backdrop"
-      href="/images/world-map.png"
+      href={url("/images/world-map.png")}
       width="2160"
       height="1080"
     />

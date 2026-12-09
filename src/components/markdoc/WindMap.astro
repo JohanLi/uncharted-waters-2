@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/site";
 import winds from "../../data/winds.json";
 
 // The game's winds and currents over the world map (WINDCUR.DAT, exported by
@@ -75,7 +76,7 @@ function arrow(index: number, [direction, strength]: Region) {
   >
     <image
       class="backdrop"
-      href="/images/world-map.png"
+      href={url("/images/world-map.png")}
       width="2160"
       height="1080"
     />
@@ -95,7 +96,9 @@ function arrow(index: number, [direction, strength]: Region) {
       </g>
     ))}
   </svg>
-  <figcaption>Darker arrows are stronger; a region without one has none.</figcaption>
+  <figcaption>
+    Darker arrows are stronger; a region without one has none.
+  </figcaption>
 </figure>
 
 <style>

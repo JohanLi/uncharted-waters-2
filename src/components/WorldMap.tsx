@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import "./WorldMap.css";
+import { url as siteUrl } from "../lib/site";
 
 // The game's world map, drawn in the browser from its tiles: 2160 × 1080
 // tiles of 16 × 16 pixels, wrapping east to west. The tile map comes from
@@ -831,8 +832,8 @@ export default function WorldMap({
     canvas.addEventListener("keydown", onKeyDown);
 
     Promise.all([
-      fetchBytes("/data/world-map.bin.gz"),
-      fetchBytes("/data/world-tiles.bin"),
+      fetchBytes(siteUrl("/data/world-map.bin.gz")),
+      fetchBytes(siteUrl("/data/world-tiles.bin")),
     ])
       .then(([map, pixels]) => {
         if (disposed) return;
