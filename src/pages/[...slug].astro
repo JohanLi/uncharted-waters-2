@@ -1,6 +1,6 @@
 ---
 import SearchAliases from "../components/SearchAliases.astro";
-import OnThisPage from "../components/OnThisPage.astro";
+import Contents from "../components/Contents.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Spoilers from "../components/Spoilers.astro";
@@ -66,38 +66,39 @@ const children = entries
 
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
-  <h1>{data.title}</h1>
-  <SearchAliases words={data.aliases} />
-  <OnThisPage headings={headings} />
+  <Contents headings={headings}>
+    <h1 slot="title">{data.title}</h1>
+    <SearchAliases words={data.aliases} />
 
-  <Content />
+    <Content />
 
-  {related.length > 0 && (
-    <section class="see-also" aria-labelledby="see-also">
-      <h2 id="see-also">See also</h2>
-      <ul>
-        {related.map((page) => (
-          <li>
-            <a href={page.href}>{page.title}</a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+    {related.length > 0 && (
+      <section class="see-also" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+          {related.map((page) => (
+            <li>
+              <a href={page.href}>{page.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
-  {children.length > 0 && (
-    <section aria-labelledby="in-this-section">
-      <h2 id="in-this-section">In this section</h2>
-      <ul class="children">
-        {children.map((child) => (
-          <li>
-            <a href={pageUrl(child.id)}>{child.data.title}</a>
-            <span>{child.data.summary}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+    {children.length > 0 && (
+      <section aria-labelledby="in-this-section">
+        <h2 id="in-this-section">In this section</h2>
+        <ul class="children">
+          {children.map((child) => (
+            <li>
+              <a href={pageUrl(child.id)}>{child.data.title}</a>
+              <span>{child.data.summary}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </Contents>
 </Base>
 
 <style>

@@ -1,6 +1,7 @@
 ---
 import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
+import Contents from "../../components/Contents.astro";
 import {
   characterPortraitUrl,
   namedCharacters,
@@ -45,176 +46,186 @@ const gold = (n: number) => n.toLocaleString("en");
 // Rumors and reports are explained in full on Discoveries and Cartography.
 const rumorsUrl = pageUrl("exploration/discoveries", "finding");
 const reportingUrl = pageUrl("exploration/cartography", "reporting");
+const contents = [
+  { depth: 2, slug: "collectors", text: "Collectors" },
+  { depth: 2, slug: "cartographers", text: "Cartographers" },
+  { depth: 2, slug: "skill-teachers", text: "Skill teachers" },
+  { depth: 3, slug: "lessons", text: "Lessons" },
+];
 ---
 
 <Base
   title="Scholars and collectors"
   description="The collectors who buy your discoveries, the cartographers who buy your charts and teach Cartography, and the teachers of Celestial Navigation and Gunnery."
 >
-  <h1>Scholars and collectors</h1>
-  <SearchAliases words={["Scholars", "Collectors", "Cartographers", "Lessons", "Teachers"]} />
-  <p>
-    Twelve people live in the ports'{" "}
-    <a href={pageUrl("buildings/residences")}>residences</a> and buy what you
-    find, teach skills, and read treasure maps: five collectors, five
-    cartographers, and two skill teachers.
-  </p>
+  <Contents headings={contents}>
+    <h1 slot="title">Scholars and collectors</h1>
+    <SearchAliases
+      words={["Scholars", "Collectors", "Cartographers", "Lessons", "Teachers"]}
+    />
+    <p>
+      Twelve people live in the ports'{" "}
+      <a href={pageUrl("buildings/residences")}>residences</a> and buy what you
+      find, teach skills, and read treasure maps: five collectors, five
+      cartographers, and two skill teachers.
+    </p>
 
-  <h2 id="collectors">Collectors</h2>
-  <p>
-    Collectors buy your{" "}
-    <a href={pageUrl("exploration/discoveries")}>discoveries</a> for gold and
-    Adventure Fame. You work for one at a time. Their commands:
-  </p>
-  <ul>
-    <li>
-      <b>Contract</b> signs you up to sell to this collector only, ending any
-      contract with another. Without a contract, Discovery and Rumor aren't
-      available.
-    </li>
-    <li>
-      <b>Discovery</b> sells a discovery you've made but haven't yet sold or
-      given to a ruler. The Adventure Fame is the same at every collector; the
-      gold depends on who you sell to, as listed below. Full prices are in the{" "}
-      <a href={pageUrl("exploration/discoveries", "catalog")}>catalog</a>.
-    </li>
-    <li>
-      <b>Rumor</b> gives the rough position of a village you haven't sighted
-      yet; your Luck decides whether it's true. See{" "}
-      <a href={rumorsUrl}>Discoveries</a>.
-    </li>
-  </ul>
-  <ul class="people">
-    {collectors.map((character) => (
+    <h2 id="collectors">Collectors</h2>
+    <p>
+      Collectors buy your{" "}
+      <a href={pageUrl("exploration/discoveries")}>discoveries</a> for gold and
+      Adventure Fame. You work for one at a time. Their commands:
+    </p>
+    <ul>
       <li>
-        <img
-          class="pixel"
-          src={characterPortraitUrl(character)}
-          alt=""
-          width="64"
-          height="80"
-        />
-        <span>
-          <b>{character.name}</b>
-          <a class="where" href={portUrl(character.portName!)}>
-            {character.portName}
-          </a>
-          <span class="detail">
-            {character.goldPercent === 100
-              ? "Pays full price"
-              : `Pays ${character.goldPercent}% of full price`}
+        <b>Contract</b> signs you up to sell to this collector only, ending any
+        contract with another. Without a contract, Discovery and Rumor aren't
+        available.
+      </li>
+      <li>
+        <b>Discovery</b> sells a discovery you've made but haven't yet sold or
+        given to a ruler. The Adventure Fame is the same at every collector; the
+        gold depends on who you sell to, as listed below. Full prices are in the{" "}
+        <a href={pageUrl("exploration/discoveries", "catalog")}>catalog</a>.
+      </li>
+      <li>
+        <b>Rumor</b> gives the rough position of a village you haven't sighted
+        yet; your Luck decides whether it's true. See{" "}
+        <a href={rumorsUrl}>Discoveries</a>.
+      </li>
+    </ul>
+    <ul class="people">
+      {collectors.map((character) => (
+        <li>
+          <img
+            class="pixel"
+            src={characterPortraitUrl(character)}
+            alt=""
+            width="64"
+            height="80"
+          />
+          <span>
+            <b>{character.name}</b>
+            <a class="where" href={portUrl(character.portName!)}>
+              {character.portName}
+            </a>
+            <span class="detail">
+              {character.goldPercent === 100
+                ? "Pays full price"
+                : `Pays ${character.goldPercent}% of full price`}
+            </span>
           </span>
-        </span>
-      </li>
-    ))}
-  </ul>
-  <p class="aside">
-    A collector you're under contract with greets you by name. João can't sell
-    to Butler Marco, the Franco family's butler; Bordeaux pays as much. Pietro's
-    sponsorship by the Duchess puts him under contract to Marco.
-  </p>
-
-  <h2 id="cartographers">Cartographers</h2>
-  <p>
-    Cartographers buy the parts of the world map you've{" "}
-    <a href={pageUrl("exploration/cartography")}>charted</a>. All five offer the
-    same:
-  </p>
-  <ul>
-    <li>
-      <b>Contract</b> needs the Cartography skill. It signs you up with this
-      cartographer, ending any contract with another, and starts a fresh count
-      of charted map squares.
-    </li>
-    <li>
-      <b>Learn Skills</b> teaches Cartography; see{" "}
-      <a href="#lessons">Lessons</a>.
-    </li>
-    <li>
-      <b>Report</b> pays for the map squares you've charted since your last
-      report, once a visit. You need a contract. See{" "}
-      <a href={reportingUrl}>Cartography</a>.
-    </li>
-    <li>
-      <b>Locate</b> reads a treasure map for 20,000 gold, and gives the
-      treasure's latitude and longitude to within five degrees. You keep the
-      map.
-    </li>
-  </ul>
-  <ul class="people">
-    {cartographers.map((character) => (
-      <li>
-        <img
-          class="pixel"
-          src={characterPortraitUrl(character)}
-          alt=""
-          width="64"
-          height="80"
-        />
-        <span>
-          <b>{character.name}</b>
-          <a class="where" href={portUrl(character.portName!)}>
-            {character.portName}
-          </a>
-        </span>
-      </li>
-    ))}
-  </ul>
-  <p class="aside">
-    Locate needs more than 20,000 gold on you. Ernst starts with the Cartography
-    skill and under contract to Mercator.
-  </p>
-
-  <h2 id="skill-teachers">Skill teachers</h2>
-  <p>
-    Two scholars teach one skill each, for a fee; see{" "}
-    <a href="#lessons">Lessons</a>.
-  </p>
-  <ul class="people">
-    {teachers.map((character) => (
-      <li>
-        <img
-          class="pixel"
-          src={characterPortraitUrl(character)}
-          alt=""
-          width="64"
-          height="80"
-        />
-        <span>
-          <b>{character.name}</b>
-          <a class="where" href={portUrl(character.portName!)}>
-            {character.portName}
-          </a>
-          <span class="detail">Teaches {character.skill}</span>
-        </span>
-      </li>
-    ))}
-  </ul>
-
-  <h3 id="lessons">Lessons</h3>
-  <p>
-    Each skill needs three attributes at a certain level; see{" "}
-    <a href={pageUrl("progression/skills", "learning")}>Skills</a>.
-  </p>
-  <p>Every lesson costs the same, and less the higher your Charm:</p>
-  <table class="prices">
-    <thead>
-      <tr>
-        <th scope="col">Charm</th>
-        <th scope="col" class="right">
-          Price (gold)
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {priceRows.map((row) => (
-        <tr>
-          <td>{row.charm}</td>
-          <td class="num">{gold(row.price)}</td>
-        </tr>
+        </li>
       ))}
-    </tbody>
-  </table>
+    </ul>
+    <p class="aside">
+      A collector you're under contract with greets you by name. João can't sell
+      to Butler Marco, the Franco family's butler; Bordeaux pays as much.
+      Pietro's sponsorship by the Duchess puts him under contract to Marco.
+    </p>
+
+    <h2 id="cartographers">Cartographers</h2>
+    <p>
+      Cartographers buy the parts of the world map you've{" "}
+      <a href={pageUrl("exploration/cartography")}>charted</a>. All five offer
+      the same:
+    </p>
+    <ul>
+      <li>
+        <b>Contract</b> needs the Cartography skill. It signs you up with this
+        cartographer, ending any contract with another, and starts a fresh count
+        of charted map squares.
+      </li>
+      <li>
+        <b>Learn Skills</b> teaches Cartography; see{" "}
+        <a href="#lessons">Lessons</a>.
+      </li>
+      <li>
+        <b>Report</b> pays for the map squares you've charted since your last
+        report, once a visit. You need a contract. See{" "}
+        <a href={reportingUrl}>Cartography</a>.
+      </li>
+      <li>
+        <b>Locate</b> reads a treasure map for 20,000 gold, and gives the
+        treasure's latitude and longitude to within five degrees. You keep the
+        map.
+      </li>
+    </ul>
+    <ul class="people">
+      {cartographers.map((character) => (
+        <li>
+          <img
+            class="pixel"
+            src={characterPortraitUrl(character)}
+            alt=""
+            width="64"
+            height="80"
+          />
+          <span>
+            <b>{character.name}</b>
+            <a class="where" href={portUrl(character.portName!)}>
+              {character.portName}
+            </a>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="aside">
+      Locate needs more than 20,000 gold on you. Ernst starts with the
+      Cartography skill and under contract to Mercator.
+    </p>
+
+    <h2 id="skill-teachers">Skill teachers</h2>
+    <p>
+      Two scholars teach one skill each, for a fee; see{" "}
+      <a href="#lessons">Lessons</a>.
+    </p>
+    <ul class="people">
+      {teachers.map((character) => (
+        <li>
+          <img
+            class="pixel"
+            src={characterPortraitUrl(character)}
+            alt=""
+            width="64"
+            height="80"
+          />
+          <span>
+            <b>{character.name}</b>
+            <a class="where" href={portUrl(character.portName!)}>
+              {character.portName}
+            </a>
+            <span class="detail">Teaches {character.skill}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h3 id="lessons">Lessons</h3>
+    <p>
+      Each skill needs three attributes at a certain level; see{" "}
+      <a href={pageUrl("progression/skills", "learning")}>Skills</a>.
+    </p>
+    <p>Every lesson costs the same, and less the higher your Charm:</p>
+    <table class="prices">
+      <thead>
+        <tr>
+          <th scope="col">Charm</th>
+          <th scope="col" class="right">
+            Price (gold)
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {priceRows.map((row) => (
+          <tr>
+            <td>{row.charm}</td>
+            <td class="num">{gold(row.price)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Contents>
 </Base>
 
 <style>

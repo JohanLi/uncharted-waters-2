@@ -1,6 +1,7 @@
 ---
 import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
+import Contents from "../../components/Contents.astro";
 import {
   HOUSE_OF_FORTUNE,
   REGIONS,
@@ -47,147 +48,158 @@ const fullValue = items
 const cheapest = fullValue[0]!;
 const dearest = fullValue[fullValue.length - 1]!;
 const gold = (n: number) => n.toLocaleString("en");
+const contents = [
+  { depth: 2, slug: "list", text: "Where they are" },
+  { depth: 2, slug: "favor", text: "Winning her favor" },
+  { depth: 3, slug: "stories", text: "Tell Stories" },
+  { depth: 3, slug: "gifts", text: "Give Gift" },
+  { depth: 2, slug: "what-favor-gets-you", text: "What favor gets you" },
+];
 ---
 
 <Base
   title="Waitresses"
   description="The 29 waitresses in the game's Pubs: where they are, what they like, how to win their favor, and what it gets you."
 >
-  <h1>Waitresses</h1>
-  <SearchAliases words={["Romance", "Love", "Hostess"]} />
-  <p>
-    Twenty-nine Pubs have a waitress. Choose <b>Waitress</b> at the Pub and tip
-    her 10 gold to tell her a story, give her a gift, ask her to investigate a
-    fleet, or ask for information. Each waitress has her own favor toward you,
-    from 0 to 100. It starts at 0 and only changes through what you do with her.
-  </p>
+  <Contents headings={contents}>
+    <h1 slot="title">Waitresses</h1>
+    <SearchAliases words={["Romance", "Love", "Hostess"]} />
+    <p>
+      Twenty-nine Pubs have a waitress. Choose <b>Waitress</b> at the Pub and
+      tip her 10 gold to tell her a story, give her a gift, ask her to
+      investigate a fleet, or ask for information. Each waitress has her own
+      favor toward you, from 0 to 100. It starts at 0 and only changes through
+      what you do with her.
+    </p>
 
-  <h2 id="list">Where they are</h2>
-  <table class="waitresses">
-    <thead>
-      <tr>
-        <th scope="col">
-          <span class="visually-hidden">Portrait</span>
-        </th>
-        <th scope="col">Name</th>
-        <th scope="col">Port</th>
-        <th scope="col">Likes</th>
-        <th scope="col" class="num">
-          Investigates from
-        </th>
-        <th scope="col">House of Fortune</th>
-      </tr>
-    </thead>
-    {regions.map((group) => (
-      <tbody>
-        <tr class="group">
-          <th scope="rowgroup" colspan="6">
-            {group.region}
+    <h2 id="list">Where they are</h2>
+    <table class="waitresses">
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="visually-hidden">Portrait</span>
           </th>
+          <th scope="col">Name</th>
+          <th scope="col">Port</th>
+          <th scope="col">Likes</th>
+          <th scope="col" class="num">
+            Investigates from
+          </th>
+          <th scope="col">House of Fortune</th>
         </tr>
-        {group.waitresses.map((waitress) => (
-          <tr>
-            <td class="portrait">
-              <img
-                class="pixel"
-                src={waitressPortraitUrl(waitress)}
-                alt=""
-                width="64"
-                height="80"
-                loading="lazy"
-              />
-            </td>
-            <th scope="row" class="name">
-              <span>{waitress.name}</span>
-              {!waitress.waitress && <span class="tag">unavailable</span>}
-            </th>
-            <td>
-              <a href={pageUrl(`ports/${slug(waitress.portName)}`)}>
-                {waitress.portName}
-              </a>
-            </td>
-            <td>{waitress.preference}</td>
-            <td class="num">{waitress.investigationFavor} favor</td>
-            <td>{hasHouse(waitress.port) ? "Yes" : "No"}</td>
-          </tr>
-        ))}
-      </tbody>
-    ))}
-  </table>
-  <p class="aside">
-    Hadi in Cairo can't be served: the Pub's Waitress command stays grayed out
-    there. Carlotta, who owns the Lisbon Pub, greets you when you come in but
-    isn't a waitress. In João's storyline, Lucia starts with full favor.
-  </p>
-
-  <h2 id="favor">Winning her favor</h2>
-  <h3 id="stories">Tell Stories</h3>
-  <p>
-    Tell her about one of your
-    <a href={pageUrl("exploration/discoveries")}>discoveries</a>; you keep it.
-    The harder the discovery was to find, the more she likes it: 2 to 11 favor,
-    doubled for a waitress who likes Stories or Everything.
-  </p>
-  <p>
-    Waitresses who like stories enjoy every one. The others only gain from one
-    story at a time: once one of them has, stories stop raising their favor
-    until you tell one to a waitress who likes stories.
-  </p>
-
-  <h3 id="gifts">Give Gift</h3>
-  <p>
-    Give her an accessory or a treasure from your items; she keeps it. Each gift
-    has an appeal, counted up to 10 favor, and doubled when it suits her taste:
-    accessories for Accessories, treasures for Treasure, either for Everything.
-    A waitress who likes Stories takes gifts at their plain value. The price
-    doesn't matter: a {cheapest.name} at {gold(cheapest.price)}
-    gold pleases as much as a {dearest.name} at {gold(dearest.price)}.
-  </p>
-  <div class="gifts">
-    {gifts.map((category) => (
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{category.name}</th>
-            <th scope="col" class="num">
-              Favor
-            </th>
-            <th scope="col" class="num">
-              If it suits her
-            </th>
-          </tr>
-        </thead>
+      </thead>
+      {regions.map((group) => (
         <tbody>
-          {category.items.map((item) => (
+          <tr class="group">
+            <th scope="rowgroup" colspan="6">
+              {group.region}
+            </th>
+          </tr>
+          {group.waitresses.map((waitress) => (
             <tr>
-              <td>{item.name}</td>
-              <td class="num">{item.favor}</td>
-              <td class="num">{item.favor * 2}</td>
+              <td class="portrait">
+                <img
+                  class="pixel"
+                  src={waitressPortraitUrl(waitress)}
+                  alt=""
+                  width="64"
+                  height="80"
+                  loading="lazy"
+                />
+              </td>
+              <th scope="row" class="name">
+                <span>{waitress.name}</span>
+                {!waitress.waitress && <span class="tag">unavailable</span>}
+              </th>
+              <td>
+                <a href={pageUrl(`ports/${slug(waitress.portName)}`)}>
+                  {waitress.portName}
+                </a>
+              </td>
+              <td>{waitress.preference}</td>
+              <td class="num">{waitress.investigationFavor} favor</td>
+              <td>{hasHouse(waitress.port) ? "Yes" : "No"}</td>
             </tr>
           ))}
         </tbody>
-      </table>
-    ))}
-  </div>
+      ))}
+    </table>
+    <p class="aside">
+      Hadi in Cairo can't be served: the Pub's Waitress command stays grayed out
+      there. Carlotta, who owns the Lisbon Pub, greets you when you come in but
+      isn't a waitress. In João's storyline, Lucia starts with full favor.
+    </p>
 
-  <h2 id="what-favor-gets-you">What favor gets you</h2>
-  <ul>
-    <li>
-      <b>Investigation</b>: once her favor reaches 40 or 80, depending on the
-      waitress, she'll find out what a fleet of your choice is doing. Her report
-      comes a few days later: where it's heading, whether it's trading,
-      guarding, or hunting someone, and any cargo.
-    </li>
-    <li>
-      <b>Love reading</b>: in a port with a House of Fortune, its fortune teller
-      reads your love life from the local waitress's favor. At 80 or more, she
-      names the waitress who loves you; from 50 to 79, she says you're close.
-    </li>
-  </ul>
-  <p>
-    <b>Ask Info</b> needs no favor. Job Info gives a hint for your current
-    search or job; Port Info is local gossip.
-  </p>
+    <h2 id="favor">Winning her favor</h2>
+    <h3 id="stories">Tell Stories</h3>
+    <p>
+      Tell her about one of your
+      <a href={pageUrl("exploration/discoveries")}>discoveries</a>; you keep it.
+      The harder the discovery was to find, the more she likes it: 2 to 11
+      favor, doubled for a waitress who likes Stories or Everything.
+    </p>
+    <p>
+      Waitresses who like stories enjoy every one. The others only gain from one
+      story at a time: once one of them has, stories stop raising their favor
+      until you tell one to a waitress who likes stories.
+    </p>
+
+    <h3 id="gifts">Give Gift</h3>
+    <p>
+      Give her an accessory or a treasure from your items; she keeps it. Each
+      gift has an appeal, counted up to 10 favor, and doubled when it suits her
+      taste: accessories for Accessories, treasures for Treasure, either for
+      Everything. A waitress who likes Stories takes gifts at their plain value.
+      The price doesn't matter: a {cheapest.name} at {gold(cheapest.price)}
+      gold pleases as much as a {dearest.name} at {gold(dearest.price)}.
+    </p>
+    <div class="gifts">
+      {gifts.map((category) => (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{category.name}</th>
+              <th scope="col" class="num">
+                Favor
+              </th>
+              <th scope="col" class="num">
+                If it suits her
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {category.items.map((item) => (
+              <tr>
+                <td>{item.name}</td>
+                <td class="num">{item.favor}</td>
+                <td class="num">{item.favor * 2}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </div>
+
+    <h2 id="what-favor-gets-you">What favor gets you</h2>
+    <ul>
+      <li>
+        <b>Investigation</b>: once her favor reaches 40 or 80, depending on the
+        waitress, she'll find out what a fleet of your choice is doing. Her
+        report comes a few days later: where it's heading, whether it's trading,
+        guarding, or hunting someone, and any cargo.
+      </li>
+      <li>
+        <b>Love reading</b>: in a port with a House of Fortune, its fortune
+        teller reads your love life from the local waitress's favor. At 80 or
+        more, she names the waitress who loves you; from 50 to 79, she says
+        you're close.
+      </li>
+    </ul>
+    <p>
+      <b>Ask Info</b> needs no favor. Job Info gives a hint for your current
+      search or job; Port Info is local gossip.
+    </p>
+  </Contents>
 </Base>
 
 <style>

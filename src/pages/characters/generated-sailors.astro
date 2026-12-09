@@ -1,6 +1,7 @@
 ---
 import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
+import Contents from "../../components/Contents.astro";
 import SailorGenerator from "../../components/SailorGenerator";
 import generatedNames from "../../data/generated-names.json";
 import { sailors } from "../../lib/data";
@@ -10,83 +11,92 @@ import { pageUrl } from "../../lib/site";
 const generated = sailors.filter((sailor) => sailor.canVanish);
 const count = (role: string) =>
   generated.filter((sailor) => sailor.role === role).length;
+const contents = [
+  { depth: 2, slug: "what-happens", text: "What happens to them" },
+  { depth: 2, slug: "new-sailors", text: "What new ones are like" },
+  { depth: 2, slug: "faces-and-names", text: "Faces and names" },
+  { depth: 2, slug: "generator", text: "Generate your own" },
+];
 ---
 
 <Base
   title="Generated sailors"
   description="Sailors whose faces and names the game builds from parts: what happens to them, what new ones are like, and a generator to roll your own."
 >
-  <h1>Generated sailors</h1>
-  <SearchAliases words={["Random sailors", "New sailors"]} />
-  <p>
-    Most sailors are drawn by hand. Generated sailors aren't: the game builds
-    each one's face from parts and picks the name from a list for their nation.
-    A new game has {generated.length} of them, {count("vagabond")}
-    <a href={pageUrl("characters/vagabonds")}>vagabonds</a> and
-    {count("fleet captain")}
-    <a href={pageUrl("characters/fleet-captains")}>fleet captains</a>, marked
-    <span class="tag">generated</span> on those pages.
-  </p>
+  <Contents headings={contents}>
+    <h1 slot="title">Generated sailors</h1>
+    <SearchAliases words={["Random sailors", "New sailors"]} />
+    <p>
+      Most sailors are drawn by hand. Generated sailors aren't: the game builds
+      each one's face from parts and picks the name from a list for their
+      nation. A new game has {generated.length} of them, {count("vagabond")}
+      <a href={pageUrl("characters/vagabonds")}>vagabonds</a> and
+      {count("fleet captain")}
+      <a href={pageUrl("characters/fleet-captains")}>fleet captains</a>, marked
+      <span class="tag">generated</span> on those pages.
+    </p>
 
-  <h2 id="what-happens">What happens to them</h2>
-  <ul>
-    <li>
-      Until a generated sailor loses a fleet in battle, nothing sets them apart
-      from anyone else.
-    </li>
-    <li>
-      Once one does, they wait in a port as a vagabond, like any defeated
-      captain, but each month there's a one-in-three chance they're replaced by
-      a brand-new sailor and gone for good.
-    </li>
-    <li>
-      If one captains a ship in your fleet, a storm that sinks the ship takes
-      them with it, and so can the
-      <a href={pageUrl("at-sea", "missing-ship")}>Missing Ship</a>. Any other
-      captain is rescued.
-    </li>
-    <li>
-      New ones turn up over time. Each month, every unused sailor slot has a
-      one-in-three chance of becoming a new sailor of a random nation, waiting
-      without a ship in a European or Mediterranean port. A defeated nation's
-      fleet is also relaunched under a brand-new sailor about half of the time.
-    </li>
-    <li>
-      New sailors never belong to the pirates, but one in three of those who
-      turn up in ports can later command a pirate fleet.
-    </li>
-  </ul>
+    <h2 id="what-happens">What happens to them</h2>
+    <ul>
+      <li>
+        Until a generated sailor loses a fleet in battle, nothing sets them
+        apart from anyone else.
+      </li>
+      <li>
+        Once one does, they wait in a port as a vagabond, like any defeated
+        captain, but each month there's a one-in-three chance they're replaced
+        by a brand-new sailor and gone for good.
+      </li>
+      <li>
+        If one captains a ship in your fleet, a storm that sinks the ship takes
+        them with it, and so can the
+        <a href={pageUrl("at-sea", "missing-ship")}>Missing Ship</a>. Any other
+        captain is rescued.
+      </li>
+      <li>
+        New ones turn up over time. Each month, every unused sailor slot has a
+        one-in-three chance of becoming a new sailor of a random nation, waiting
+        without a ship in a European or Mediterranean port. A defeated nation's
+        fleet is also relaunched under a brand-new sailor about half of the
+        time.
+      </li>
+      <li>
+        New sailors never belong to the pirates, but one in three of those who
+        turn up in ports can later command a pirate fleet.
+      </li>
+    </ul>
 
-  <h2 id="new-sailors">What new ones are like</h2>
-  <ul>
-    <li>Aged 20 to 35, with each attribute between 60 and 94.</li>
-    <li>
-      Navigation and Battle Level of at least 8 to 12. Each time a slot is
-      reused, its new sailor starts a little higher.
-    </li>
-    <li>
-      Each of Negotiation, Accounting, Gunnery, and Cartography is a coin flip.
-      They never have Celestial Navigation.
-    </li>
-  </ul>
+    <h2 id="new-sailors">What new ones are like</h2>
+    <ul>
+      <li>Aged 20 to 35, with each attribute between 60 and 94.</li>
+      <li>
+        Navigation and Battle Level of at least 8 to 12. Each time a slot is
+        reused, its new sailor starts a little higher.
+      </li>
+      <li>
+        Each of Negotiation, Accounting, Gunnery, and Cartography is a coin
+        flip. They never have Celestial Navigation.
+      </li>
+    </ul>
 
-  <h2 id="faces-and-names">Faces and names</h2>
-  <p>
-    Each nation has its own set of parts: 8 heads, 8 bodies, 8 pairs of eyes, 4
-    noses, and 8 mouths, for 16,383 possible faces per nation. Names combine one
-    of the nation's 16 first names with one of its 16 last names, drawn again if
-    someone already has that name. The pirates have faces of their own but no
-    names, so a pirate below borrows another nation's.
-  </p>
-  <p class="aside">
-    Five surnames were cut short when the game stored them: “La Bamba” and “El
-    Toro” (Spain), “La Scala” (Italy), and “Van Dyke” and “de Klerk” (Holland)
-    appear as “La”, “El”, “La”, “Van”, and “de”.
-  </p>
+    <h2 id="faces-and-names">Faces and names</h2>
+    <p>
+      Each nation has its own set of parts: 8 heads, 8 bodies, 8 pairs of eyes,
+      4 noses, and 8 mouths, for 16,383 possible faces per nation. Names combine
+      one of the nation's 16 first names with one of its 16 last names, drawn
+      again if someone already has that name. The pirates have faces of their
+      own but no names, so a pirate below borrows another nation's.
+    </p>
+    <p class="aside">
+      Five surnames were cut short when the game stored them: “La Bamba” and “El
+      Toro” (Spain), “La Scala” (Italy), and “Van Dyke” and “de Klerk” (Holland)
+      appear as “La”, “El”, “La”, “Van”, and “de”.
+    </p>
 
-  <h2 id="generator">Generate your own</h2>
-  <p>A new sailor for each nation, built the way the game builds them.</p>
-  <SailorGenerator client:only="preact" names={generatedNames.names} />
+    <h2 id="generator">Generate your own</h2>
+    <p>A new sailor for each nation, built the way the game builds them.</p>
+    <SailorGenerator client:only="preact" names={generatedNames.names} />
+  </Contents>
 </Base>
 
 <style>

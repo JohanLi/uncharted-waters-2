@@ -1,0 +1,321 @@
+---
+// A long guide page's contents, in two forms from one list:
+// - on wide screens, a column left of the text that stays in view as you
+//   scroll, with the section you're reading marked and its subsections
+//   shown;
+// - on narrower ones, a button left of the page's title that opens the list.
+// The page's title goes in the slot, so the button can sit beside it. A page
+// with fewer than four headings gets neither, just its title.
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+interface Section {
+  slug: string;
+  text: string;
+  subsections: { slug: string; text: string }[];
+}
+
+const sections: Section[] = [];
+for (const heading of Astro.props.headings) {
+  const entry = { slug: heading.slug, text: heading.text.trim() };
+  if (heading.depth === 2) sections.push({ ...entry, subsections: [] });
+  else if (heading.depth === 3) sections.at(-1)?.subsections.push(entry);
+}
+const count = sections.reduce((sum, s) => sum + 1 + s.subsections.length, 0);
+const show = count >= 4;
+---
+
+{show ? (
+  <div class="with-contents">
+    <nav class="contents-column" aria-label="Contents" data-pagefind-ignore>
+      <span class="contents-label">Contents</span>
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.slug}`} data-section={section.slug}>
+              {section.text}
+            </a>
+            {section.subsections.length > 0 && (
+              <ul class="subsections">
+                {section.subsections.map((sub) => (
+                  <li>
+                    <a href={`#${sub.slug}`} data-section={section.slug}>
+                      {sub.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="contents-body">
+      <div class="title-row">
+        <details class="contents-menu" data-pagefind-ignore>
+          <summary aria-label="Contents" title="Contents">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path
+                d="M3 5h14M3 10h14M3 15h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </summary>
+          <nav aria-label="Contents">
+            <span class="contents-label">Contents</span>
+            <ul>
+              {sections.map((section) => (
+                <li>
+                  <a href={`#${section.slug}`}>{section.text}</a>
+                  {section.subsections.length > 0 && (
+                    <ul>
+                      {section.subsections.map((sub) => (
+                        <li>
+                          <a href={`#${sub.slug}`}>{sub.text}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+        <slot name="title" />
+      </div>
+      <slot />
+    </div>
+  </div>
+) : (
+  <>
+    <slot name="title" />
+    <slot />
+  </>
+)}
+
+<script>
+  // The menu closes when a section is picked, or on a click outside it.
+  const menu = document.querySelector<HTMLDetailsElement>(".contents-menu");
+  if (menu) {
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) menu.open = false;
+    });
+    document.addEventListener("click", (event) => {
+      if (!(event.target as Element).closest(".contents-menu"))
+        menu.open = false;
+    });
+  }
+
+  // The column marks the section being read, and its subsection: the last
+  // heading whose top has passed a line near the top of the window. A
+  // section you jump to is marked even if it's too short to reach that line,
+  // like one at the end of the page, until you scroll away from it.
+  const column = document.querySelector<HTMLElement>(".contents-column");
+  if (column) {
+    const links = [...column.querySelectorAll<HTMLAnchorElement>("a")];
+    const targets = links
+      .map((link) => ({
+        link,
+        heading: document.getElementById(link.hash.slice(1)),
+      }))
+      .filter(
+        (target): target is { link: HTMLAnchorElement; heading: HTMLElement } =>
+          target.heading !== null,
+      );
+    let current: HTMLAnchorElement | undefined;
+    let pinned: HTMLAnchorElement | undefined;
+    let pinnedAt: number | undefined;
+    const mark = (active: HTMLAnchorElement | undefined) => {
+      if (active === current) return;
+      current = active;
+      const section = active?.dataset.section;
+      for (const item of column.querySelectorAll(":scope > ul > li")) {
+        const link = item.querySelector<HTMLAnchorElement>(":scope > a");
+        item.classList.toggle("active", link?.dataset.section === section);
+      }
+      for (const { link } of targets)
+        if (link === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+    };
+    const update = () => {
+      if (pinned) {
+        if (pinnedAt === undefined || Math.abs(scrollY - pinnedAt) < 40)
+          return mark(pinned);
+        pinned = undefined;
+      }
+      let active = targets[0]?.link;
+      for (const target of targets)
+        if (target.heading.getBoundingClientRect().top < 120)
+          active = target.link;
+      mark(active);
+    };
+    // Pins the section the address points to, once the jump has landed.
+    const pin = () => {
+      const target = targets.find(
+        ({ heading }) => `#${heading.id}` === decodeURIComponent(location.hash),
+      );
+      if (!target) return;
+      pinned = target.link;
+      pinnedAt = undefined;
+      mark(pinned);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          pinnedAt = scrollY;
+        }),
+      );
+    };
+    addEventListener("hashchange", pin);
+    // Clicking the section already in the address changes nothing, so
+    // there's no hashchange; pin it here too.
+    column.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest("a");
+      if (link && link.hash === location.hash) pin();
+    });
+    pin();
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+  }
+</script>
+
+<style>
+  .contents-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The title, with the menu button beside it on narrower screens. */
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-row :global(h1) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .title-row {
+    margin-bottom: 1rem;
+  }
+  .contents-menu {
+    position: relative;
+    flex: none;
+  }
+  .contents-menu summary {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    list-style: none;
+    cursor: pointer;
+  }
+  .contents-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .contents-menu summary:hover,
+  .contents-menu[open] summary {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .contents-menu nav {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(20rem, calc(100vw - 32px));
+    max-height: min(70vh, 32rem);
+    overflow-y: auto;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+    font-size: 0.875rem;
+  }
+  .contents-menu li {
+    padding: 3px 0;
+  }
+  .contents-menu li li {
+    padding-left: 12px;
+  }
+  .contents-menu a,
+  .contents-column a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .contents-menu a:hover,
+  .contents-column a:hover {
+    color: var(--accent);
+  }
+
+  /* The column: hidden until there's room for it beside the text and its
+     sidenotes. */
+  .contents-column {
+    display: none;
+  }
+  @media (min-width: 84rem) {
+    .with-contents {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .contents-column {
+      display: block;
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      padding-top: 6px;
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+    .contents-column li {
+      padding: 4px 0;
+    }
+    .contents-column > ul > li > a {
+      display: block;
+      padding-left: 10px;
+      border-left: 2px solid var(--line);
+    }
+    .contents-column > ul > li.active > a {
+      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    /* A section's subsections show only while you're in it. */
+    .contents-column .subsections {
+      display: none;
+      padding: 2px 0 0 22px;
+    }
+    .contents-column li.active .subsections {
+      display: block;
+    }
+    .contents-column .subsections li {
+      padding: 2px 0;
+    }
+    .contents-column .subsections a[aria-current] {
+      color: var(--accent);
+    }
+    .contents-menu {
+      display: none;
+    }
+  }
+</style>

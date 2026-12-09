@@ -7,5 +7,3 @@ src/components/markdoc/Link.astro
 # Its markup must stay on one line (see the file).
 src/components/markdoc/Sidenote.astro
 
-# The bracketed subsection list stays on one line, so no space shows inside the brackets.
-src/components/OnThisPage.astro

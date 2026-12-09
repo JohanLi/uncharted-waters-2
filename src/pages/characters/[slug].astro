@@ -2,6 +2,7 @@
 import SearchAliases from "../../components/SearchAliases.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Contents from "../../components/Contents.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import SpoilerPlaceholder from "../../components/SpoilerPlaceholder.astro";
 import { partOf as partOfStory } from "../../lib/story-cast";
@@ -99,6 +100,17 @@ const attributes = (
 const startPort = ports[data.start.port]!.name;
 const startShip = ships[String(data.start.ship.model)]!.name;
 // Every skill, in the game's order; the known ones are highlighted.
+// The contents: Crew, then the storyline and its parts. Later parts are
+// spoilers, so they're listed by number alone.
+const contents = [
+  { depth: 2, slug: "crew", text: "Crew" },
+  { depth: 2, slug: "storyline", text: "Storyline" },
+  ...data.parts.map((part, index) => ({
+    depth: 3,
+    slug: `part-${index + 1}`,
+    text: index === 0 ? `Part 1: ${part.title}` : `Part ${index + 1}`,
+  })),
+];
 const SKILLS = [
   "Celestial Navigation",
   "Cartography",
@@ -111,184 +123,194 @@ const SKILLS = [
 <Base title={data.title} description={data.start.summary}>
   <Spoilers slot="head" />
 
-  <h1>{data.title}</h1>
-  <SearchAliases words={data.aliases} />
+  <Contents headings={contents}>
+    <h1 slot="title">{data.title}</h1>
+    <SearchAliases words={data.aliases} />
 
-  {/* Draws on the game's selection and sailor-info screens. */}
-  <section class="glance card" aria-label="At a glance">
-    <div class="who">
-      <img
-        class="pixel portrait"
-        src={sailorPortraitUrl(sailor)}
-        alt=""
-        width="128"
-        height="160"
-      />
-      <p class="identity">
-        <b>{sailor.nation}</b>
-        <span>Age {sailor.age}</span>
-        <span>
-          Starts in{" "}
-          <a href={pageUrl(`ports/${slug(startPort)}`)}>{startPort}</a>
-        </span>
-        <span>
-          <i>{data.start.ship.name}</i>,{" "}
-          <a href={pageUrl("ships", slug(startShip))}>{startShip}</a>
-        </span>
-      </p>
-    </div>
-    <div class="figures">
-      {/* The selection screen's description: who they are, in the game's
+    {/* Draws on the game's selection and sailor-info screens. */}
+    <section class="glance card" aria-label="At a glance">
+      <div class="who">
+        <img
+          class="pixel portrait"
+          src={sailorPortraitUrl(sailor)}
+          alt=""
+          width="128"
+          height="160"
+        />
+        <p class="identity">
+          <b>{sailor.nation}</b>
+          <span>Age {sailor.age}</span>
+          <span>
+            Starts in{" "}
+            <a href={pageUrl(`ports/${slug(startPort)}`)}>{startPort}</a>
+          </span>
+          <span>
+            <i>{data.start.ship.name}</i>,{" "}
+            <a href={pageUrl("ships", slug(startShip))}>{startShip}</a>
+          </span>
+        </p>
+      </div>
+      <div class="figures">
+        {/* The selection screen's description: who they are, in the game's
           words, before the numbers. */}
-      <p class="description">{story.description}</p>
-      {/* Each attribute with a bar out of 100, as on the sailor-info screen. */}
-      <dl class="attributes">
-        {attributes.map(([name, value]) => (
+        <p class="description">{story.description}</p>
+        {/* Each attribute with a bar out of 100, as on the sailor-info screen. */}
+        <dl class="attributes">
+          {attributes.map(([name, value]) => (
+            <div>
+              <dt>
+                <a href={pageUrl("progression/attributes", name.toLowerCase())}>
+                  {name}
+                </a>
+              </dt>
+              <dd>{value}</dd>
+              <i
+                aria-hidden="true"
+                style={`--value: ${Math.min(value, 100)}%`}
+              />
+            </div>
+          ))}
+        </dl>
+        <dl class="levels">
           <div>
             <dt>
-              <a href={pageUrl("progression/attributes", name.toLowerCase())}>
-                {name}
-              </a>
+              <a href={pageUrl("progression/levels")}>Navigation Level</a>
             </dt>
-            <dd>{value}</dd>
-            <i aria-hidden="true" style={`--value: ${Math.min(value, 100)}%`} />
+            <dd>{sailor.navigationLevel}</dd>
           </div>
-        ))}
-      </dl>
-      <dl class="levels">
-        <div>
-          <dt>
-            <a href={pageUrl("progression/levels")}>Navigation Level</a>
-          </dt>
-          <dd>{sailor.navigationLevel}</dd>
+          <div>
+            <dt>
+              <a href={pageUrl("progression/levels")}>Battle Level</a>
+            </dt>
+            <dd>{sailor.battleLevel}</dd>
+          </div>
+        </dl>
+        <div class="skills">
+          <h2>
+            <a href={pageUrl("progression/skills")}>Skills</a>
+          </h2>
+          <ul>
+            {SKILLS.map((skill) => {
+              const known = sailor.skills.includes(skill);
+              return (
+                <li class:list={{ known }}>
+                  {skill}
+                  {!known && <span class="visually-hidden"> (not known)</span>}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <div>
-          <dt>
-            <a href={pageUrl("progression/levels")}>Battle Level</a>
-          </dt>
-          <dd>{sailor.battleLevel}</dd>
-        </div>
-      </dl>
-      <div class="skills">
-        <h2>
-          <a href={pageUrl("progression/skills")}>Skills</a>
-        </h2>
-        <ul>
-          {SKILLS.map((skill) => {
-            const known = sailor.skills.includes(skill);
-            return (
-              <li class:list={{ known }}>
-                {skill}
-                {!known && <span class="visually-hidden"> (not known)</span>}
-              </li>
-            );
-          })}
-        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section aria-labelledby="crew">
-    <h2 id="crew">Crew</h2>
-    <div class="spoiler-scope">
-      {/* While spoilers are hidden, the table goes too if everyone in it
+    <section aria-labelledby="crew">
+      <h2 id="crew">Crew</h2>
+      <div class="spoiler-scope">
+        {/* While spoilers are hidden, the table goes too if everyone in it
           joins after part 1. */}
-      <div
-        class:list={[
-          "sailor-table",
-          { spoiler: crew.every((member) => member.part > 0) },
-        ]}
-      >
-        <div class="scroll">
-          <table class="crew">
-            {/* Fixed widths, so the columns stay put when spoilers show or
+        <div
+          class:list={[
+            "sailor-table",
+            { spoiler: crew.every((member) => member.part > 0) },
+          ]}
+        >
+          <div class="scroll">
+            <table class="crew">
+              {/* Fixed widths, so the columns stay put when spoilers show or
                 hide a row. */}
-            <colgroup>
-              <col class="portrait-width" />
-              <col class="name-width" />
-              {STAT_HEADINGS.map(() => (
-                <col class="stat-width" />
-              ))}
-              <col />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col" class="portrait-col">
-                  <span class="visually-hidden">Portrait</span>
-                </th>
-                <th scope="col" class="text">
-                  Name
-                </th>
-                {STAT_HEADINGS.map(([label, title]) => (
-                  <th scope="col" class="num" title={title}>
-                    {label}
-                  </th>
+              <colgroup>
+                <col class="portrait-width" />
+                <col class="name-width" />
+                {STAT_HEADINGS.map(() => (
+                  <col class="stat-width" />
                 ))}
-                <th scope="col" class="text wrap muted">
-                  Skills
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {crew.map((member) => {
-                // Someone revealed to be someone else shows as their cover
-                // while spoilers are hidden, and as who they are once shown.
-                const people = member.revealed
-                  ? [
-                      { ...member, classes: "spoiler-cover" },
-                      {
-                        ...member.revealed,
-                        cover: member.name,
-                        classes: "spoiler",
-                        part: member.revealed.part,
-                      },
-                    ]
-                  : [{ ...member, classes: member.part > 0 ? "spoiler" : "" }];
-                return people.map((person) => (
-                  <tr
-                    class={person.classes || undefined}
-                    data-part={person.part}
-                    data-pagefind-ignore={
-                      person.classes === "spoiler" || undefined
-                    }
-                  >
-                    <td class="portrait-col">
-                      {person.kao !== undefined && (
-                        <img
-                          class="pixel"
-                          src={portraitUrl(person.kao)}
-                          alt=""
-                          width="64"
-                          height="80"
-                        />
-                      )}
-                    </td>
-                    <th scope="row" class="text name">
-                      <span class="main">{person.name}</span>
-                      {"cover" in person && (
-                        <span class="sub">joined as {person.cover}</span>
-                      )}
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" class="portrait-col">
+                    <span class="visually-hidden">Portrait</span>
+                  </th>
+                  <th scope="col" class="text">
+                    Name
+                  </th>
+                  {STAT_HEADINGS.map(([label, title]) => (
+                    <th scope="col" class="num" title={title}>
+                      {label}
                     </th>
-                    {member.stats.map((value) => (
-                      <td class="num">{value}</td>
-                    ))}
-                    <td class="text wrap muted">{member.skills}</td>
-                  </tr>
-                ));
-              })}
-            </tbody>
-          </table>
+                  ))}
+                  <th scope="col" class="text wrap muted">
+                    Skills
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {crew.map((member) => {
+                  // Someone revealed to be someone else shows as their cover
+                  // while spoilers are hidden, and as who they are once shown.
+                  const people = member.revealed
+                    ? [
+                        { ...member, classes: "spoiler-cover" },
+                        {
+                          ...member.revealed,
+                          cover: member.name,
+                          classes: "spoiler",
+                          part: member.revealed.part,
+                        },
+                      ]
+                    : [
+                        {
+                          ...member,
+                          classes: member.part > 0 ? "spoiler" : "",
+                        },
+                      ];
+                  return people.map((person) => (
+                    <tr
+                      class={person.classes || undefined}
+                      data-part={person.part}
+                      data-pagefind-ignore={
+                        person.classes === "spoiler" || undefined
+                      }
+                    >
+                      <td class="portrait-col">
+                        {person.kao !== undefined && (
+                          <img
+                            class="pixel"
+                            src={portraitUrl(person.kao)}
+                            alt=""
+                            width="64"
+                            height="80"
+                          />
+                        )}
+                      </td>
+                      <th scope="row" class="text name">
+                        <span class="main">{person.name}</span>
+                        {"cover" in person && (
+                          <span class="sub">joined as {person.cover}</span>
+                        )}
+                      </th>
+                      {member.stats.map((value) => (
+                        <td class="num">{value}</td>
+                      ))}
+                      <td class="text wrap muted">{member.skills}</td>
+                    </tr>
+                  ));
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
+        {laterCrew > 0 && (
+          <SpoilerPlaceholder label="Show crew">
+            {later(laterCrew, "crew member")}
+          </SpoilerPlaceholder>
+        )}
       </div>
-      {laterCrew > 0 && (
-        <SpoilerPlaceholder label="Show crew">
-          {later(laterCrew, "crew member")}
-        </SpoilerPlaceholder>
-      )}
-    </div>
-  </section>
+    </section>
 
-  <Content />
+    <Content />
+  </Contents>
 </Base>
 
 <style>

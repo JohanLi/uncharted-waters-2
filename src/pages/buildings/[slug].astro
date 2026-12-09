@@ -2,6 +2,7 @@
 import SearchAliases from "../../components/SearchAliases.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Contents from "../../components/Contents.astro";
 import Spoilers from "../../components/Spoilers.astro";
 import {
   BUILDING_HOURS,
@@ -29,13 +30,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content, headings } = await render(entry);
-// The page's other sections, the ones no command in the menu points to.
-const menuAnchors = new Set(
-  data.menu.filter((item) => !item.page).map((item) => item.anchor),
-);
-const otherSections = headings.filter(
-  (heading) => heading.depth === 2 && !menuAnchors.has(heading.slug),
-);
 const id = data.ids[0]!;
 
 // Vendor portraits by building ID; the religious building has two.
@@ -100,106 +94,99 @@ const foundIn = everyPort
 
 <Base title={data.title} description={data.summary}>
   <Spoilers slot="head" />
-  <h1>{data.title}</h1>
-  <SearchAliases words={data.aliases} />
+  <Contents
+    headings={[
+      ...headings,
+      ...(everyPort ? [] : [{ depth: 2, slug: "ports", text: "Ports" }]),
+    ]}
+  >
+    <h1 slot="title">{data.title}</h1>
+    <SearchAliases words={data.aliases} />
 
-  <div class="intro">
-    <div class="vendors">
-      {vendors.map((vendor, index) => (
-        <figure class="vendor">
-          <img
-            class="pixel"
-            src={vendorUrl(vendor.image)}
-            alt={`The ${vendor.label}'s vendor`}
-            width="136"
-            height="112"
-          />
-          {data.greetings[index] && (
-            <figcaption>“{data.greetings[index]}”</figcaption>
-          )}
-        </figure>
-      ))}
+    <div class="intro">
+      <div class="vendors">
+        {vendors.map((vendor, index) => (
+          <figure class="vendor">
+            <img
+              class="pixel"
+              src={vendorUrl(vendor.image)}
+              alt={`The ${vendor.label}'s vendor`}
+              width="136"
+              height="112"
+            />
+            {data.greetings[index] && (
+              <figcaption>“{data.greetings[index]}”</figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Open</dt>
+          <dd>{BUILDING_HOURS[id]}</dd>
+        </div>
+        <div>
+          <dt>Found in</dt>
+          <dd>{everyPort ? foundIn : <a href="#ports">{foundIn}</a>}</dd>
+        </div>
+        {data.menu.length > 0 && (
+          <div>
+            <dt>Commands</dt>
+            <dd>
+              <ul class="commands">
+                {data.menu.map((item) => (
+                  <li>
+                    {item.page || item.anchor ? (
+                      <a
+                        href={
+                          item.page
+                            ? pageUrl(item.page, item.anchor)
+                            : `#${item.anchor}`
+                        }
+                      >
+                        {item.command}
+                      </a>
+                    ) : (
+                      item.command
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+      </dl>
     </div>
-    <dl class="facts">
-      <div>
-        <dt>Open</dt>
-        <dd>{BUILDING_HOURS[id]}</dd>
-      </div>
-      <div>
-        <dt>Found in</dt>
-        <dd>{everyPort ? foundIn : <a href="#ports">{foundIn}</a>}</dd>
-      </div>
-      {data.menu.length > 0 && (
-        <div>
-          <dt>Commands</dt>
-          <dd>
-            <ul class="commands">
-              {data.menu.map((item) => (
-                <li>
-                  {item.page || item.anchor ? (
-                    <a
-                      href={
-                        item.page
-                          ? pageUrl(item.page, item.anchor)
-                          : `#${item.anchor}`
-                      }
-                    >
-                      {item.command}
-                    </a>
-                  ) : (
-                    item.command
-                  )}
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      )}
-      {otherSections.length > 0 && (
-        <div>
-          <dt>Also on this page</dt>
-          <dd>
-            <ul class="commands">
-              {otherSections.map((heading) => (
-                <li>
-                  <a href={`#${heading.slug}`}>{heading.text.trim()}</a>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      )}
-    </dl>
-  </div>
 
-  <Content />
+    <Content />
 
-  {!everyPort && (
-    <section aria-labelledby="ports">
-      <h2 id="ports">Ports</h2>
-      {portLists.map((list) => (
-        <>
-          {list.title && <h3>{list.title}</h3>}
-          <dl class="ports">
-            {list.groups.map((group) => (
-              <div>
-                <dt>{group.region}</dt>
-                <dd>
-                  <ul class="port-list">
-                    {group.ports.map((port) => (
-                      <li>
-                        <a href={port.href}>{port.name}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      ))}
-    </section>
-  )}
+    {!everyPort && (
+      <section aria-labelledby="ports">
+        <h2 id="ports">Ports</h2>
+        {portLists.map((list) => (
+          <>
+            {list.title && <h3>{list.title}</h3>}
+            <dl class="ports">
+              {list.groups.map((group) => (
+                <div>
+                  <dt>{group.region}</dt>
+                  <dd>
+                    <ul class="port-list">
+                      {group.ports.map((port) => (
+                        <li>
+                          <a href={port.href}>{port.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ))}
+      </section>
+    )}
+  </Contents>
 </Base>
 
 <style>

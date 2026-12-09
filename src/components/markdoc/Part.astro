@@ -66,7 +66,7 @@ const hrefOf = (sailor: number | undefined) => {
 )}
 
 <section class="part spoiler-scope" data-part={index}>
-  <h3>
+  <h3 id={`part-${index + 1}`}>
     <span class="number">Part {index + 1}</span>
     <span class:list={{ spoiler }} data-pagefind-ignore={spoiler || undefined}>
       {part.title}
