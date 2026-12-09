@@ -212,11 +212,24 @@ const sectionPages = section
       const menus = [
         ...document.querySelectorAll<HTMLDetailsElement>(".group"),
       ];
+      // A menu opens under its group, but one near the right edge is moved
+      // left until it fits the window.
+      const fit = (menu: HTMLDetailsElement) => {
+        const panel = menu.querySelector<HTMLElement>(".menu");
+        if (!panel) return;
+        panel.style.translate = "";
+        const overflow = panel.getBoundingClientRect().right - (innerWidth - 16);
+        if (overflow > 0) panel.style.translate = `${-overflow}px`;
+      };
       for (const menu of menus)
         menu.addEventListener("toggle", () => {
-          if (menu.open)
-            for (const other of menus) if (other !== menu) other.open = false;
+          if (!menu.open) return;
+          for (const other of menus) if (other !== menu) other.open = false;
+          fit(menu);
         });
+      addEventListener("resize", () => {
+        for (const menu of menus) if (menu.open) fit(menu);
+      });
       document.addEventListener("click", (event) => {
         if (!(event.target as Element).closest(".group"))
           for (const menu of menus) menu.open = false;
