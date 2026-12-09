@@ -222,10 +222,11 @@ const resident = namedCharacters.find(
     ["collector", "cartographer", "skill teacher"].includes(character.role) &&
     character.portName === port.name,
 );
-const RESIDENT_ROLES: Record<string, string> = {
-  collector: "Collector",
-  cartographer: "Cartographer",
-  "skill teacher": "Skill teacher",
+// Each resident's role, and its section on Scholars and collectors.
+const RESIDENT_ROLES: Record<string, { label: string; section: string }> = {
+  collector: { label: "Collector", section: "collectors" },
+  cartographer: { label: "Cartographer", section: "cartographers" },
+  "skill teacher": { label: "Skill teacher", section: "skill-teachers" },
 };
 const vagabondsHere = sailors.filter(
   (sailor) => sailor.role === "vagabond" && sailor.port === id,
@@ -489,10 +490,15 @@ const gold = (n: number) => n.toLocaleString("en");
               height="80"
             />
             <span>
-              <a href={pageUrl("characters/scholars-and-collectors")}>
+              <a
+                href={pageUrl(
+                  "characters/scholars-and-collectors",
+                  RESIDENT_ROLES[resident.role]!.section,
+                )}
+              >
                 {resident.name}
               </a>
-              <span class="role">{RESIDENT_ROLES[resident.role]}</span>
+              <span class="role">{RESIDENT_ROLES[resident.role]!.label}</span>
             </span>
           </li>
         )}
@@ -506,7 +512,9 @@ const gold = (n: number) => n.toLocaleString("en");
               height="80"
             />
             <span>
-              <a href={pageUrl("characters/vagabonds")}>{sailor.name}</a>
+              <a href={pageUrl("characters/vagabonds", slug(sailor.name))}>
+                {sailor.name}
+              </a>
               <span class="role">Vagabond at the {sailor.foundIn}</span>
             </span>
           </li>
