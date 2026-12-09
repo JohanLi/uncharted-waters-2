@@ -10,7 +10,6 @@ import {
   ports,
   portraitUrl,
   sailorPortraitUrl,
-  ships,
   slug,
   sailorSkills,
   sailorStats,
@@ -96,9 +95,8 @@ const attributes = (
     ["Swordplay", "swordplay"],
   ] as const
 ).map(([name, key]) => [name, sailor.attributes[key]!] as const);
-// Where the storyline starts, and the ship it starts with.
+// The port the storyline starts in.
 const startPort = ports[data.start.port]!.name;
-const startShip = ships[String(data.start.ship.model)]!.name;
 // Every skill, in the game's order; the known ones are highlighted.
 // The contents: Crew, then the storyline and its parts. Later parts are
 // spoilers, so they're listed by number alone.
@@ -143,10 +141,6 @@ const SKILLS = [
           <span>
             Starts in{" "}
             <a href={pageUrl(`ports/${slug(startPort)}`)}>{startPort}</a>
-          </span>
-          <span>
-            <i>{data.start.ship.name}</i>,{" "}
-            <a href={pageUrl("ships", slug(startShip))}>{startShip}</a>
           </span>
         </p>
       </div>
