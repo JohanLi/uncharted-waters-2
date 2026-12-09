@@ -183,9 +183,10 @@ const supplyPorts = ports.length - REGULAR_PORTS;
     grid-template-columns: minmax(18rem, 1fr) minmax(0, 640px);
     gap: 28px;
     align-items: center;
-    /* With the page's own 24px above, 40px from the header, the same as
-       the space above each section's heading below. */
-    padding-block: 16px 0;
+    /* 64px from the header and to the first heading (with the page's 24px
+       above and the heading's 40px below): more than the 40px between the
+       sections that follow, to set the introduction apart. */
+    padding-block: 40px 24px;
   }
   .copy {
     display: grid;
