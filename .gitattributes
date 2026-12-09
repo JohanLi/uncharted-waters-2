@@ -1,0 +1,2 @@
+# Markdoc content: GitHub Linguist maps .mdoc to Roff (BSD mdoc man pages)
+*.mdoc linguist-language=Markdown
