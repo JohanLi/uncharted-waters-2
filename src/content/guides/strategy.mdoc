@@ -40,10 +40,8 @@ While you're short of gold, look for the biggest ratio, not the biggest
 profit: a good bought for 3 and sold for 51 makes the most of little gold.
 Once your gold outgrows your hold, look for the biggest profit per lot instead.
 
-Two routes to get started:
-
-**The Atlantic loop: {% link page="ports/lisbon" %}Lisbon{% /link %}, {% link page="ports/bordeaux" %}Bordeaux{% /link %},
-{% link page="ports/amsterdam" %}Amsterdam{% /link %}, {% link page="ports/madeira" %}Madeira{% /link %}.** Each leg carries
+**Your first gold: the Atlantic loop.** Sail {% link page="ports/lisbon" %}Lisbon{% /link %}, {% link page="ports/bordeaux" %}Bordeaux{% /link %},
+{% link page="ports/amsterdam" %}Amsterdam{% /link %}, {% link page="ports/madeira" %}Madeira{% /link %}, and back to Lisbon. Each leg carries
 the specialty of the port you leave:
 
 | Leg                  | Buy         | Price at the start |
@@ -61,10 +59,99 @@ full hold barely moves their price, however often you come back. The leg
 from Amsterdam to Madeira is the long one, about nine days in a slow ship,
 so stop at Lisbon on the way if your supplies won't stretch.
 
-**{% link page="characters/ali-vezas" %}Ali{% /link %}: {% link page="ports/istanbul" %}Istanbul{% /link %} and {% link page="ports/athens" %}Athens{% /link %},** two or three days apart. While he's short of
-gold, he takes Wood or Copper Ore to Athens and Olive Oil back. Once he can
-fill his hold with Carpet, he takes Carpet out and Art back. The two share a
-price index, so buying one makes the other sell for more in the same port.
+### The best trade: Art and Carpet {% #art-and-carpet %}
+
+Without {% link page="strategy" anchor="market-manipulation" %}market manipulation{% /link %}, the most profitable trade in the game is
+between {% link page="ports/istanbul" %}Istanbul{% /link %} and
+{% link page="ports/athens" %}Athens{% /link %}, a day or two apart. Carpet is Istanbul's specialty and Art
+is Athens's, and both are Luxury goods, so in each port they share a price
+index ({% link page="buildings/market" anchor="kinds-of-goods" %}Kinds of goods{% /link %}).
+Selling Carpet in Athens makes Art cheaper to buy there, and buying Art makes
+Athens pay more for your next Carpet. The same happens in Istanbul the other
+way round, so the trade keeps restoring its own prices instead of wearing
+them out.
+
+| Leg               | Buy    | Price at the start |
+| ----------------- | ------ | -----------------: |
+| Istanbul → Athens | Carpet |          243 → 294 |
+| Athens → Istanbul | Art    |          363 → 388 |
+
+The margins start thin and widen once you carry full holds both ways: your
+first ship then buys Art for about 270 and sells it for about 490, and buys
+Carpet for about 210 and sells it for about 340.
+
+- **When to go.** As soon as you have about 10,000 gold for a permit.
+  {% link page="characters/ali-vezas" %}Ali{% /link %} starts here: while he's short of gold, he takes Wood or
+  Copper Ore to Athens and Olive Oil back.
+- **Permits.** Every Market adds a **20% markup** to what you buy, unless you
+  carry the Tax Free Permit of the nation the port is allied with
+  ({% link page="trade" anchor="tax-free-permits" %}Trade{% /link %}).
+  Turkey's permit, the secret item at
+  {% link page="ports/tripoli" %}Tripoli{% /link %}'s Item Shop, covers Istanbul. Athens is neutral, so it
+  always charges the markup: invest 48,000 gold in its Market to make it your
+  nation's ally, and your own nation's permit covers it too.
+- **Ships.** Two or three large ships take the best prices. Each one after
+  that pays more and is paid less, so give the other holds to Olive Oil from
+  Athens and Rock Salt from Istanbul.
+
+Only {% link page="ports/cairo" %}Cairo{% /link %} and {% link page="ports/mecca" %}Mecca{% /link %}, on the Red Sea, do as well: Art one
+way and Musk the other.
+
+### Market manipulation {% #market-manipulation %}
+
+A price moves only after a deal is done, it hardly recovers (1 to 5 points a
+month), and a Market visit takes no longer however many deals you make
+({% link page="buildings/market" anchor="buying" %}Market{% /link %}). So you
+can move a price on purpose before you trade at it:
+
+- **Before you buy, push the price down.** Sell the cargo you arrived with in
+  pieces worth 3,000 gold or more. Each piece lowers every price index in the
+  port by 3 points.
+- **Before you sell, push the price up.** Buy the cargo you'll leave with in
+  pieces worth 3,000 gold or more. Each piece raises every index by 3,
+  whatever the good, so the port needn't sell the kind you're pushing.
+
+A full hold bought or sold moves its own index by 13 points, so five pieces
+put the price back for your next ship. The index stays where you leave it,
+so the long climb, 17 pieces from 100% to 150%, is needed only once.
+
+With this, Gold beats Art and Carpet. Invest 48,000 gold in
+{% link page="ports/madeira" %}Madeira{% /link %}'s Market: its Economy rises from 240 to 400 at the end of
+the month, and from then on Madeira sells **Gold**. Then loop between Madeira
+and Lisbon, about four days there and back:
+
+- **In Madeira**, sell your cargo from Lisbon in pieces until Jewelry, Gold's
+  kind, is at 50%, then buy Gold: 420 a lot, or 350 with Portugal's permit. Sell five
+  more pieces before each further ship buys.
+- **In Lisbon**, sell one ship's Gold at 150%, for 1,500 a lot. Then load
+  that ship for the trip back, with Olive Oil, say, in five purchases of
+  3,000 gold or more. Lisbon sells no Jewelry, but each purchase raises every
+  index in the port, Jewelry included, so it's back at 150% for the next
+  ship's Gold.
+
+Every ship gets the same prices, so unlike Art and Carpet, a larger fleet
+keeps paying: a {% link page="ships" anchor="venetian-galeass" %}Venetian Galeass{% /link %} earns about 900,000 gold a round
+trip. Without the pieces, the second ship to sell Gold in a port gets 13
+points less than the first, and the trade soon stops paying.
+
+**Profit without setting sail.** In some ports, a good bought at 50% sells
+for a profit in the same port at 150%:
+
+| Good | Port                            | Buy at 50% | Sell at 150% |
+| ---- | ------------------------------- | ---------: | -----------: |
+| Wool | Istanbul, Alexandria            |         36 |           90 |
+| Arms | Lisbon, Seville                 |         72 |          150 |
+| Gold | Madeira, with Portugal's permit |        350 |          450 |
+
+A deal moves its index by 13 points at most, however large it is. So buy full
+holds at 50% and sell them at 150%, and move the index in between with deals
+of the same good that are only just large enough: ten times the port's
+Economy + 500 in gold, which is 13,100 in Istanbul. It takes eight of them to
+go from 50% to 150%, and one more after each hold to put the index back.
+Those deals lose some gold and the holds earn far more: three Venetian
+Galeasses clear about 125,000 gold a round on Wool and 180,000 on Arms,
+without a day passing. Gold needs the permit: at 420 a lot, the pushing costs
+more than the holds earn.
 
 ### Grow the fleet {% #fleet %}
 
@@ -146,11 +233,12 @@ Antoine Fitch has **Accounting**: make him your Bookkeeper
   always charges the markup, permit or not, until investing makes it some
   nation's ally ({% link page="buildings/market" anchor="investing" %}Market{% /link %}).
 
-One investment near Europe stands out. About 48,000 gold invested in
-Madeira's Market raises its Economy from 240 to 400 by the end of the month,
-and from then on Madeira sells **Gold**. It costs about 710 a lot with a Tax
-Free Permit, or 850 without, and sells for around 1,000 almost anywhere in
-Europe, a little more in the north. Madeira is on the Atlantic loop.
+Two investments near Europe stand out. 48,000 gold makes Athens your
+nation's ally, so your permit takes the markup off its Art
+({% link page="strategy" anchor="art-and-carpet" %}Art and Carpet{% /link %}).
+And 48,000 raises Madeira's Economy from 240 to 400 by the end of the month,
+from when it sells Gold
+({% link page="strategy" anchor="market-manipulation" %}Market manipulation{% /link %}).
 
 ### Raise your Luck early {% #luck %}
 
