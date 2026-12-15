@@ -2,6 +2,7 @@
 import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import Contents from "../../components/Contents.astro";
+import Sidenote from "../../components/markdoc/Sidenote.astro";
 import {
   characterPortraitUrl,
   namedCharacters,
@@ -32,16 +33,15 @@ const teachers = byRole("skill teacher").sort((a, b) =>
 
 // Every lesson costs the same, by Charm:
 // min(60,000, 100 × (floor(5,000 / (floor(Charm / 5) + 1)) + 200)).
+// Below Charm 50 the game keeps only the low 16 bits of the product before
+// the min (MAIN.EXE 0x33B99, 0x34105, 0x34246). Every protagonist starts
+// with Charm 80 or more, so the table starts there.
 const lessonPrice = (charm: number) =>
   Math.min(60000, 100 * (Math.floor(5000 / (Math.floor(charm / 5) + 1)) + 200));
-// Sample prices: the cap, which applies below Charm 60, then every ten.
-const priceRows = [
-  { charm: "Below 60", price: 60000 },
-  ...[70, 80, 90, 100].map((charm) => ({
-    charm: String(charm),
-    price: lessonPrice(charm),
-  })),
-];
+const priceRows = [80, 90, 100].map((charm) => ({
+  charm: String(charm),
+  price: lessonPrice(charm),
+}));
 const gold = (n: number) => n.toLocaleString("en");
 // Rumors and reports are explained in full on Discoveries and Cartography.
 const rumorsUrl = pageUrl("exploration/discoveries", "finding");
@@ -206,7 +206,8 @@ const contents = [
       Each skill needs three attributes at a certain level; see{" "}
       <a href={pageUrl("progression/skills", "learning")}>Skills</a>.
     </p>
-    <p>Every lesson costs the same, and less the higher your Charm:</p>
+    <!-- prettier-ignore -->
+    <p>Every lesson costs the same, and less the higher your Charm:<Sidenote>Below Charm 50 the game gets the price wrong.</Sidenote></p>
     <table class="prices">
       <thead>
         <tr>
