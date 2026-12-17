@@ -15,6 +15,14 @@ const fullTitle = title
 
 // Pages build as .html files, so a page's own path can end in ".html".
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
+// Each page names its own address, without a query, as the canonical one:
+// the world map's ?port=, ?village= and ?at= links serve this same page.
+// The home page builds as index.html but lives at the base itself. The 404
+// page has no address of its own.
+const canonical =
+  path === url("/404")
+    ? undefined
+    : new URL(path.replace(/\/index$/, ""), Astro.site).href;
 // The header's group menus; the current page's group is marked.
 const groups = await navigation();
 const currentGroup = groupOf(groups, path);
@@ -69,6 +77,7 @@ const sectionPages = section
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
     <!-- The icon is a stretch of shore, one 16 × 16 tile from the port town
          maps: as it is for ordinary screens, and with each pixel doubled for
          sharp ones, so no browser has to scale it. -->
