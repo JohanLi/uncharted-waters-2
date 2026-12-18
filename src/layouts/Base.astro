@@ -300,6 +300,19 @@ const sectionPages = section
         }
       });
     </script>
+    {/* Cloudflare Web Analytics, with the same token as the rest of johan.li,
+        so this site's visits are counted there under their own paths. The
+        token is public: it's in the source of every page. */}
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({
+          token: "4c0a73ec2ef2425bb2ff46ecb707d2cb",
+        })}
+      />
+    )}
   </body>
 </html>
 
