@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import markdoc from "@astrojs/markdoc";
 import preact from "@astrojs/preact";
 
@@ -19,4 +19,30 @@ export default defineConfig({
   compressHTML: false,
   build: { format: "file" },
   integrations: [markdoc(), preact()],
+  // Downloaded from Google when building and served with the site, so that
+  // visitors' browsers never contact Google. optimizedFallbacks is off
+  // because it would put Arial before the system font, which draws the
+  // symbols these fonts lack (⌘, ▲, ★).
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Figtree",
+      cssVariable: "--font-figtree",
+      weights: [400, 600, 700],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["system-ui", "sans-serif"],
+      optimizedFallbacks: false,
+    },
+    {
+      provider: fontProviders.google(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
+      weights: [400, 600],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["ui-monospace", "monospace"],
+      optimizedFallbacks: false,
+    },
+  ],
 });

@@ -625,7 +625,9 @@ export default function WorldMap({
       const showRegular = view.scale >= 1.2;
       const showSupply = view.scale >= 4;
       if (showRegular) {
-        context.font = "600 12px Figtree, system-ui, sans-serif";
+        // The page's own font, by its computed name: Astro generates one
+        // for each font it serves, and a canvas can't read CSS variables.
+        context.font = `600 12px ${getComputedStyle(canvas).fontFamily}`;
         context.textAlign = "center";
         context.textBaseline = "top";
         context.lineJoin = "round";

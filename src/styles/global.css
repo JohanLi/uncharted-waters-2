@@ -13,9 +13,10 @@
   --warn-soft: #fdf3e2;
   --bar-bg: #eceff4;
 
-  --font-body: "Figtree", system-ui, sans-serif;
-  --font-head: "Figtree", system-ui, sans-serif;
-  --font-data: "JetBrains Mono", ui-monospace, monospace;
+  /* The fonts and their fallbacks are set up in astro.config.mjs. */
+  --font-body: var(--font-figtree);
+  --font-head: var(--font-figtree);
+  --font-data: var(--font-jetbrains-mono);
 
   --radius: 8px;
   --page-width: 1120px;

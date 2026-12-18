@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 import { SITE_NAME, SITE_SUBTITLE, url } from "../lib/site";
 import { groupOf, navigation, sectionOf } from "../lib/navigation";
@@ -94,12 +95,8 @@ const sectionPages = section
       href={url("/favicon-32.png")}
     />
     <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-    />
+    <Font cssVariable="--font-figtree" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-jetbrains-mono" />
     <slot name="head" />
   </head>
   <body>
