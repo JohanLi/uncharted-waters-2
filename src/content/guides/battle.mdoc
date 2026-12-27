@@ -18,8 +18,8 @@ A battle starts in one of three ways:
   yours, but only between 5:00 AM and 7:40 PM. A merchant fleet may surrender
   before the fight ({% link page="progression/fame" %}Fame{% /link %}).
 - **A fleet attacks you.** A fleet out to get you attacks only between
-  6:00 AM and 5:40 PM, and only once you hold a title
-  ({% link page="nations/other-fleets" anchor="attacks" %}Other fleets{% /link %}).
+  6:00 AM and 5:40 PM and, unless your storyline sent it, only once you hold a
+  title ({% link page="nations/other-fleets" anchor="attacks" %}Other fleets{% /link %}).
 - **You gossip with a fleet that's after you.** A fleet waiting for you, or
   hunting you, starts the battle as soon as you hail it, at any hour.
 
@@ -182,8 +182,8 @@ After a victory you take:
   crewless ones too, as many as you have free captains and places in your fleet.
   Ships of a fleet that joined it can't be captured. A captured ship keeps its
   current durability, Tacking, Power, and guns, and a tenth of its crew.
-- **Cargo.** Water, food, lumber, and shot from every enemy ship in view,
-  and a share of any
+- **Cargo.** Water, food, lumber, and shot from each of the defeated fleet's
+  ships still afloat and in view, captured or not, and a share of any
   {% link page="buildings/market" anchor="kinds-of-goods" %}goods{% /link %} the
   fleet carried. A merchant fleet may have goods from a trading run, and a
   waitress can tell you. One with none, or a Buccaneer fleet, still has a
@@ -192,7 +192,7 @@ After a victory you take:
 ## Orders {% #tactics %}
 
 Your other ships follow orders. **Plan** sets all of them at once; **Order**
-sets one ship's Tactic, Method, and Target.{% sidenote %}Info's Order List calls these settings by other names: Fanout is "Pack" there, and Pack is "Fight Back".{% /sidenote %}
+sets one ship's Tactic, Method, and Target.
 
 | Setting                  | What each choice does                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------ |
@@ -210,6 +210,8 @@ Computer ships pick their position in an odd way: they score each hex by what
 *your* ship could do there, not by what they could do themselves. So rather than
 keeping their distance and firing at a ship with no guns, they come alongside
 and board it, and a captain of yours strong at boarding draws boarders rather
-than cannon fire. When a fleet's flagship is down to 40% of its crew
-or durability, or has left, the rest of that fleet flees. This holds for your
-own ships too.
+than cannon fire.
+
+When a fleet's flagship is down to 40% of its maximum durability, or its crew
+fills 40% of its bunks or less, the whole fleet flees, the flagship included.
+Your other ships do the same when it's your flagship.
