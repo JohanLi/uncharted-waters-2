@@ -19,7 +19,7 @@ A sailor joins only if you outclass them. The game compares two scores:
 - **Their score.** Their Navigation Level plus Battle Level, times their best
   attribute (Leadership to Charm, not Luck).
 - **Your score.** Your Navigation Level plus Battle Level, times your own value
-  in that same attribute, plus 10% for each title you hold, up to 90% as a Duke.
+  in that same attribute, plus 10% for each title you hold, up to 90% as a Duke.{% sidenote %}Because of a bug, a high score turns the bonus into a penalty: for a Duke, when the score without it is between 3,641 and 7,281, or 41 to 80 levels with 90 in the attribute.{% /sidenote %}
 
 If your score is higher than theirs, they join; if it isn't, they never will.{% sidenote %}With a lead under 20 it's a roll: each point adds a 5% chance, so a lead of 1 is only 5%.{% /sidenote %}
 
@@ -29,7 +29,7 @@ at the Pub raises their Loyalty first.
 
 For example, {% link page="characters/vagabonds" anchor="benito-gomez" %}Benito Gomez{% /link %} has levels 14 and 12 and a best attribute of 88, a score
 of 2,288. With 80 in that attribute, this is how many levels you need in total to
-be sure of the hire:{% sidenote %}The strongest of all is {% link page="characters/vagabonds" anchor="pilly-reis" %}Pilly Reis{% /link %}, with levels 60 and 50 and an attribute of 100, a score of 11,000. Even a Duke with 100 in that attribute needs 58 levels in total, and with no title you'd need 111.{% /sidenote %}
+be sure of the hire:{% sidenote %}The strongest of all is {% link page="characters/vagabonds" anchor="pilly-reis" %}Pilly Reis{% /link %}, with levels 60 and 50 and an attribute of 100, a score of 11,000. With 100 in that attribute and no title, you'd need 111 levels in total, and even a Duke needs 93.{% /sidenote %}
 
 | Title    | Your two levels added together |
 | -------- | -----------------------------: |
@@ -68,9 +68,9 @@ At the start of each month, every mate's Loyalty changes by:
 - minus their best attribute,
 - plus your Leadership.
 
-So a well-paid mate under a commander with high Leadership grows loyal, and a
-gifted mate on a low wage grows restless. A mate who reaches 100 stays there
-for good. The {% link page="buildings/house-of-fortune" anchor="mates" %}House of Fortune{% /link %} tells you roughly
+For most mates that's a gain, so they grow more loyal month by month, and a mate
+who reaches 100 stays there for good. A gifted mate on a low wage can lose
+Loyalty instead, but none do once your Leadership reaches 98.{% sidenote %}Because of a bug, a mate whose Loyalty would fall below 0 jumps to 100 instead.{% /sidenote %} The {% link page="buildings/house-of-fortune" anchor="mates" %}House of Fortune{% /link %} tells you roughly
 where each mate stands.
 
 ## How mates leave {% #leaving %}
