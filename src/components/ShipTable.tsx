@@ -24,7 +24,7 @@ export interface ShipRow {
   maximumGuns: number;
   tacking: number;
   power: number;
-  /** Speed straight into the wind, as a share of downwind speed. */
+  /** How well its sails work straight into the wind, in percent. */
   intoTheWind: number;
   oars: boolean;
   /** The Economy at which any Shipyard can offer it used; null if only the

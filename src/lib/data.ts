@@ -346,8 +346,8 @@ export const shipModels = shipsJson as unknown as Record<string, ShipModel>;
 /** Ship IDs 18–24 have oars, so they keep moving in a calm. */
 export const isOared = (shipId: number): boolean => shipId >= 18;
 
-/** How fast each sail type goes straight into the wind, as a share of its
- * downwind speed (the wind table's 180° row, by sail type). */
+/** How well each sail type works straight into the wind, in percent: the wind
+ * table's 180° row, by sail type. Not a share of the type's downwind speed. */
 export const INTO_THE_WIND = [40, 60, 60, 70, 70, 80, 90, 100];
 
 /** The game's item categories, by category ID. */
