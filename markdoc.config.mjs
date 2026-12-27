@@ -48,6 +48,12 @@ export default defineMarkdocConfig({
       render: component("./src/components/markdoc/Markets.astro"),
       selfClosing: true,
     },
+    // Several tables with the same columns, up to four, lined up: `widths` is
+    // each column's width in rem.
+    "aligned-tables": {
+      render: component("./src/components/markdoc/AlignedTables.astro"),
+      attributes: { widths: { type: Array, required: true } },
+    },
     // A detail most readers can skip, placed inline right after the
     // sentence it qualifies: in the margin on wide screens, behind a marker
     // on narrow ones.

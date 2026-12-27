@@ -1,0 +1,37 @@
+---
+// A run of tables with the same columns, given the same widths (in rem) so
+// that the columns line up from one table to the next. Each table still
+// scrolls sideways on its own on a narrow screen (see Table.astro).
+interface Props {
+  widths: number[];
+}
+
+const { widths } = Astro.props;
+const style = [
+  `--table-width: ${widths.reduce((sum, width) => sum + width, 0)}rem`,
+  ...widths.map((width, index) => `--column-${index + 1}: ${width}rem`),
+].join("; ");
+---
+
+<div class="aligned-tables" style={style}>
+  <slot />
+</div>
+
+<style>
+  .aligned-tables :global(table) {
+    table-layout: fixed;
+    width: var(--table-width);
+  }
+  .aligned-tables :global(th:nth-child(1)) {
+    width: var(--column-1);
+  }
+  .aligned-tables :global(th:nth-child(2)) {
+    width: var(--column-2);
+  }
+  .aligned-tables :global(th:nth-child(3)) {
+    width: var(--column-3);
+  }
+  .aligned-tables :global(th:nth-child(4)) {
+    width: var(--column-4);
+  }
+</style>
