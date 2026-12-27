@@ -54,8 +54,8 @@ nation's ports, saying no visitors are allowed; at night they're gone.
   nations' Relations with each other by 5, negotiating a treaty by 10, up to
   +70 ({% link page="nations/royal-missions" %}Royal missions{% /link %}).
 - **Battles.** Every fleet you defeat lowers its nation's Relations with
-  yours, and yours with it, by 3 to 7. Computer fleets fighting each other
-  lower their nations' Relations by 2 or 3.
+  yours, and yours with it, by 3 to 7. A fight between computer fleets lowers
+  Relations by 2 or 3, though often with the wrong nation.{% sidenote %}Because of a bug, the attacked fleet's nation falls out not with the attacker's, but with that of the last computer fleet to do business in a port.{% /sidenote %}
 - **Each month**, a pair of nations with neither an alliance nor a blockade
   can warm to each other by 3 to 7, depending on their Relations and on how
   their Profits compare.{% sidenote %}Only Relations of 0 or below, or above +40, ever warm; most pairs start in between.{% /sidenote %}
@@ -64,8 +64,7 @@ nation's ports, saying no visitors are allowed; at night they're gone.
 
 At the start of each month every nation picks a target: usually the one it
 likes least, though a weak nation can be picked over a disliked strong one. It
-can pick you instead, more likely the worse your Friendship with it, unless
-you serve it
+can pick you instead if your Friendship with it is below 0, unless you serve it
 ({% link page="nations/friendship" anchor="targeted" %}Friendship{% /link %}).
 The pirates pick the nation they dislike most among the strongest, or you.
 
@@ -92,8 +91,9 @@ and how your Friendships change:
 The multiplier applies to everything above the first 200
 ({% link page="progression/fame" anchor="piracy-fame" %}Fame{% /link %}).
 Where several fit, the lower row in this order counts: disliked, blockading,
-out to get, liked, allied. The Relations that count are those at the start of
-the battle. Without the Letter, every victory counts as "anything else"
+out to get, liked, allied. Piracy Fame goes by the Relations at the start of
+the battle, and your Friendships by those after your victory has lowered them.
+Without the Letter, every victory counts as "anything else"
 ({% link page="nations/friendship" anchor="battles" %}Friendship{% /link %}).
 The Letter comes from your ruler
 ({% link page="buildings/palace" anchor="letter-of-marque" %}Palace{% /link %}).
