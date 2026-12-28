@@ -71,6 +71,9 @@ no difference. Each Shipyard builds one ship at a time.
 Choose New Ship again to hear how many days are left, or to collect the ship
 once it's ready. If you have no free place in your fleet or no mate to
 captain it, the Shipyard first offers to buy one of your ships.{% sidenote %}You can have ten ships sailing with you and thirty more waiting in ports ({% link page="fleet" %}Fleet{% /link %}).{% /sidenote %}
+**Its crew, guns, and cargo go with it, without a warning**, so move its crew and cargo to
+your other ships first
+({% link page="fleet" anchor="tabs" %}Fleet{% /link %}).{% sidenote %}They're meant to move to the new ship, but a bug sells them with the old one.{% /sidenote %}
 
 ## Used Ship {% #used-ship %}
 
@@ -89,8 +92,11 @@ A used ship costs its list price times the price index, whatever its hull
 It joins your fleet at once with about a sixth of its durability gone (a Nao
 has 42 of 50), as many gun spaces as it can carry, a set number of crew bunks,
 and the rest as cargo ({% link page="ships" %}Ships{% /link %} lists each
-model's). It comes with no crew aboard and no guns loaded, and you name it. With a full fleet or no free captain, you sell one of
-your ships first, and its price counts toward the new one.
+model's). It comes with no crew aboard and no guns loaded, and you name it.
+
+With a full fleet or no free captain, you sell one of your ships first, and its
+price counts toward the new one. Its crew and guns move over as far as there's
+room, but **the guns can't fire anymore**: buy new ones with Remodel.{% sidenote %}This is a bug: the game forgets what kind of guns they are.{% /sidenote %}
 
 ## Repair {% #repair %}
 
