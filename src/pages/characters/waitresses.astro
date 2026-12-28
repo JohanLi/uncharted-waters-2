@@ -2,6 +2,7 @@
 import SearchAliases from "../../components/SearchAliases.astro";
 import Base from "../../layouts/Base.astro";
 import Contents from "../../components/Contents.astro";
+import Sidenote from "../../components/markdoc/Sidenote.astro";
 import {
   HOUSE_OF_FORTUNE,
   REGIONS,
@@ -230,7 +231,8 @@ const contents = [
 
     <h3 id="ask-info">Ask Info</h3>
     <p>
-      Job Info gives a hint for your current search or job, whatever her favor.
+      Job Info gives a hint for your current search or job, whatever her
+      favor.<Sidenote>She never knows where to buy Ivory, Cinnamon, Nutmeg, or Tobacco.</Sidenote>
       Port Info is local gossip, and takes more than 80 favor.
     </p>
   </Contents>
