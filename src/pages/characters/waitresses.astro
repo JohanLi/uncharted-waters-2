@@ -48,12 +48,21 @@ const fullValue = items
 const cheapest = fullValue[0]!;
 const dearest = fullValue[fullValue.length - 1]!;
 const gold = (n: number) => n.toLocaleString("en");
+// How long an Investigation takes: (110 − favor) / 5 days, plus up to 2.
+const REPORT_FAVORS = [40, 60, 80, 100];
+const reportDays = (favor: number) => {
+  const days = Math.floor((110 - favor) / 5);
+  return `${days}–${days + 2}`;
+};
 const contents = [
   { depth: 2, slug: "list", text: "Where they are" },
   { depth: 2, slug: "favor", text: "Winning her favor" },
   { depth: 3, slug: "stories", text: "Tell Stories" },
   { depth: 3, slug: "gifts", text: "Give Gift" },
   { depth: 2, slug: "what-favor-gets-you", text: "What favor gets you" },
+  { depth: 3, slug: "investigation", text: "Investigation" },
+  { depth: 3, slug: "house-of-fortune", text: "House of Fortune" },
+  { depth: 3, slug: "ask-info", text: "Ask Info" },
 ];
 ---
 
@@ -127,7 +136,8 @@ const contents = [
     <p class="aside">
       Hadi in Cairo can't be served: the Pub's Waitress command stays grayed out
       there. Carlotta, who owns the Lisbon Pub, greets you when you come in but
-      isn't a waitress. In João's storyline, Lucia starts with full favor.
+      isn't a waitress. In João's storyline, Lucia starts with full favor, and
+      Ali's storyline raises Ladia's.
     </p>
 
     <h2 id="favor">Winning her favor</h2>
@@ -180,24 +190,48 @@ const contents = [
     </div>
 
     <h2 id="what-favor-gets-you">What favor gets you</h2>
-    <ul>
-      <li>
-        <b>Investigation</b>: once her favor reaches 40 or 80, depending on the
-        waitress, she'll find out what a fleet of your choice is doing. Her
-        report comes a few days later: where it's heading, whether it's trading,
-        guarding, or hunting someone, and any cargo.
-      </li>
-      <li>
-        <b>Love reading</b>: in a port with a House of Fortune, its fortune
-        teller reads your love life from the local waitress's favor. At 80 or
-        more, she names the waitress who loves you; from 50 to 79, she says
-        you're close.
-      </li>
-    </ul>
+    <h3 id="investigation">Investigation</h3>
     <p>
-      Under <b>Ask Info</b>, Job Info gives a hint for your current search or
-      job, whatever her favor. Port Info is local gossip, and takes more than 80
-      favor.
+      Once her favor reaches 40 or 80, depending on the waitress, she'll look
+      into one kind of fleet, such as a nation's convoys. The higher her favor,
+      the sooner she has a report:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="num">
+            Favor
+          </th>
+          <th scope="col">Report ready in</th>
+        </tr>
+      </thead>
+      <tbody>
+        {REPORT_FAVORS.map((favor) => (
+          <tr>
+            <td class="num">{favor}</td>
+            <td>{reportDays(favor)} days</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Ask again once it's ready. For each fleet, she gives the latitude and
+      longitude, where it's heading, whether it's trading, guarding, or hunting
+      someone, and any cargo.
+    </p>
+
+    <h3 id="house-of-fortune">House of Fortune</h3>
+    <p>
+      The game never shows you her favor, but in a port with a House of Fortune,
+      its{" "}
+      <a href={pageUrl("buildings/house-of-fortune", "love")}>Love reading</a>
+      tells you roughly how high it is.
+    </p>
+
+    <h3 id="ask-info">Ask Info</h3>
+    <p>
+      Job Info gives a hint for your current search or job, whatever her favor.
+      Port Info is local gossip, and takes more than 80 favor.
     </p>
   </Contents>
 </Base>
